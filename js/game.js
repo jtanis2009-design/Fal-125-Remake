@@ -4,7 +4,7 @@ const POSES = Object.fromEntries(ORDER.filter(k => k !== 'fuja' && k !== 'gutter
 /* a fusion has the picture of its head. The part after # tells css to use the colours of its body (see paintFusion in rewards.js) */
 const pic = k => { const f = fxParts(k); return f ? `img/${f[0]}${/_(atk|ko)$/.exec(k)?.[0] || ''}.webp#${FX(...f)}` : `img/${k}.webp`; }, colorOf = k => HEROES[k.replace('_h', '')]?.color;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let S = { step:0, run:null, set:{ sfx:.7, music:.45, fast:false, diff:'normal' } }, B = null, sel = null, aim = null, busy = false, acting = null, els = {}, fight = null, info = '';
+let S = { step:0, run:null, set:{ sfx:.7, music:.45, fast:false, diff:'normal' } }, B = null, sel = null, aim = null, mate = null, busy = false, acting = null, els = {}, fight = null, info = '';
 
 /* ---------- saving ---------- */
 try { const o = JSON.parse(localStorage.getItem(KEY)); if (o) S = { ...S, ...o, set:{ ...S.set, ...o.set } }; } catch (e) {}
@@ -42,8 +42,8 @@ function refresh() {
     const e = els[u.id]; if (!e) continue; bars(e, u);
     e.classList.toggle('pull', !!u.s.pull); e.classList.toggle('lit', !!u.s.lit); if (B.is(u, 'vor')) e.querySelector('.idle').style.scale = 1 + .05 * B.hero('vor').meter;
     const me = B.heroes.find(h => h.id === sel); e.querySelector('.signs').innerHTML = (u.side === 'foe' && u.up ? chip(FOES[u.key].type, busy || !me ? 1 : typeHit(me.key, u.key)).replace('Animalistic', 'Animal') : '') + Object.keys(u.s).filter(k => SIGNS[k] && u.s[k]).map(k => `<span class="sign ${k}" title="${SIGNS[k][0]}: ${SIGNS[k][1]}"><img src="${Icons(k)}" alt="${SIGNS[k][0]}">${['rad', 'spore', 'armor', 'sin', 'prime', 'comfy'].includes(k) || (k === 'snake' && u.s[k] > 1) ? u.s[k] : ''}</span>`).join('');
-    if (u.side === 'hero') { e.classList.toggle('acted', u.acted && u.up && acting !== u.id); e.classList.toggle('sel', sel === u.id && !busy); e.classList.toggle('aim', aim && MOVES[aim].target === 'ally' && u.up); continue; }
-    e.classList.toggle('aim', aim && MOVES[aim].target === 'enemy' && u.up);
+    if (u.side === 'hero') { e.classList.toggle('acted', u.acted && u.up && acting !== u.id); e.classList.toggle('sel', sel === u.id && !busy); e.classList.toggle('aim', !!aim && u.up && (aim === 'bond' ? !mate && B.mates(me).includes(u) : MOVES[aim].target === 'ally')); continue; }
+    e.classList.toggle('aim', !!aim && MOVES[aim].target === 'enemy' && u.up && (aim !== 'bond' || !!mate));
     const b = e.querySelector('.bite'); b.style.display = f && f.up && !u.boss ? '' : 'none'; b.style.left = line * 100 + '%'; e.classList.toggle('food', !u.boss && u.up && f && f.up && u.hp <= u.max * line);
     const p = u.plan, el = e.querySelector('.plan'); if (!u.up || !p) { el.style.display = 'none'; continue; } el.style.display = '';
     
@@ -52,8 +52,9 @@ function refresh() {
     el.innerHTML = u.s.taken ? '<b>Taken over</b><span class="t">Hits its own side</span>' : p.broken ? `<b>${p.need ? 'Broken!' : 'Loses its turn'}</b>` : `<b>${m.n}</b>${dmg && !seen && m.who !== 'all' && !B.aliveH().some(h => h.s.lit || h.s.dare || h.s.pull) ? `<span class="t">Someone ${dmg}</span>` : dmg ? `<span class="t">${m.who === 'all' && !pull ? 'Everyone' : m.who === 'two' && !pull && !held ? 'Two heroes' : t ? nick(t.key) : ''} ${dmg}</span>` : ''}${p.need ? `<span class="brk"><i style="width:${Math.min(100, p.got / p.need * 100)}%"></i></span>` : ''}`;
   }
   ruleChip(B.floor); bossBar(); cards(); moves();
-  $('#tip').innerHTML = aim ? `<b>${MOVES[aim].n}:</b> choose ${MOVES[aim].target === 'ally' ? 'a friend' : 'an enemy'}.` : info || (busy ? '' : redTip(1) || (fight?.tips || [])[Math.min(B.round - 1, (fight?.tips || []).length - 1)] || redTip() || (B.anger > 1 ? '<b>The alarm is getting louder.</b> Enemies hit harder every round.' : 'Choose a hero and a move. You decide who goes first.'));
+  $('#tip').innerHTML = aim === 'bond' ? mate ? `<b>${duoName(sel, mate.key)}, with ${mate.name}:</b> choose an enemy.` : '<b>Together:</b> choose a friend.' : aim ? `<b>${MOVES[aim].n}:</b> choose ${MOVES[aim].target === 'ally' ? 'a friend' : 'an enemy'}.` : info || (busy ? '' : redTip(1) || (fight?.tips || [])[Math.min(B.round - 1, (fight?.tips || []).length - 1)] || redTip() || (B.round >= 27 ? '<b>The alarm is unbearable.</b> From round 30 it hurts your whole team. Finish this fight!' : B.anger > 1 ? '<b>The alarm is getting louder.</b> Enemies hit harder every round.' : 'Choose a hero and a move. You decide who goes first.'));
 }
+const duoName = (a, b) => DUOS[pairOf(a, b)]?.n || 'Together';
 const under = h => h.souls ? h.souls.map(k => HEROES[k].meter ? `${HEROES[k].meter} ${Math.round(h.m[k])}` : '').filter(Boolean).join(', ') || 'Fusion' : h.key === 'sna' ? (h.s.armor ? `Armor ${h.s.armor}` : 'No armor') : h.key === 'eyianix' ? (h.regrow ? 'Gets up once' : 'Eyes are gone') : h.key === 'demure' ? B.season() : h.key === 'glitch' ? `Saved ${Math.round(B.saved)}` : h.key === 'soundemon' ? (B.best ? `Echo ${Math.round(B.best * (B.has('o1') ? 1.2 : .9))}` : 'Hears nothing') : h.key === 'hush' ? (B.wild(h) ? 'NOT LISTENING' : 'Listening') : HEROES[h.key].title;
 /* a red attack is coming: say exactly what to do about it */
 function redTip(first) {
@@ -69,16 +70,17 @@ function cards() {
   const box = $('#cards'); if (box.dataset.n !== B.heroes.map(h => h.key).join()) { box.dataset.n = B.heroes.map(h => h.key).join(); box.style.setProperty('--n', B.heroes.length); box.innerHTML = B.heroes.map(h => `<button class="card" data-k="${h.key}" style="--c:${HEROES[h.key].color}"><div class="face"><img src="${pic(h.key)}" alt="">${chips(h.key)}</div><div class="nm"><span>${nick(h.key)}</span><small></small></div><div class="bar"><u class="lag"></u><u></u></div><div class="meter"></div><small class="m"></small></button>`).join(''); box.querySelectorAll('.card').forEach(c => c.onclick = () => tapUnit(c.dataset.k)); }
   box.querySelectorAll('.card').forEach(c => {
     const h = B.hero(c.dataset.k), d = HEROES[h.key], row = (max, v) => Array.from({ length:max === 100 ? 10 : max }, (_, i) => `<i class="${i < (max === 100 ? Math.floor(v / 10) : v) ? 'on' : ''}"></i>`).join(''); bars(c, h);
-    c.className = `card${h.up && h.hp < h.max * .28 ? ' low' : ''}${sel === h.id && !busy ? ' sel' : ''}${h.acted ? ' acted' : ''}${h.up ? '' : ' down'}`; c.querySelector('.nm small').textContent = h.hp;
+    c.className = `card${h.up && h.hp < h.max * .28 ? ' low' : ''}${sel === h.id && !busy ? ' sel' : ''}${h.acted ? ' acted' : ''}${h.up ? '' : ' down'}${!busy && B.mates(B.heroes.find(x => x.id === sel)).includes(h) ? ' pal' : ''}`; c.querySelector('.nm small').textContent = h.hp;
     const m = c.querySelector('.meter'); m.className = 'meter' + (h.key === 'bearer' && h.meter === 9 || h.key === 'radiant' && h.meter >= 80 ? ' full' : ''); m.innerHTML = h.souls ? h.souls.map(k => HEROES[k].max ? row(HEROES[k].max, h.m[k]) : '').join('<s></s>') : row(d.max, h.meter);
     c.querySelector('small.m').textContent = d.meter ? `${d.meter} ${Math.round(h.meter)}/${d.max}${h.key === 'glitch' ? `, saved ${Math.round(B.saved)}` : ''}` : under(h);
   });
 }
 function moves() {
   const h = B.heroes.find(x => x.id === sel) || B.heroes[0], d = HEROES[h.key], box = $('#moves'); box.style.setProperty('--c', d.color);
-  const why = k => B.canUse(h, k);
+  const why = k => B.canUse(h, k), pals = B.friends(h).length, one = B.mates(h); box.classList.toggle('pals', !!pals);
   box.innerHTML = d.moves.map(k => { const w = why(k); return `<button class="move${aim === k ? ' on' : ''}" data-m="${k}" ${w || busy ? 'disabled' : ''}><b>${MOVES[k].n}</b>${MOVES[k].parts ? MOVES[k].parts.map(q => `<span class="half"><u>${MOVES[q].n}.</u> ${MOVES[q].d} </span>`).join('') : MOVES[k].d}${w && w !== 'Already moved' ? `<em>${w}</em>` : ''}</button>`; }).join('')
-    + `<button id="ult" class="${B.breach >= 100 && !why(d.ult) && !busy ? 'ready' : ''}" data-m="${d.ult}" style="--p:${B.breach}%" ${why(d.ult) || busy ? 'disabled' : ''}><b>${MOVES[d.ult].n}</b><span>${B.breach >= 100 ? MOVES[d.ult].d : `Breach bar ${Math.floor(B.breach)}%. When it is full, one hero can use a big move.`}</span></button>`;
+    + `<button id="ult" class="${B.breach >= 100 && !why(d.ult) && !busy ? 'ready' : ''}" data-m="${d.ult}" style="--p:${B.breach}%" ${why(d.ult) || busy ? 'disabled' : ''}><b>${MOVES[d.ult].n}</b><span>${B.breach >= 100 ? MOVES[d.ult].d : `Breach bar ${Math.floor(B.breach)}%.${pals ? '' : ' When it is full, one hero can use a big move.'}`}</span></button>`
+    + (pals ? `<button id="bond" class="${aim === 'bond' ? 'on' : ''}" data-m="bond" title="${MOVES.bond.d}" ${why('bond') || busy ? 'disabled' : ''}><b>&#9829; ${one.length === 1 ? duoName(h.key, one[0].key) : 'Together'}</b><span>${why('bond') && !h.acted ? why('bond') : one.length === 1 ? 'with ' + nick(one[0].key) : 'Two friends, one big hit'}</span></button>` : '');
   box.querySelectorAll('[data-m]').forEach(b => b.onclick = () => tapMove(b.dataset.m));
 }
 
@@ -92,7 +94,8 @@ addEventListener('error', e => { if (e.error && !(Q.has('test') || window.TESTIN
 function nextHero() { const l = B.aliveH().filter(h => !h.acted); if (!l.find(h => h.id === sel)) sel = l[0]?.id || sel; }
 function tapUnit(id) {
   if (!B || busy) return; Sound.wake(); const u = [...B.heroes, ...B.foes].find(x => x.id === id); if (!u || !u.up) return;
-  if (aim && B.targets(aim).includes(u)) return go(aim, u);
+  if (aim === 'bond' && !mate) { const me = B.heroes.find(x => x.id === sel); if (B.mates(me).includes(u)) { mate = u; const l = B.aliveF(); if (l.length === 1) return go('bond', l[0]); Sound.play('tap'); return refresh(); } }
+  else if (aim && B.targets(aim).includes(u)) return go(aim, u);
   Sound.play('tap'); aim = null;
   const signs = Object.keys(u.s).filter(k => SIGNS[k] && u.s[k]).map(k => `<span class="sign ${k}"><img src="${Icons(k)}" alt=""></span> <b>${SIGNS[k][0]}:</b> ${SIGNS[k][1]}`).join(' ');
   if (u.side === 'hero') { sel = u.id; info = `<b>${u.name}:</b> ${HEROES[u.key].souls ? 'He has both passives. ' + HEROES[u.key].souls.map(k => HEROES[k].how).join(' ') : HEROES[u.key].passive} ${signs}`; }
@@ -101,17 +104,18 @@ function tapUnit(id) {
 }
 function tapMove(k) {
   if (!B || busy) return; Sound.wake(); const h = B.heroes.find(x => x.id === sel); if (!h || B.canUse(h, k)) return; info = '';
+  mate = null; if (k === 'bond' && aim !== k) { const ms = B.mates(h), f = B.aliveF(); if (ms.length === 1) mate = ms[0]; if (mate && f.length === 1) return go(k, f[0]); Sound.play('tap'); aim = k; return refresh(); }
   if (aim === k) { aim = null; return refresh(); } const l = B.targets(k), t = MOVES[k].target;
   if (t === 'self' || t === 'all') return go(k); if (l.length === 1 && t === 'enemy') return go(k, l[0]);
   Sound.play('tap'); aim = k; refresh();
 }
 async function go(k, t) {
   const h = B.heroes.find(x => x.id === sel), b = B; aim = null; info = ''; busy = true; refresh();
-  try { await b.act(h, k, t); } catch (e) { return trouble(e); } if (B !== b) return; busy = false;
+  try { await b.act(h, k, t, mate); } catch (e) { return trouble(e); } if (B !== b) return; busy = false;
   if (b.over) return done(b.over); nextHero(); refresh();
 }
 addEventListener('keydown', e => {
-  if (app.dataset.mode === 'battle' && !$('#sheet').classList.contains('on')) { const h = B && HEROES[sel]; if (h && '1234'.includes(e.key)) tapMove([...h.moves, h.ult][e.key - 1]); if (e.key === 'Escape') { aim ? (aim = null, refresh()) : menu(); } }
+  if (app.dataset.mode === 'battle' && !$('#sheet').classList.contains('on')) { const h = B && HEROES[sel]; if (h && '12345'.includes(e.key)) tapMove([...h.moves, h.ult, 'bond'][e.key - 1]); if (e.key === 'Escape') { aim ? (aim = null, refresh()) : menu(); } }
   if (app.dataset.mode === 'story' && (e.key === ' ' || e.key === 'Enter') && document.activeElement !== $('#skip')) { e.preventDefault(); $('#box').click(); }
 });
 
@@ -138,7 +142,9 @@ const show = {
   foeTurn:async () => { info = ''; app.classList.add('foeTurn'); refresh(); await wait(320); },
   locked:async ({ u }) => { pop(u, 'Locked up', 'bad small'); await wait(300); },
   ult:async ({ u, k }) => { Sound.play('ult'); const c = $('#cut'); c.style.setProperty('--c', HEROES[u.key].color); c.innerHTML = `<div><img src="${pic(u.key + (hasPose(u.key) ? '_atk' : ''))}" alt=""><b>${MOVES[k].n}</b></div>`; c.className = 'on'; await wait(950); c.className = ''; },
+  bond:async ({ u, m }) => { Sound.play('ult'); const c = $('#cut'), f = h => `<img src="${pic(h.key + (hasPose(h.key) ? '_atk' : ''))}" alt="">`; c.style.setProperty('--c', HEROES[u.key].color); c.style.setProperty('--c2', HEROES[m.key].color); c.innerHTML = `<div class="pair">${f(u)}${f(m)}<b>${duoName(u.key, m.key)}</b></div>`; c.className = 'on'; await wait(1050); c.className = ''; pose(u, '_atk'); pose(m, '_atk'); setTimeout(() => { for (const x of [u, m]) pose(x, x.up ? '' : '_ko'); }, 900); Fx.ring(mid(u), HEROES[u.key].color, 60, 420); Fx.ring(mid(m), HEROES[m.key].color, 60, 420); },
   move:async ({ u, k, t, tangled }) => {
+    if (k === 'bond') { acting = u.id; if (tangled) pop(u, 'tangled: half', 'bad small'); return refresh(); }
     acting = u.id;
     if (tangled) pop(u, 'tangled: half', 'bad small'); refresh(); const a = mid(u, .45);
     if (k === 'gnaw' || k === 'slash' || k === 'blade' || k === 'lash' || k === 'claws' || k === 'constrict' || k === 'fang' || (k === 'devour' && t.hp > t.max * B.biteLine())) return lunge(u, t);
@@ -210,15 +216,15 @@ const show = {
 
 /* ---------- a fight, from start to end ---------- */
 async function startFight(st) {
-  fight = st; mode('battle'); app.classList.remove('dark', 'foeTurn'); $('#units').innerHTML = ''; els = {}; sel = aim = acting = null; info = ''; busy = true; $('#cards').dataset.n = '';
+  fight = st; mode('battle'); app.classList.remove('dark', 'foeTurn'); $('#units').innerHTML = ''; els = {}; sel = aim = acting = mate = null; info = ''; busy = true; $('#cards').dataset.n = '';
   Rooms.on(null, st.bg || FLOOR_BG[st.floor]); $('#water').style.height = 0; Sound.music(st.boss ? (st.floor >= ORDERS ? (st.fight.includes('fal125') ? 'fal' : 'king') : st.floor >= HAVEN ? 'host' : st.floor >= LIGHT ? 'gate' : st.floor >= WET ? 'king' : 'boss') : st.floor >= ORDERS ? 'order' : st.floor >= HAVEN ? 'haven' : st.floor >= LIGHT ? 'night' : st.floor >= WET ? 'sewer' : st.floor > 2 ? 'deep' : 'fight'); top_();
-  S.run.diff = S.set.diff; S.run.perk = st.floor || st.free ? perk() : {}; const run = JSON.parse(JSON.stringify(S.run)), b = B = new Battle({ party:st.party || team(), foes:st.fight, floor:st.floor, run, view:async (w, i, bt) => { if (B !== bt || !show[w]) return; try { await show[w](i); } catch (e) { if ((Q.has('test') || window.TESTING)) throw e; console.error('effect ' + w, e); } } });
+  S.run.diff = st.diff || S.set.diff; S.run.perk = !st.rush && (st.floor || st.free) ? perk() : {}; S.run.bonds = bondsFor(st.party || team(), st); const run = JSON.parse(JSON.stringify(S.run)), b = B = new Battle({ party:st.party || team(), foes:st.fight, floor:st.floor, run, view:async (w, i, bt) => { if (B !== bt || !show[w]) return; try { await show[w](i); } catch (e) { if ((Q.has('test') || window.TESTING)) throw e; console.error('effect ' + w, e); } } });
   [...b.heroes, ...b.foes].forEach(unit); if (run.perk?.pet) petUnit(run.perk.pet); place(); await b.start(); if (B !== b) return; busy = false; nextHero(); refresh();
 }
-function top_() { const l = fight.map || fight.free ? [] : STEPS.filter(s => (s.fight || s.fork) && s.floor === fight.floor && (!s.floor || s.boss)); $('#where').textContent = fight.free ? 'Freeplay' : FLOOR_NAMES[fight.floor]; $('#dots').innerHTML = l.map(s => `<i class="${s.boss ? 'b ' : ''}${STEPS.indexOf(s) === S.step ? 'now' : STEPS.indexOf(s) < S.step ? 'on' : ''}"></i>`).join(''); }
+function top_() { const l = fight.map || fight.free ? [] : STEPS.filter(s => (s.fight || s.fork) && s.floor === fight.floor && (!s.floor || s.boss)); if (fight.rush) { $('#where').textContent = `Boss ${S.rush.i + 1} of ${rushOf().l.length}`; $('#dots').innerHTML = ''; return; } $('#where').textContent = fight.free ? 'Freeplay' : FLOOR_NAMES[fight.floor]; $('#dots').innerHTML = l.map(s => `<i class="${s.boss ? 'b ' : ''}${STEPS.indexOf(s) === S.step ? 'now' : STEPS.indexOf(s) < S.step ? 'on' : ''}"></i>`).join(''); }
 function water() { const n = !B || B.floor < WET || B.floor >= LIGHT ? 0 : B.flood ? 32 : (B.round % 3) * 9 + 3, w = $('#water'); w.style.height = n + '%'; w.classList.toggle('high', n > 25); }
 function done(how) {
-  if (fight.free) return freeDone(how);
+  if (fight.rush) return rushDone(how); if (fight.free) return freeDone(how);
   if (how === 'lose') { S.run.help = Math.min(4, (S.run.help || 0) + 1); save(); return lost(); }
   return won();
 }
@@ -226,6 +232,7 @@ function lost() {
   sheet(`<h2>Contained</h2><p>The doors close again. But Radiant already knows how to open them.</p><p>You keep all your pages, and everyone starts again with full health. <b>You learned how they fight: enemies now hit ${S.run.help * 10}% softer here.</b></p>${B.breach >= 100 ? '<p>Tip: your Breach bar was full. Use the big move before it gets dangerous.</p>' : ''}<button class="btn main" id="again">Try again</button>${S.set.diff !== 'easy' ? '<button class="btn alt" id="easier">Try again on Easy</button>' : ''}${!fight.party && roster().length > 4 ? '<button class="btn alt" id="swap">Change the team</button>' : ''}${fight.floor ? '<button class="btn alt" id="way">Walk back</button>' : ''}<button class="btn alt" id="out">Leave</button>`, { again:() => { S.run.hp = {}; save(); startFight(fight); }, easier:() => { S.run.hp = {}; S.set.diff = 'easy'; save(); startFight(fight); }, swap:() => teamSheet('Change the team', '', () => { S.run.hp = {}; save(); startFight(fight); }), way:() => { S.run.hp = {}; if (fight.boss) S.step = floorSteps(fight.floor).first; save(); play(); }, out:home });
 }
 function won() {
+  growBonds(B);
   S.run = B.run; for (const k of ORDER) if (S.run.hp[k] != null) { const m = Battle.maxHp(k, S.run); S.run.hp[k] = Math.round(Math.min(m, S.run.hp[k] + m * (fight.rest ? .8 : S.run.pages.includes('t4') ? .5 : .3))); }
   if (fight.map) S.map.done.push(fight.map); else { S.step++; if (fight.boss) S.map = null; } S.owed = fight.floor > 0 ? fight.pages ?? 1 : 0; S.last = fight.fight.filter(k => !FOES[k].boss); if (fight.hard || (fight.boss && !lastOfWorld(fight.floor))) S.gift = 1; S.offer = S.owed ? offer() : null; save(); play();
 }
@@ -259,6 +266,7 @@ async function scene(st) {
 /* ---------- moving through the game ---------- */
 function play() {
   closeSheet(); const st = STEPS[S.step]; if (S.owed) { mode('story'); B = null; $('#cast').innerHTML = ''; $('#text').textContent = ''; $('#who').textContent = ''; return pages(); }
+  if (S.free && S.rush?.on) return rushFight(); if (S.newBonds?.length && !S.free) return bondSheet();
   if (S.gift) return specials();
   if (worldEnds(st)) return;
   const c = CHAPTERS.findIndex(x => x.at === S.step); if (c >= 0) { S.starts = S.starts || {}; S.starts[c] = JSON.parse(JSON.stringify(S.run)); } S.far = Math.max(S.far || 0, S.step); save(); if (!S.free) setTimeout(warm, 60);
@@ -286,7 +294,8 @@ function title() {
   sceneNo++; B = null; closeSheet(); app.classList.remove('dark', 'foeTurn'); mode('title'); Rooms.on(null, 'office'); Sound.music('title');
   const at = S.run && STEPS[S.step] && !STEPS[S.step].end ? CHAPTERS[chapterOf(S.step)] : null, crew = S.run ? four() : START;
   $('#gang').innerHTML = crew.map(k => `<img src="${pic(k)}" alt="${HEROES[k].name}">`).join('');
-  $('#start').innerHTML = `${at ? `<button class="btn main" id="cont">Continue <small>${at.n}</small></button>` : ''}<button class="btn${at ? '' : ' main'}" id="go">${at ? 'Choose a floor' : 'Play'}</button><button class="btn" id="freego">Freeplay <small>try anything</small></button><button class="btn" id="opt">Settings</button>`;
+  $('#start').innerHTML = `${at ? `<button class="btn main" id="cont">Continue <small>${at.n}</small></button>` : ''}<button class="btn${at ? '' : ' main'}" id="go">${at ? 'Choose a floor' : 'Play'}</button><button class="btn" id="freego">Freeplay <small>try anything</small></button><div class="twoh"><button class="btn" id="book">Book</button><button class="btn" id="opt">Settings</button></div>`;
+  $('#book').onclick = () => { Sound.wake(); Sound.play('page'); shelf = 0; book(); };
   if (at) $('#cont').onclick = () => { Sound.wake(); Sound.play('page'); const c = catchUp(); if (c.length) { S.met = null; return select(); } play(); };
   $('#go').onclick = () => { Sound.wake(); Sound.play('page'); select(); }; $('#freego').onclick = () => { Sound.wake(); Sound.play('page'); freeplay(); }; $('#opt').onclick = () => { Sound.wake(); menu(); };
 }
@@ -330,7 +339,7 @@ function select() {
 function leaving(f, now) { sheet(`<h2>Leave this fight behind?</h2><p>You are in the middle of ${CHAPTERS[now].n}. If you go on, that part starts again from its beginning. Everything you unlocked stays open.</p><button class="btn main" id="yes">Go</button><button class="btn alt" id="no">Stay</button>`, { yes:f, no:() => {} }); }
 function heroFile(k) {
   const h = HEROES[k], ms = h.souls ? h.souls.flatMap(q => [...HEROES[q].moves, HEROES[q].ult]) : [...h.moves, h.ult];
-  sheet(`<div class="file" style="--c:${h.color}"><div class="mug"><img src="${pic(k)}" alt=""></div><div><h2>${h.name}</h2><p><b>Subject ${h.id}. ${h.role}, ${h.title}.</b> ${chips(k)}</p><p>${h.how}</p><p>${h.passive}</p></div></div><ul class="ms">${ms.map(m => `<li><b>${MOVES[m].n}${MOVES[m].ult ? ' (big move)' : ''}</b>${MOVES[m].d}</li>`).join('')}</ul><button class="btn main" id="ok">Close</button>`, { ok:() => {} }, 1);
+  sheet(`<div class="file" style="--c:${h.color}"><div class="mug"><img src="${pic(k)}" alt=""></div><div><h2>${h.name}</h2><p><b>Subject ${h.id}. ${h.role}, ${h.title}.</b> ${chips(k)}</p>${STORY[k] ? `<p>${STORY[k]}</p>` : ''}</div></div>${STORY[k] ? '<h3>In a fight</h3>' : ''}<p>${h.how} ${h.passive}</p><ul class="ms">${ms.map(m => `<li><b>${MOVES[m].n}${MOVES[m].ult ? ' (big move)' : ''}</b>${MOVES[m].d}</li>`).join('')}</ul>${h.souls ? '' : bondList(k)}<button class="btn main" id="ok">Close</button>`, { ok:() => {} }, 1);
 }
 /* a save code: so nobody loses the game when the browser forgets it, or to go on with it on another device */
 const codeOf = () => { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); return 'FAL125-' + btoa(unescape(encodeURIComponent(JSON.stringify(o)))); };
@@ -342,7 +351,7 @@ function menu() {
   const wk = app.dataset.mode === 'walk', g = (B && app.dataset.mode === 'battle') || wk, got = S.run?.pages || [], seg = (id, l, v) => `<div class="seg" id="${id}">${l.map(([k, n]) => `<button data-v="${k}" aria-pressed="${String(v) === k}">${n}</button>`).join('')}</div>`;
   sheet(`<h2>${g ? 'Menu' : 'Settings'}</h2><div class="row"><b>Difficulty</b>${seg('diff', Object.keys(DIFF).map(k => [k, DIFF[k].n]), S.set.diff)}</div>${g ? '<p>A new difficulty starts with the next fight.</p>' : ''}<div class="row"><b>Battle speed</b>${seg('spd', [['false', 'Normal'], ['true', 'Fast']], S.set.fast)}</div>
     <div class="row"><label for="mv"><b>Music</b></label><input type="range" id="mv" min="0" max="1" step=".05" value="${S.set.music}"></div><div class="row"><label for="sv"><b>Sounds</b></label><input type="range" id="sv" min="0" max="1" step=".05" value="${S.set.sfx}"></div>
-    ${!g ? '<div class="row"><b>Your save</b><span class="twoh"><button class="btn alt" id="keep">Copy save code</button><button class="btn alt" id="load">Use a save code</button></span></div>' : ''}${g && got.length ? `<p><b>Your pages</b></p><ul class="got">${got.map(p => `<li><b>${PAGES[p].n}:</b> ${PAGES[p].d}</li>`).join('')}</ul>` : ''}<button class="btn main" id="ok">${wk ? 'Go on' : g ? 'Back to the fight' : 'Done'}</button><div class="twoh"><button class="btn alt" id="help">How to play</button><button class="btn alt" id="types">Type list</button></div>${g && !wk && S.free ? '<button class="btn alt" id="cheat">Win this fight now</button>' : ''}${g ? `<button class="btn alt" id="quit">${wk ? 'Leave to the selection screen' : 'Leave the fight'}</button><p style="margin:10px 0 0">Your game is saved after every fight and scene.</p>` : ''}`, { ok:() => { if (!g && app.dataset.mode === 'title') title(); }, quit:home, types:() => typeSheet(menu), help:() => helpSheet(menu), keep:() => saveCode(), load:() => loadCode(), cheat:() => { const b = B; if (!b || b.over || busy) return; busy = true; b.foes.forEach(f => { f.up = false; f.hp = 0; }); b.checkEnd().then(() => done('win')); } });
+    ${!g ? '<div class="row"><b>Your save</b><span class="twoh"><button class="btn alt" id="keep">Copy save code</button><button class="btn alt" id="load">Use a save code</button></span></div>' : ''}${g && got.length ? `<p><b>Your pages</b></p><ul class="got">${got.map(p => `<li><b>${PAGES[p].n}:</b> ${PAGES[p].d}</li>`).join('')}</ul>` : ''}<button class="btn main" id="ok">${wk ? 'Go on' : g ? 'Back to the fight' : 'Done'}</button><div class="twoh"><button class="btn alt" id="help">How to play</button><button class="btn alt" id="types">Type list</button></div>${g && !wk && S.free && !fight.rush ? '<button class="btn alt" id="cheat">Win this fight now</button>' : ''}${g ? `<button class="btn alt" id="quit">${wk ? 'Leave to the selection screen' : 'Leave the fight'}</button><p style="margin:10px 0 0">Your game is saved after every fight and scene.</p>` : ''}`, { ok:() => { if (!g && app.dataset.mode === 'title') title(); }, quit:home, types:() => typeSheet(menu), help:() => helpSheet(menu), keep:() => saveCode(), load:() => loadCode(), cheat:() => { const b = B; if (!b || b.over || busy) return; busy = true; b.foes.forEach(f => { f.up = false; f.hp = 0; }); b.checkEnd().then(() => done('win')); } });
   const s = (id, f) => $('#' + id).querySelectorAll('button').forEach(b => b.onclick = () => { f(b.dataset.v); b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); save(); });
   s('diff', v => { S.set.diff = v; if (app.dataset.mode === 'select') $('#desk').querySelectorAll('[data-d]').forEach(x => x.setAttribute('aria-pressed', x.dataset.d === v)); }); s('spd', v => { S.set.fast = v === 'true'; fastBtn(); }); $('#mv').oninput = e => { S.set.music = +e.target.value; Sound.set('music', S.set.music); save(); }; $('#sv').oninput = e => { S.set.sfx = +e.target.value; Sound.set('sfx', S.set.sfx); save(); }; $('#sv').onchange = () => Sound.play('hit');
 }

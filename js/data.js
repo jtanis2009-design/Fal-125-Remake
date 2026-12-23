@@ -282,6 +282,9 @@ const MOVES = {
 };
 
 /* What the little signs on a fighter mean */
+/* the shared attack of two heroes with a bond. Once in every fight, it takes the turn of both. */
+MOVES.bond = { n:'Together', target:'enemy', d:'Both hit one enemy, using both turns. A Tank gives both armor, a Healer heals everybody, Damage hits harder.' };
+
 const SIGNS = {
   mark:  ['Marked', 'The next hit does +50%.'],
   eye:   ['Eye', 'The next attack misses.'],

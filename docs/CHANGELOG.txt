@@ -1,6 +1,20 @@
 FAL-125 REMAKE: WHAT CHANGED
 The newest version is at the top.
 
+VERSION R11 (BONDS, BOSS RUSH AND THE BOOK)
+- BONDS are back, but simpler than in the old game: no levels. Two heroes who win 8 fights together, both still standing, become friends. Once in every fight, two friends can use both of their turns for one big attack (the pink button next to the big move). A Tank gives both armor, a Healer heals everybody, Damage hits harder.
+  TEN SPECIAL PAIRS need only 4 wins, and have their own attack and their own talk. You see all bonds in the file of a hero.
+- BOSS RUSH in Freeplay: the bosses of one world, or all 25 in a row. You heal a bit and choose a page after every win. The best score is saved for every difficulty. You can stop and go on later.
+- THE BOOK on the title screen: all 30 heroes and 69 enemies with their story. Who you did not meet yet is only a shadow. For enemies it also shows what they do, which types are strong against them, and how often you beat them.
+- FREEPLAY: you can choose if everybody has a bond, only your own pairs, or nobody.
+- REPAIRED: some fights could go on forever, for example with Caspic as the last one standing. From round 30, the alarm hurts your whole team.
+
+FROM YOUR STORY ARCHIVE: Fuja and Radiant (founders), Snavo and Sna (the dead snake), Gutter, Marrowline and Demure (they won Hot Touch together). The stories of the heroes follow your files.
+MADE UP BY CLAUDE IN R11, NOT CANON YET (change anything)
+- The other five special pairs: Bearer and Eyianix, Fuja and Sna, Red Walker and Soundemon, Sevalio and Stitchheart, Hush and Soundemon.
+- The names of all pair attacks, and everything the heroes say to each other.
+- The stories of all enemies in the book. For the heroes: small jokes, and the stories of Glitch, Claire, Cloak, Wugang, Sevalio and Weeping Angel are thin, because their files are thin.
+
 VERSION R10 (POLISH)
 LOOKS
 - Bosses have a big health bar with their name at the top. The line in the middle shows when they get furious.

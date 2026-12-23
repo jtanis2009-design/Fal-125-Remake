@@ -1,0 +1,138 @@
+/* FAL125 REMAKE: the words of THE BOOK (a story for every hero and enemy) and of the BONDS. Only text in here: change anything you like.
+   What is canon and what was made up is written in docs/CHANGELOG.txt, version R11. */
+
+const STORY = {
+  /* ---- heroes ---- */
+  fuja:'One of the two founders of Fal-125. When the tenth demon got out, he stepped in front of Radiant, and it went into him instead. Now there is a real black hole in his stomach. He locked his own cell door from the inside. He could have walked out on any day.',
+  radiant:'The other founder. He tried for days to bring Fuja back, and when nothing worked he used the reactor. It burned his flesh away and left the radiation inside him. The voice in all the speakers is his. He recorded it in the first year, and he thought it sounded kind.',
+  eyianix:'Nobody saw him arrive. He walked into his cell on his own, grinning. He sees through every eye that floats around him, all the time, and he also sees a little bit of what comes next. He only tells you when it is funny.',
+  bearer:'The first one Fal-125 ever locked up. The army caught him after a long fight. His body is a robot without a soul, and around nine demons live in it. They argue all day about who may steer.',
+  snavo:'Subject 0003. He carries four snakes, and they never stop arguing. When the building tested his cell, all four went quiet at the same time. It lasted eleven seconds. Then he was outside. One of his snakes died, and it did not stay dead.',
+  sna:'One of Snavo\'s snakes died, and then it took over somebody else. That somebody is Sna. The red half of his face is the snake. He was holding a gate shut in the sewers, all alone, and he had forgotten what day it was.',
+  vor:'He drinks blood, and every drop makes him faster, stronger and bigger. Any blood works. The building kept him far away from all of it, and he waited very politely.',
+  redwalker:'He won the death game called Skinwalker\'s Paradise. His curse makes him strong, and every time he uses it, it takes a piece of his skin. The round one on his arm is the Shield of Doom.',
+  caspic:'Seventeen years old. Whatever power you use on him, he can switch it off. That includes locks. His arms do not match, because they were not always his. He could leave every day. He just did not know where to go.',
+  stitchheart:'It never told anybody its name. Its heart hangs on the end of its tail and beats by itself. When it holds the tail out to you, it wants to share the pain. It is gentle with everybody who is gentle.',
+  goodbye:'No one remembers meeting it. The smile is stitched on and never changes. By the time you notice Goodbye, it is already waving.',
+  weepingangel:'A black angel with one enormous eye that cries. She only stands still when somebody looks at her. Her wings look soft, right until they close around you.',
+  dollion:'If he sees you, he can make a doll of you, and what happens to the doll happens to you. Fal-125 had his brother killed. Never say the name of this building to him. He makes a doll of whoever does.',
+  glitch:'It lives in broken screens. Every time somebody makes it angry, it grows a head taller and a bit harder. Nobody has ever seen it stop growing.',
+  wugang:'Born blind, with a cloth over his eyes. He does not see your face. He sees what you did. Every bad thing you do makes his blade heavier.',
+  chaser:'Twenty-seven years old. Above 50 kilometers an hour he cannot stop any more, and he can run 150. He once ran so fast that it burned half of his face. Do not say "bet you can\'t" to him.',
+  tulu:'He goes into one plug and comes out of another. The cord around his neck keeps him connected to our world. If somebody pulls it out, he is stuck in the wire.',
+  renku:'His blades cut air. Not through the air: the air itself. People, he says, are more like butter.',
+  gutter:'Nineteen years old, and hired by Fal-125 to hunt things like you. He opens a dark room between his hands and keeps everything in it. He won Hot Touch together with Marrowline and Demure. He quit his job at the pay desk, in the middle of a fight.',
+  marrowline:'Almost two meters tall, German, and he always smells a little burnt. His head is a cannon and his fuse hangs at the back. The walls of his cell were replaced every month. He won Hot Touch together with Gutter and Demure.',
+  demure:'He smells of grass, even after months under the ground. Moss grows on his face, and all four seasons live in him. Every morning he asks what day it is, and he does not believe the answer. He won Hot Touch together with Gutter and Marrowline.',
+  claire:'A rubber duck head that was glued back together again and again, on a patchwork body. Somebody put her in a closet and never came back. She squeaks. The more you hurt her, the louder it gets.',
+  cloak:'Everything Cloak touches turns into a bomb. That is why those hands are always held so far away from everybody. Cloak would like to shake your hand one day. Not today.',
+  soundemon:'He won the death game Hide and Bleed as Player 9. He still wears the armband of Player 2, his partner in the final. He makes blades out of sound, and they live as long as the noise does.',
+  punchline:'Twenty-six years old, very funny, and he has no idea why he is here. When he laughs, bad things happen to the people around him. DO NOT TELL HIM. He would stop laughing.',
+  hush:'A tall, pale angel without eyes, and the friendliest one in the building. Hush clicks softly and listens to what comes back, only to check that you are still there. The heavy metal suit is not there to protect Hush. It protects everybody else.',
+  lovesick:'The angel is dead. The small red thing behind it is not. It is a very weak parasite, and nobody knows how it took over an angel. The healing light really works.',
+  sevalio:'A medic who works with his own blood and very sharp blades. The worse it looks, the happier he gets.',
+  ano:'An engineer who can bend metal any way he likes. He was allowed to walk everywhere in the building, because he is so peaceful. If he bends too much, his brain stops for a moment. When he is in the room, even dangerous people calm down.',
+  copyright:'You cannot take a picture of him. The picture would have a copy of him in it, and that copy would have a picture. There are at least three of him, and they do not agree on who came first. He always asks before he copies you.',
+
+  /* ---- World 1 ---- */
+  drone:'It flies in circles through the corridors and asks everybody to please go back to their cell. It was built to help lost visitors.',
+  husk:'Somebody who stayed inside for too long. There is almost nobody left in there, but the legs still know the way to you.',
+  medic:'It repairs everything it can find: drones, doors, guards. It once repaired a chair for six hours.',
+  riot:'A guard behind a big shield. He was told you are dangerous. Nobody told him you are only going home.',
+  spotter:'It paints a target on you and lets the others do the rest. It has never hit anything by itself.',
+  bomber:'A husk with a clock on its chest. It counts out loud, and it is always two seconds wrong.',
+  leaker:'It drank something in the laboratory that it should not have. Now it drips. Do not stand under it.',
+  crawler:'The cables in the ceiling were tired of hanging there.',
+  hound:'It smells who is hurt, and it goes there first. The Warden gave it a name, but never told anybody.',
+  worker:'He has been repairing the same pipe since the day the building opened. His coffee break is holy.',
+  mirror:'Pieces of glass, stuck in somebody who looked into the mirrors of the Matron for too long.',
+  brute:'He carries the barrels nobody else wants to carry. The suit is closed from the outside.',
+  door:'Even the doors work for Fal-125. This one enjoys it.',
+  kennel:'He trains the dogs and talks to them more than to people. He has a brother upstairs with the same job.',
+  matron:'She collects faces. She does not want to hurt you, she only wants to see what you used to be. That hurts.',
+  choir:'Many heads and one voice: the voice of Radiant, cut into pieces and glued together again. It only knows one sentence.',
+  foreman:'He ran the night shift, and he still runs it. Nobody ever told him to stop. He had two daughters.',
+  warden:'Fuja and Radiant never hired a Warden. He came with the keys already in his coat. He really believes that he keeps you safe.',
+  /* ---- World 2 ---- */
+  gutterrat:'One rat is not a problem. This is not one rat.',
+  sludge:'Everything that was ever washed down the sink of the laboratory, and it is still hungry.',
+  leech:'It drinks from you and gets better. Vor thinks it has very bad manners.',
+  angler:'You see a friendly little light in the dark water. The light has teeth behind it.',
+  bloat:'It is full of gas, and it floats, and it looks sad. When it bursts, everybody gets some.',
+  eel:'It learned to like the taste of cables. In high water, it does not even have to touch you.',
+  drowned:'They wanted to leave, too. They got as far as the water. Now they hold on to everybody who comes by.',
+  mold:'It started as a grey spot. It grew over a table, then over a room, then over somebody.',
+  ratking:'A hundred rats with their tails tied together, and one crown. He asks for a toll of one finger, and he has never given any change.',
+  sludgemother:'She holds everything that was thrown away, and she sings to it. She would hold you too. It is warm in there. It is also forever.',
+  eelqueen:'The whole pump runs on her. They put a wire in her and called it a contract. She knocked on the gate for help, and Sna held it shut.',
+  mothermold:'Radiant had a small grey spot in a dish, on a Tuesday. He washed the dish. She remembers.',
+  drownedking:'The very first one who got out, before the subjects had numbers. He already had his hand on the ladder. Then the voice said please, and nobody had ever said please to him before.',
+  /* ---- World 3 ---- */
+  houndpup:'It got out of the kennels and never stopped running. It bites, but it also brings the stick back.',
+  signalcrow:'It is a camera that somebody put feathers on. Real crows stay away from it.',
+  strayround:'Somebody shot it years ago. It is still looking for the person it was meant for.',
+  floodlight:'It does not blink, and it does not sleep. It thinks everybody wants to be seen.',
+  fencewraith:'People who tried to climb the fence became a part of it. In the wind, it sounds like whispering.',
+  nullsoldier:'No name, no face and no number on the uniform. It asks for orders in an empty radio.',
+  razorhusk:'It walked into the wire and kept walking. The wire came along.',
+  checkpoint:'It says stop, and then it shoots, and then it asks who you are.',
+  deadtree:'A tree that walks. In a forest where nothing grows, it is the only thing that ever moved.',
+  houndmaster:'The brother of the Kennel Master. He called downstairs every evening. One day, nobody answered the phone.',
+  sharded:'He walked to the end of the forest, and there was a wall of glass with a sky painted on it. He walked into it. It broke, and so did he.',
+  warden2:'The same coat and the same red eye, but somebody else is inside. There is always a Warden. It says so on a list with a black seal.',
+  foreman2:'A whole building of lights and guns that wants to see your papers. There is no paper that says you may leave. There never was one.',
+  gatekeeper:'He guards a gate without a wall. He was told to find out who is a survivor, and there is only one way to test that.',
+  /* ---- World 4 ---- */
+  neighbor:'They wave with the left hand. All of them, always at the same moment. The casserole has your name on it.',
+  volunteer:'So happy to help! Just sign here. And here. And here. Do not read it, that takes so long.',
+  counselor:'Everybody hugs everybody at five o\'clock. If you do not come to the hug, the hug comes to you.',
+  songbird:'It sings one song, and it is always the same one. After a while you catch yourself humming along.',
+  wagon:'It drives over your foot and gives you pie. It is sorry. It is always sorry. It does it again.',
+  returned:'Somebody left, once. They came back, and now they are happy. Do not look at the eyes for too long.',
+  nicelamp:'It is warm and it hums. Radiant knew that hum right away. He built it.',
+  greeter:'He has been smiling since the day the street opened. He never gets angry, not even at the end. He really thought you would stay.',
+  cook:'His table has no end, and nobody ever leaves it hungry. Nobody ever leaves it at all. Please do not ask what is in the soup.',
+  nightnurse:'Lights out at nine. She tucks you in, and tighter, and tighter. Your name was on the bed before you came.',
+  gardener:'Some people wanted to leave the garden. He plants those. Look how green it is.',
+  thehost:'He gave you a street, soup and a sun. Behind his smile are a small red light and a speaker. The Safe Haven was one more room of the building, and he was its nicest door.',
+  /* ---- World 5 ---- */
+  agent:'His job is to bring you back. He has a net, a form and a very long list, and he only gets paid for whole ones.',
+  tracker:'It counted your steps from the fence to the gate. It is a little proud of you.',
+  siren:'It has been screaming since you left, for eleven days, without a break.',
+  handler:'He gives the monsters their medicine, and he is not gentle with them. He says he is only the handler.',
+  restrainer:'Four arms and forty pairs of cuffs. It was designed for one subject only. It will not say for which one.',
+  vanguard:'They stand in front of the most important doors. None of them knows what is behind the door.',
+  cullbeast:'It was on a list of things that had to go. It heard about the list.',
+  recoverychief:'He lost four subjects, and thirty came back. That does not fit in his paperwork. He has the signature of the directors on everything.',
+  protozero:'Somebody tried to make Fuja and Radiant again, on purpose, in one body. They never finished it. It is hungry, and it is too bright, and it does not know why.',
+  announcer:'It took the voice of Radiant and made it "better". It can make him say anything now. Every word sounds real.',
+  accountant:'Everything has a price, and he wrote it all down: every meal, every lamp, every night. He does not know who is at the top. If he did, there would be a book about him, too.',
+  fal125:'It is made of locks and lamps and speakers, and it is breathing. Fuja and Radiant told it one thing: hold the door shut. Nobody ever told it that it could stop. It was counting you, to see if you were all right.'
+};
+
+/* ---------- bonds ---------- */
+const BOND_AT = 8, BOND_SOON = 4;   /* so many fights must two heroes win together, both still standing. Special pairs need fewer. */
+const pairOf = (a, b) => [a, b].sort().join('|');
+/* special pairs: the name of their attack, and what they say when they become friends. canon:1 = they know each other in the story archive */
+const DUOS = {
+  'fuja|radiant':{ n:'Directors First', canon:1, say:[['fuja', 'You came to my door every morning.'], ['radiant', 'You never answered.'], ['fuja', 'I was standing right behind it.']] },
+  'sna|snavo':{ n:'Five Snakes', canon:1, say:[['snavo', 'One of mine died once. I looked for it for a long time.'], ['sna', 'I know. It still likes you.'], ['snavo', 'Can I say hello to it?']] },
+  'gutter|marrowline':{ n:'Hot Touch', canon:1, say:[['gutter', 'Same as last time? I open the door, you shoot through it?'], ['marrowline', '*points at himself, then at the door, and nods very fast*']] },
+  'demure|gutter':{ n:'Winter Storage', canon:1, say:[['demure', 'You kept some of my snow. After the game.'], ['gutter', 'I keep everything. Do you want it back?'], ['demure', 'No. Now it has a place.']] },
+  'demure|marrowline':{ n:'Dry Summer', canon:1, say:[['demure', 'I make it summer. The grass gets dry. Then you.'], ['marrowline', '*his fuse starts to burn, all by itself*']] },
+  'bearer|eyianix':{ n:'Two Loud Doors', say:[['eyianix', 'All those years next to your cell. I heard every word the nine said.'], ['bearer', 'The nine say: you laughed at the wrong places.'], ['eyianix', 'I laughed early. I knew how it ended.']] },
+  'fuja|sna':{ n:'I Have You', say:[['fuja', 'If I get too hungry, hold me.'], ['sna', 'I held a gate for a week. I can hold you.']] },
+  'redwalker|soundemon':{ n:'Last Two Standing', say:[['soundemon', 'You won one too. I can hear it in the way you sit. Your back is always to the wall.'], ['redwalker', 'After mine I did not trust anybody. Then you lot came along.']] },
+  'sevalio|stitchheart':{ n:'Good Stitches', say:[['sevalio', 'Who made these stitches? They are beautiful.'], ['stitchheart', '*holds out its tail, and the heart beats faster*'], ['sevalio', 'Oh. You did them yourself.']] },
+  'hush|soundemon':{ n:'Duet', say:[['hush', 'Click. You are still there. That is nice.'], ['soundemon', 'That click is a perfect A. Do it again, and I will build something on it.']] }
+};
+/* what a hero says when a friend and this hero become a pair */
+const PALS = {
+  fuja:'Stay behind me. I mean that in a nice way.', radiant:'I wrote your name in the notebook. On a good page.', eyianix:'I saw this coming. I just did not think I would like it.', bearer:'The nine took a vote. It was nine to zero. They like you.',
+  snavo:'The snakes want to sit on your side.', sna:'You are on the right side of me now.', vor:'I do not want your blood any more. That is new.', redwalker:'I would let you stand behind my back. I do not say that to people.', caspic:'I can switch off a lot of things. I will leave this one on.',
+  stitchheart:'*ties its tail around your wrist, very softly*', goodbye:'You remembered me. Nobody ever does that.', weepingangel:'You may look away. I will not hurt you.', dollion:'I made a doll of you. It sits on the good shelf.', glitch:'y-y-you do not make me angry. w-w-weird.',
+  wugang:'I looked for your sins. I stopped counting. They do not matter.', chaser:'You are almost as fast as me. ALMOST.', tulu:'If I get stuck in a wire, you are the one who may pull.', renku:'I will cut a door for you, whenever you want one.', gutter:'I have a room for things I want to keep. You are in there. Only your name, relax.',
+  marrowline:'*pats you on the head, which hurts a bit*', demure:'It feels like spring when you are here. Real spring.', claire:'You came to get me out. I squeaked. That was a thank you.', cloak:'One day I will shake your hand. I promise. I am practising with stones.', soundemon:'Your footsteps are in tune. Do not change them.',
+  punchline:'You laugh at my jokes before I say them! I like that.', hush:'I know the sound of your heart now. I can find you anywhere.', lovesick:'We like you! Both of us. The dead one, too.', sevalio:'Try not to get hurt. But if you do, I call first.', ano:'I made you a small bird. It is made of handcuffs.', copyright:'I will never copy you. There should be only one.'
+};
+if (typeof module !== 'undefined') module.exports = { STORY, BOND_AT, BOND_SOON, pairOf, DUOS, PALS };

@@ -13,7 +13,7 @@ class Battle {
       const h = HEROES[k], max = Battle.maxHp(k, run);
       return { side:'hero', key:k, id:k, name:h.name, max, hp:Math.max(1, Math.min(max, run.hp[k] ?? max)), atk:h.atk, meter:0, cd:{}, s:{}, acted:false, up:true, regrow:k === 'eyianix' || !!h.souls?.includes('eyianix'), souls:h.souls, m:h.souls && Object.fromEntries(h.souls.map(x => [x, 0])) };
     });
-    this.perk = run.perk || {}; this.soulBox = {};
+    this.perk = run.perk || {}; this.soulBox = {}; this.pairs = run.bonds || []; this.paired = false; this.met = [...foes];
     const b = this.hero('bearer'); if (b && this.has('b1')) b.meter = 4;
     const r = this.hero('radiant'); if (r) r.meter = 20;
     const sn = this.hero('snavo'); if (sn) sn.meter = 4; if (this.has('n3') && this.hero('sna')) for (const h of this.heroes) h.s.armor = 15; this.spare = this.has('t8');
@@ -33,6 +33,9 @@ class Battle {
     return this.soulBox[k] = this.soulBox[k] || new Proxy(f, { get:(t, p) => p === '_raw' ? t : p === 'key' ? k : p === 'meter' ? t.m[k] : t[p], set:(t, p, v) => { if (p === 'meter') t.m[k] = v; else t[p] = v; return true; } });
   }
   is(u, k) { return u.key === k || !!u.souls?.includes(k); }
+  /* friends (bonds). mates: who can attack together with h right now */
+  friends(h) { return h && !h.souls ? this.heroes.filter(x => x !== h && !x.souls && this.pairs.includes([h.key, x.key].sort().join('|'))) : []; }
+  mates(h) { return this.over || this.paired || !h || !h.up || h.acted ? [] : this.friends(h).filter(x => x.up && !x.acted); }
   aliveH() { return this.heroes.filter(h => h.up); }
   aliveF() { return this.foes.filter(f => f.up); }
   pick(l) { return l[Math.floor(this.rnd() * l.length)]; }
@@ -84,6 +87,7 @@ class Battle {
   canUse(h, k) {
     const m = MOVES[k];
     if (this.over || !h.up || h.acted) return 'Already moved';
+    if (k === 'bond') return this.paired ? 'Used in this fight' : this.mates(h).length ? '' : 'No friend is free';
     if (m.ult) return this.breach >= 100 ? '' : 'Breach bar not full';
     if (h.cd[k] > 0 && !(k === 'shriek' && this.wild(h))) return h.cd[k] === 1 ? 'Ready next round' : 'Ready in ' + h.cd[k] + ' rounds';
     if (m.parts) { const w = m.parts.map((p, i) => this.halfWhy(this.hero(h.souls[i]), p)); return w[0] && w[1] ? w[0] : ''; }
@@ -103,8 +107,8 @@ class Battle {
   targets(k) { const t = MOVES[k].target; return t === 'enemy' ? this.aliveF() : t === 'ally' ? this.aliveH() : []; }
 
   /* ---------- hero moves ---------- */
-  async act(h, k, t) {
-    if (this.canUse(h, k)) return false;
+  async act(h, k, t, mate) {
+    if (this.canUse(h, k)) return false; if (k === 'bond') { this.mate = this.mates(h).includes(mate) ? mate : this.mates(h)[0]; this.mate.acted = true; this.paired = true; }
     const m = MOVES[k]; h.acted = true; this.bit.clear();
     this.boost = (this.order === 'first' ? this.first ? 1.6 : this.aliveH().every(x => x.acted) ? .7 : 1 : 1) * (this.first && this.has('t2') ? 1.3 : 1) * (h.s.tangle ? .5 : 1) * (this.has('t5') ? 1.1 : 1); this.first = false;
     const tangled = h.s.tangle; delete h.s.tangle;
@@ -117,6 +121,13 @@ class Battle {
     await this.checkEnd();
     if (!this.over && this.aliveH().every(x => x.acted)) await this.endTurn();
     return true;
+  }
+  /* two friends, one attack */
+  async m_bond(h, t) {
+    const l = [h, this.mate]; await this.v('bond', { u:h, m:this.mate, t }); delete this.mate.s.tangle;
+    for (const x of l) if (HEROES[x.key].role === 'Tank') for (const y of l) await this.armor(y, 20);
+    for (const x of l) { const to = t.up ? t : this.aliveF()[0]; if (to && x.up) await this.hit(x, to, HEROES[x.key].role === 'Damage' ? 2 : 1.6, { fx:'slash' }); }
+    for (const x of l) if (HEROES[x.key].role === 'Healer') for (const y of this.aliveH()) await this.heal(y, y.max * .15, 1);
   }
   async fused(h, m, t) {
     const base = this.boost;
@@ -412,7 +423,7 @@ class Battle {
     if (m.self === 'rage') { f.s.rage = 1; await this.v('sign', { u:f, k:'rage' }); }
     if (m.squad) for (const x of this.aliveF()) if (!(m.squad === 'rage' && x === f)) { /* a shield wall raised now protects them during your next turn */ x.s[m.squad === 'guard' ? 'wall' : m.squad] = 1; await this.v('sign', { u:x, k:m.squad }); }
     if (m.call) {
-      if (this.aliveF().length < 4) { const n = this.makeFoe(m.call); this.foes = this.foes.filter(x => x.up); this.foes.push(n); await this.v('call', { u:n }); }
+      if (this.aliveF().length < 4) { const n = this.makeFoe(m.call); this.foes = this.foes.filter(x => x.up); this.foes.push(n); this.met.push(m.call); await this.v('call', { u:n }); }
       else { const t = this.pick(this.aliveH()); if (t) await this.strike(f, t, { hit:1, fx:'claw' }); }
     }
     if (m.hit) {
@@ -434,6 +445,8 @@ class Battle {
 
   async endRound() {
     await this.checkEnd(); if (this.over) return;
+    /* no fight can go on forever (Caspic alone could cancel everything): from round 30 the alarm hurts your team, more every round */
+    if (this.round >= 30) { for (const h of this.aliveH()) await this.lose(h, h.max * .1 * (this.round - 29), 'alarm'); await this.checkEnd(); if (this.over) return; }
     if (this.perk.pet) { const p = FOES[this.perk.pet], l = this.aliveF(); if (l.length) { const m = p.moves.find(x => x.hit) || { hit:1 }; await this.v('pet', {}); await this.hit({ side:'hero', key:this.perk.pet, id:'pet', name:p.name, atk:p.atk * FLOOR_ATK[this.floor] * .8, s:{}, up:true, hp:1, max:1 }, this.pick(l), m.hit, { fx:m.fx, flat:1, quick:1 }); await this.checkEnd(); if (this.over) return; } }
     const ch = this.hero('chaser'); if (ch && ch.up && ch.meter) { this.boost = 1; for (let i = 0; i < ch.meter; i++) { const l = this.aliveF(); if (l.length) await this.hit(ch, this.pick(l), .32 * (this.has('k2') ? 1.5 : 1), { fx:'slash', quick:1 }); } await this.checkEnd(); if (this.over) return; }
     const r = this.hero('radiant');

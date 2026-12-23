@@ -26,12 +26,14 @@ async function play(b) {
       else if (br) mv = br.meter >= 7 ? [br, 'legion'] : ok(br, 'stretch') && F.length > 1 ? [br, 'stretch', focus] : [br, 'blade', focus];
       else mv = food && ok(f, 'devour') ? [f, 'devour', food] : ok(f, 'horizon') && f.hp / f.max > .35 ? [f, 'horizon'] : ok(f, 'devour') && f.meter ? [f, 'devour', focus] : [f, 'gnaw', focus];
     }
+    { const h = b.aliveH().find(x => b.mates(x).length); if (h && (F.some(x => x.boss) || b.round > 1)) mv = [h, 'bond', focus]; }
     if (!await b.act(...mv)) throw Error('bad move ' + mv[1]);
     for (const u of [...b.heroes, ...b.foes]) if (!(u.hp >= 0 && u.hp <= u.max)) throw Error('bad health ' + u.key + ' ' + u.hp);
   }
   if (!b.over) throw Error('never ended'); return b;
 }
-(async () => {
+module.exports = { play };
+if (require.main === module) (async () => {
   const st = fights.map(() => ({ win:0, n:0, rounds:0, hp:0, down:0 })); let clean = 0;
   for (let i = 0; i < N; i++) {
     const run = { pages:[], hp:{}, bonus:{}, breach:0, diff, perk:PERK }; let first = true;
