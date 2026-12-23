@@ -13,7 +13,11 @@ async function play(b) {
     if (kind === 'simple' || (kind === 'human' && rnd() < .4)) {   /* human = makes a careless move 4 out of 10 times */ const h = b.aliveH().find(x => !x.acted), l = D.HEROES[h.key].moves.concat(D.HEROES[h.key].ult).filter(m => ok(h, m)); const m = l[Math.floor(rnd() * l.length)], t = b.targets(m); mv = [h, m, D.MOVES[m].target === 'ally' ? low(t) : t[Math.floor(rnd() * t.length)]]; }
     else {
       const avg = b.aliveH().reduce((s, h) => s + h.hp / h.max, 0) / b.aliveH().length, food = F.find(x => !x.boss && x.hp <= x.max * b.biteLine());
-      if (e) mv = ok(e, 'thousand') && avg < .5 ? [e, 'thousand'] : ok(e, 'infused') && avg < .72 ? [e, 'infused'] : hurt.hp / hurt.max < .6 ? [e, 'watchful', hurt] : [e, 'eyebolt', focus];
+      const nw = b.aliveH().find(h => !h.acted && !['eyianix', 'fuja', 'radiant', 'bearer', 'snavo', 'sna'].includes(h.key));   /* the new ones share one simple brain */
+      if (nw) { const H = D.HEROES[nw.key], ms = H.moves, use = m => [nw, m, D.MOVES[m].target === 'ally' ? hurt : D.MOVES[m].target === 'enemy' ? focus : undefined];
+        const tied = b.aliveH().some(h => h.s.tie), good = { curse:nw.meter < 3 && nw.hp > nw.max * .6, feastb:nw.meter >= 5, cardiac:nw.meter >= 3, surge:nw.meter >= 3, tether:!tied && b.aliveH().length > 1, goodone:hurt.hp / hurt.max < .75, hlight:hurt.hp / hurt.max < .75, click:hurt.hp / hurt.max < .75, still:hurt.hp / hurt.max < .5, laugh:avg < .75, echo:b.best > 14 };
+        const ul = ok(nw, H.ult) && (H.role !== 'Healer' || avg < .7), pick = [ms[2], ms[1], ms[0]].find(m => ok(nw, m) && (m in good ? good[m] : true)) || ms.find(m => ok(nw, m)); mv = ul ? [nw, H.ult] : use(pick); }
+      else if (e) mv = ok(e, 'thousand') && avg < .5 ? [e, 'thousand'] : ok(e, 'infused') && avg < .72 ? [e, 'infused'] : hurt.hp / hurt.max < .6 ? [e, 'watchful', hurt] : [e, 'eyebolt', focus];
       else if (r) mv = ok(r, 'meltdown') && F.some(x => x.boss) && avg >= .5 ? [r, 'meltdown'] : ok(r, 'beam') && (r.meter >= 80 || (focus.plan.need && r.meter >= 50)) ? [r, 'beam', focus] : ok(r, 'soak') ? [r, 'soak'] : [r, 'slash', focus];
       else if (sa) mv = ok(sa, 'shell') && avg < .6 ? [sa, 'shell'] : ok(sa, 'skin') ? [sa, 'skin'] : ok(sa, 'constrict') ? [sa, 'constrict', focus] : [sa, 'claws', focus];
       else if (sn) mv = ok(sn, 'swarm') && F.length > 1 ? [sn, 'swarm'] : ok(sn, 'fang') && sn.meter <= 1 ? [sn, 'fang', focus] : [sn, 'lash', focus];
@@ -29,7 +33,7 @@ async function play(b) {
   const st = fights.map(() => ({ win:0, n:0, rounds:0, hp:0, down:0 })); let clean = 0;
   for (let i = 0; i < N; i++) {
     const run = { pages:[], hp:{}, bonus:{}, breach:0, diff }; let first = true;
-    const all = Object.keys(D.PAGES), team = f => f.party || TEAM || D.START, may = f => all.filter(p => !run.pages.includes(p) && (!D.PAGES[p].who || team(f).includes(D.PAGES[p].who)));
+    const all = Object.keys(D.PAGES), team = f => f.party || TEAM || D.START, may = f => all.filter(p => !D.PAGES[p].again && !run.pages.includes(p) && (!D.PAGES[p].who || team(f).includes(D.PAGES[p].who)));
     if (only) for (let n = 0; n < (only - 1) * 2.7; n++) { const l = may({}); if (l.length) run.pages.push(l[Math.floor(rnd() * l.length)]); }
     for (let j = 0; j < fights.length; j++) {
       const st0 = fights[j], s = st0.fork ? { ...st0, ...st0.fork[Math.floor(rnd() * 2)] } : st0; let won = false;
@@ -41,7 +45,7 @@ async function play(b) {
       }
       if (!won) { first = false; break; }
       for (const k in run.hp) { const m = Battle.maxHp(k, run); run.hp[k] = Math.min(m, Math.max(run.hp[k], 0) + m * (s.rest ? .8 : run.pages.includes('t4') ? .5 : .3)); }
-      if (s.floor) for (let q = 0; q < (s.pages || 1); q++) { const l = may(s); if (l.length) run.pages.push(l[Math.floor(rnd() * l.length)]); }
+      if (s.floor) for (let q = 0; q < (s.pages || 1); q++) { const l = may(s); if (!l.length) { const z = Math.floor(rnd() * 3); if (z === 0) for (const k of D.ORDER) run.bonus[k] = (run.bonus[k] || 0) + 6; else if (z === 1) run.pow = (run.pow || 0) + 1; else run.care = (run.care || 0) + 1; } if (l.length) run.pages.push(l[Math.floor(rnd() * l.length)]); }
     }
     if (first) clean++;
   }

@@ -1,6 +1,29 @@
 FAL-125 REMAKE: WHAT CHANGED
 The newest version is at the top.
 
+VERSION R5 (WORLD 3 AND TWELVE NEW HEROES)
+- WORLD 3, BEYOND THE FACILITY: 5 new floors to walk through (The Fence, Dead Forest, The Empty Village, Last Checkpoint, The Gate), 9 new enemies, 5 bosses, 6 new painted places, 2 new songs.
+  The searchlight: every round one hero stands in the light. All single attacks go to that hero, but the hero hits 30% harder.
+- TWELVE NEW HEROES, so there are 18 now. You meet them while you walk, one on almost every floor. Heroes from floors you already finished catch up with you by themselves.
+  Their moves are made from your drawing sheets. These are different from the first game:
+  CASPIC was a healer, now a TANK: your sheet says he cancels any ability used on him, so attacks on him simply do not work while he has Disks.
+  PUNCHLINE was damage, now a HEALER: what he finds funny happens, and laughing heals.
+  WUGANG: every time an enemy hurts somebody it gets Sin, and his fists use its own guilt.
+  SOUNDEMON: every sound is his, so he plays the best hit of your round again.
+  CHASER: cannot stop running, so he keeps hitting after the round is over.
+  THE RED WALKER: pays with his own skin for power, and that does not cost his turn.
+  LOVESICK: the parasite moves into an enemy, and that enemy attacks its own side.
+  HUSH: heals, but when they are badly hurt they stop listening and get very dangerous.
+  DEMURE: a new season every round. VOR: any blood makes him bigger. TULU: electricity only makes him stronger. STITCHHEART: takes half the pain of one friend.
+- 24 new notebook pages for them. When you have all pages, you find pages that you can take again and again.
+- Without Eyianix you now still see how hard an attack is, but not who it is for.
+- The team screen is smaller and shows everybody.
+
+MADE UP BY CLAUDE IN R5, NOT CANON YET (change anything)
+- Everything people say in World 3. The forest and the village as scenery with a bill for "1 sky, large". The road that is always 40 miles. The phone that says "Good evening, Director". The Houndmaster being the Kennel Master's brother.
+- How each new hero is found, and what they say there.
+- The pictures of World 3's enemies are temporary drawings.
+
 VERSION R4 (WALK THROUGH THE BUILDING, FREEPLAY, AND TYPES)
 - WALK: every floor of World 1 and World 2 is now a place you walk through. 10 floors, 62 rooms. Tap where you want to go, or use the arrow keys.
   The door to the boss is locked. Find the key, switch or valve in the other rooms.
@@ -60,4 +83,5 @@ MADE UP BY CLAUDE, NOT CANON YET (change anything)
 
 STILL MISSING
 - Attack and knocked-out pictures for Fuja. A real sprite for the Warden.
-- World 3 (beyond the facility).
+- World 4 (The Safe Haven).
+- Sprites for World 3: Loose Hound, Signal Crow, Stray Round, Floodlight Sentry, Fence Wraith, Null Soldier, Razorwire Husk, Checkpoint Turret, Bramblewalker, Houndmaster, Sharded Man, What Wears the Warden, The Last Checkpoint, Gatekeeper.

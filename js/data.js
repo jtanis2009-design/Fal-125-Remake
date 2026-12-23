@@ -15,7 +15,7 @@ const HEROES = {
   eyianix: { type:'Demon', name:'Eyianix', id:'0008', role:'Healer', title:'Eye Spy', color:'#3fdcea', hp:95, atk:11, size:1,
     meter:null, max:0,
     how:'Sees what comes next. His eyes heal a friend and make the next attack on them miss.',
-    passive:'While he stands, you see who every enemy will hit, and how hard. Once per fight he gets back up when he falls.',
+    passive:'While he stands, you see who every enemy will hit. Once per fight he gets back up when he falls.',
     moves:['eyebolt', 'watchful', 'infused'], ult:'thousand' },
   bearer: { type:'Demon', name:'Bearer', id:'0005', role:'Damage', title:'Nine Voices', color:'#f2ee3c', hp:105, atk:15, size:1.1,
     meter:'Demons', max:9,
@@ -31,10 +31,70 @@ const HEROES = {
     meter:null, max:0,
     how:'Covers the whole team in living armor, and holds one enemy so tight that it can only hit him.',
     passive:'Armor stops damage before health does. At the end of a round, a quarter of his own armor turns into health.',
-    moves:['claws', 'constrict', 'skin'], ult:'shell' }
+    moves:['claws', 'constrict', 'skin'], ult:'shell' },
+  vor: { type:'Hybrid', name:'Vor', id:'0010', role:'Tank', title:'Blood Meter', color:'#ff4a4a', hp:135, atk:11, size:.86,
+    meter:'Blood', max:6,
+    how:'Any blood works. The more everybody bleeds, the bigger and stronger he gets.',
+    passive:'Whenever anyone takes a big hit, friend or enemy, he gains 1 Blood. Every Blood makes him hit 7% harder and take 5% less damage.',
+    moves:['bbite', 'rake', 'feastb'], ult:'moon' },
+  stitchheart: { type:'Demon', name:'Stitchheart', id:'0087', role:'Tank', title:'Tied Heart', color:'#c070ff', hp:165, atk:13, size:.95,
+    meter:'Heartbeat', max:5,
+    how:'Ties its heart to one friend and takes half of their pain.',
+    passive:'Every hit it takes for somebody else gives 1 Heartbeat. A loud heart hits hard.',
+    moves:['stitch', 'tether', 'cardiac'], ult:'twohearts' },
+  caspic: { type:'Human', name:'Caspic', id:'0105', role:'Tank', title:'Ability Canceller', color:'#5a9aff', hp:100, atk:12, size:.92,
+    meter:'Disks', max:6,
+    how:'He is seventeen, and nothing works on him. As long as he has a Disk.',
+    passive:'Every attack on him is cancelled and costs 1 Disk. He finds 1 new Disk each round.',
+    moves:['ccut', 'comeon', 'hardcancel'], ult:'totalcancel' },
+  redwalker: { type:'Human', name:'The Red Walker', id:'0124', role:'Damage', title:"Doom's Curse", color:'#e0483a', hp:130, atk:14, size:.98,
+    meter:'Curse', max:5,
+    how:'Trades skin for power, as often as he dares.',
+    passive:"Doom's Curse does not use up his move. Every Curse makes him hit 25% harder until the fight is over, and costs 12% of his health.",
+    moves:['throw', 'sbash', 'curse'], ult:'doom' },
+  chaser: { type:'Human', name:'Chaser', id:'0131', role:'Damage', title:'Speedrun', color:'#ffe23c', hp:105, atk:14, size:.95,
+    meter:'Speed', max:5,
+    how:'Once he runs, he cannot stop. He keeps hitting after the round is over.',
+    passive:'At the end of every round he runs into one enemy for each Speed he has. If he gets tangled, he crashes and loses all his Speed.',
+    moves:['cslash', 'through', 'race'], ult:'photo' },
+  wugang: { type:'Human', name:'Wugang', id:'0016', role:'Damage', title:'Weight of Sin', color:'#b070ff', hp:105, atk:13, size:.92,
+    meter:null, max:0,
+    how:'Born blind, but he counts everything they do to you. Then they feel it.',
+    passive:'Every time an enemy hurts somebody, it gets 1 Sin. His hits get stronger with every Sin on the enemy.',
+    moves:['sinfist', 'spear', 'lookat'], ult:'domain' },
+  tulu: { type:'Machine', name:'Tulu', id:'0009', role:'Damage', title:'Power Cord', color:'#ffd23c', hp:110, atk:14, size:.96,
+    meter:'Charge', max:4,
+    how:'Walks through electricity. Shock him and he only gets stronger.',
+    passive:'Electric attacks do half damage to him and give 1 Charge. The cord keeps him steady: he can never be tangled.',
+    moves:['rend', 'cord', 'surge'], ult:'blackout' },
+  demure: { type:'Human', name:'Demure', id:'0104', role:'Damage', title:"Nature's Call", color:'#7ac05a', hp:105, atk:13, size:.92,
+    meter:null, max:0,
+    how:'His season changes every round, and his knife changes with it.',
+    passive:'Spring: his hits heal him. Summer: he hits 40% harder. Autumn: his hits splash on the next enemy. Winter: enemies he hits are frozen, and their next attack does half damage.',
+    moves:['knife', 'nature', 'outseason'], ult:'year' },
+  soundemon: { type:'Demon', name:'Soundemon', id:'0106', role:'Damage', title:'Soundshock', color:'#ff5a6a', hp:105, atk:14, size:.92,
+    meter:null, max:0,
+    how:'Everything makes a sound, and every sound is his. He plays the best hit of the round again.',
+    passive:'He hears the hardest hit a friend made this round. Echo hits with it a second time, so let him go last.',
+    moves:['sburst', 'echo', 'silence'], ult:'volume' },
+  punchline: { type:'Human', name:'Punchline', id:'0109', role:'Healer', title:'Absolute Joker', color:'#4ab0ff', hp:100, atk:11, size:.92,
+    meter:null, max:0,
+    how:'If he finds it funny, it happens. He has no idea that it is him.',
+    passive:'Nobody tells him. All his moves have a random result, but the joke is never on his friends.',
+    moves:['joke', 'goodone', 'laugh'], ult:'bigone' },
+  lovesick: { type:'Angel', name:'Lovesick', id:'0012', role:'Healer', title:'Takeover', color:'#ff8ab0', hp:105, atk:12, size:1,
+    meter:null, max:0,
+    how:'A small, weak parasite in a dead angel. It can move into other bodies too.',
+    passive:'Everything it hurts feeds somebody: its hits also heal the most hurt friend.',
+    moves:['plash', 'hlight', 'takeover'], ult:'choirup' },
+  hush: { type:'Angel', name:'Hush', id:'0095', role:'Healer', title:'Quiet Angel', color:'#9ac0a8', hp:120, atk:12, size:.98,
+    meter:null, max:0,
+    how:'Blind, gentle, and very friendly. Please do not hurt them.',
+    passive:'Below 35% health they stop listening: they cannot heal any more, but Shriek hits three times as hard.',
+    moves:['click', 'still', 'shriek'], ult:'fullecho' }
 };
 /* from the front of the team to the back */
-const ORDER = ['fuja', 'sna', 'snavo', 'bearer', 'radiant', 'eyianix'], START = ['fuja', 'bearer', 'radiant', 'eyianix'];
+const ORDER = ['fuja', 'sna', 'stitchheart', 'vor', 'caspic', 'redwalker', 'snavo', 'bearer', 'wugang', 'chaser', 'tulu', 'demure', 'soundemon', 'radiant', 'punchline', 'hush', 'lovesick', 'eyianix'], START = ['fuja', 'bearer', 'radiant', 'eyianix'];
 
 /* target: enemy, ally, self, all */
 const MOVES = {
@@ -56,6 +116,55 @@ const MOVES = {
   claws:  { n:'Symbiote Claws', target:'enemy', cd:0, d:'Slash an enemy. Sna grows 14 armor.' },
   constrict:{ n:'Constrict', target:'enemy', cd:2, d:'Hits and holds an enemy. Its attack this round does half damage and can only go to Sna.' },
   skin:   { n:'Shared Skin', target:'all', cd:3, d:'Every friend gets 20 armor.' },
+  /* a = how it looks: hit = runs at the enemy, wave = something flies over all enemies, glow = something nice for friends, bolt, sound, throw */
+  bbite:  { n:'Blood Bite', a:'hit', target:'enemy', cd:0, d:'Bites an enemy, heals Vor for half of it, and gives 1 Blood.' },
+  rake:   { n:'Shadow Rake', a:'wave', target:'all', cd:2, d:'Scratches every enemy. This round their single attacks all go to Vor.' },
+  feastb: { n:'Crimson Feast', a:'hit', target:'enemy', cd:0, need:3, d:'Spends ALL Blood on one enormous bite, and heals him 5% per Blood.' },
+  stitch: { n:'Stitch Lash', a:'hit', target:'enemy', cd:0, d:'Whips an enemy. The friend tied to its heart heals 10%.' },
+  tether: { n:'Heart Tether', a:'glow', target:'ally', cd:0, d:'Ties its heart to a friend until you choose another. It takes half of every hit on them, and feels a bit less of it.' },
+  cardiac:{ n:'Cardiac Arrest', a:'hit', target:'enemy', cd:0, need:2, d:'Spends ALL Heartbeats. The more, the harder.' },
+  ccut:   { n:'Borrowed Arm', a:'hit', target:'enemy', cd:0, d:'Cuts an enemy with an arm that is not his.' },
+  comeon: { n:'Try Me', a:'glow', target:'self', cd:2, d:'Finds 2 Disks. This round all single attacks go to him, and get cancelled.' },
+  hardcancel:{ n:'Hard Cancel', a:'bolt', target:'enemy', cd:3, d:'This enemy loses its turn. A boss does half damage instead.' },
+  throw:  { n:'Shield Throw', a:'throw', target:'enemy', cd:0, d:'The shield bounces 3 times between enemies.' },
+  sbash:  { n:'Shield Bash', a:'hit', target:'enemy', cd:2, d:'A heavy hit. The next hit on him does half damage.' },
+  curse:  { n:"Doom's Curse", a:'glow', target:'self', cd:1, d:'Costs 12% of his health. Hits 25% harder for the whole fight. He can still move afterwards!' },
+  cslash: { n:"Chaser's Slash", a:'hit', target:'enemy', cd:0, d:'A quick cut. +1 Speed.' },
+  through:{ n:'Run Through', a:'hit', target:'all', cd:2, d:'Runs through every enemy. Harder with more Speed. +1 Speed.' },
+  race:   { n:'Race', a:'hit', target:'enemy', cd:3, d:'Somebody said the word "race". A big hit, and +2 Speed.' },
+  sinfist:{ n:'Fist Full of Sin', a:'hit', target:'enemy', cd:0, d:'Their guilt does the work. Stronger with every Sin on the enemy.' },
+  spear:  { n:'Spear of Punishment', a:'wave', target:'all', cd:2, d:'Hits every enemy, stronger with every Sin on them.' },
+  lookat: { n:"Observer's Burden", a:'bolt', target:'enemy', cd:2, d:'They looked at him too long. Hits, gives 2 Sin, and their next attack does half damage.' },
+  rend:   { n:'Claw Rend', a:'hit', target:'enemy', cd:0, d:'Rips an enemy. +1 Charge.' },
+  cord:   { n:'Cord Jump', a:'bolt', target:'enemy', cd:2, d:'Goes in through one enemy and comes out of another. +1 Charge. The next attack on him misses.' },
+  surge:  { n:'Fatal Surge', a:'bolt', target:'enemy', cd:0, need:2, d:'Spends ALL Charge on one enemy. The others get a small shock.' },
+  knife:  { n:'Knife', a:'hit', target:'enemy', cd:0, d:'A cut with the power of the season.' },
+  nature: { n:"Nature's Call", a:'wave', target:'all', cd:2, d:'The season itself hits every enemy.' },
+  outseason:{ n:'Out of Season', a:'hit', target:'enemy', cd:3, d:'One cut with all four seasons at once.' },
+  sburst: { n:'Sound Burst', a:'sound', target:'enemy', cd:0, d:'A wall of noise hits an enemy.' },
+  echo:   { n:'Echo', a:'sound', target:'enemy', cd:0, echo:1, d:"Plays a friend's hardest hit of this round again, for 90%." },
+  silence:{ n:'Take Away Sound', a:'sound', target:'enemy', cd:3, d:'Hits an enemy, and it loses its turn. A boss does half damage instead.' },
+  joke:   { n:'Tell a Joke', a:'glow', target:'all', cd:0, d:'Something funny happens to the enemies. Nobody knows what.' },
+  goodone:{ n:'Good One!', a:'glow', target:'ally', cd:0, d:'A friend laughs and heals 12% to 32%.' },
+  laugh:  { n:'Big Laugh', a:'glow', target:'all', cd:3, d:'Everybody laughs. Everybody heals 8% to 20%.' },
+  plash:  { n:'Parasite Lash', a:'hit', target:'enemy', cd:0, d:'Hits an enemy. The most hurt friend heals for all of it.' },
+  hlight: { n:'Healing Light', a:'glow', target:'ally', cd:0, d:'Heals a friend for 26% and takes away everything bad.' },
+  takeover:{ n:'Takeover', a:'bolt', target:'enemy', cd:3, d:'Moves into an enemy. This round it attacks its own side. A boss does half damage instead.' },
+  click:  { n:'Click', a:'sound', target:'ally', cd:0, d:'Finds a friend in the dark and heals them for 28%.' },
+  still:  { n:'Hold Still', a:'glow', target:'ally', cd:3, d:'Nothing can hurt this friend for the rest of the round.' },
+  shriek: { n:'Shriek', a:'sound', target:'all', cd:2, d:'Hurts every enemy. Terrible when they are not listening.' },
+  moon:     { n:'Blood Moon', a:'wave', ult:1, target:'all', d:'Every enemy bleeds, and his Blood is full.' },
+  twohearts:{ n:'Heart of the Room', a:'glow', ult:1, target:'all', d:'Everybody shares one heart: all friends heal 30%, and every Heartbeat wakes up.' },
+  totalcancel:{ n:'Total Cancel', a:'wave', ult:1, target:'all', d:'Every enemy loses its turn (bosses do half damage). Everything bad on your team is gone, and his Disks are full.' },
+  doom:     { n:'Shield of Doom', a:'throw', ult:1, target:'all', d:'The shield hits 7 times.' },
+  photo:    { n:'Photo Finish', a:'hit', ult:1, target:'all', d:'Too fast to see. Hits every enemy hard, and his Speed is full.' },
+  domain:   { n:'Verdict of Sin', a:'wave', ult:1, target:'all', d:'Every sin comes back at once: +3 Sin on every enemy, and then they feel all of it.' },
+  blackout: { n:'Total Blackout', a:'wave', ult:1, target:'all', d:'The power goes out. Big damage, and every enemy loses its turn (bosses do half damage).' },
+  year:     { n:'Turn of the Year', a:'wave', ult:1, target:'all', d:'A whole year in one second. All four seasons hit every enemy.' },
+  volume:   { n:'Full Volume', a:'sound', ult:1, target:'all', d:'Huge damage to every enemy, and all of them are marked.' },
+  bigone:   { n:'The Big One', a:'glow', ult:1, target:'all', d:'The best joke he knows. Five funny things happen, and everybody heals 20%.' },
+  choirup:  { n:'Resurrection Choir', a:'glow', ult:1, target:'all', d:'Fallen friends get back up with half of their health. Everybody else heals 30%.' },
+  fullecho: { n:'The Loudest Silence', a:'sound', ult:1, target:'all', d:'For one round nothing can hurt anybody on your team. Everybody heals 20%.' },
   feast:    { n:'Ouroboros Feast', ult:1, target:'all', d:'The snakes grow huge and bite every enemy. Then one stays on each.' },
   shell:    { n:'Symbiotic Shell', ult:1, target:'all', d:'Every friend heals 20% and gets 45 armor.' },
   hole:     { n:'Black Hole Maw', ult:1, target:'all', d:'Hits every enemy hard and eats all below the white line. Fuja swallows every attack this round.' },
@@ -79,6 +188,13 @@ const SIGNS = {
   spore: ['Spores', 'Loses health at the end of every round. Water washes it off.'],
   armor: ['Armor', 'Stops this much damage.'],
   snake: ['Snakes', 'Bite along when a friend of Snavo attacks.'],
+  blur:  ['Weak', 'Its next attack does half damage.'],
+  taken: ['Taken over', 'Attacks its own side this round.'],
+  sin:   ['Sin', 'Wugang hits harder for every Sin.'],
+  dare:  ['Here!', 'Single attacks all go to this hero this round.'],
+  lit:   ['In the light', 'Single attacks all go to this hero. In return this hero hits 30% harder.'],
+  still: ['Safe', 'Nothing can hurt this friend this round.'],
+  tie:   ['Tied', 'Stitchheart takes half of the damage.'],
   grip:  ['Held', 'Can only hit Sna this round, for half damage.']
 };
 
@@ -123,10 +239,30 @@ const FOES = {
   sludgemother:{ type:'Anomaly', name:'Sludge Mother', boss:1, hp:560, atk:11, size:1.3, moves:[{ n:'Engulf', hit:1.2, put:'tangle', fx:'bash' }, { n:'Slime wave', hit:.6, who:'all', fx:'rad' }, { n:'Takes it all back in', heal:.25 }] },
   eelqueen:{ type:'Demon', name:'Voltaic Queen', boss:1, hp:580, atk:11, size:1.36, moves:[{ n:'Bite', hit:1.2, fx:'claw' }, { n:'DISCHARGE', charge:.1, hit:1.05, who:'all', fx:'zap' }, { n:'Coils up', self:'rage' }] },
   mothermold:{ type:'Hybrid', name:'Mother Mold', boss:1, hp:620, atk:11, size:1.34, moves:[{ n:'Crush', hit:1.35, fx:'bash' }, { n:'Spore burst', hit:.35, who:'all', put:'spore', fx:'spore' }, { n:'Grows a child', call:'bloat' }] },
-  drownedking:{ type:'Demon', name:'The Drowned King', boss:1, hp:820, atk:11, size:1.4,
+  drownedking:{ type:'Demon', name:'The Drowned King', boss:1, hp:760, atk:11, size:1.4,
     moves:[{ n:'Black water', hit:.6, who:'all', fx:'burst' }, { n:'Drag under', hit:1.35, put:'tangle', fx:'claw' }, { n:'Calls the Drowned', call:'drowned' }],
     half:{ say:'The Drowned King: "I was first. I was FIRST. You do not get to leave before me."',
-      moves:[{ n:'CROWN OF ROT', charge:.1, hit:1.1, who:'all', put:'spore', fx:'spore' }, { n:'Many hands', hit:.95, who:'two', put:'tangle', fx:'claw' }, { n:'Black water', hit:.65, who:'all', fx:'burst' }] } }
+      moves:[{ n:'CROWN OF ROT', charge:.1, hit:1.1, who:'all', put:'spore', fx:'spore' }, { n:'Many hands', hit:.95, who:'two', put:'tangle', fx:'claw' }, { n:'Black water', hit:.65, who:'all', fx:'burst' }] } },
+
+  /* ---- World 3: beyond the facility ---- */
+  houndpup:{ type:'Animalistic', name:'Loose Hound', hp:46, atk:11, size:.72, moves:[{ n:'Bite', hit:1, fx:'claw' }, { n:'Hunt the weakest', hit:1.15, who:'weak', fx:'claw' }] },
+  signalcrow:{ type:'Machine', name:'Signal Crow', hp:42, atk:8, size:.74, float:1, moves:[{ n:'Shriek', hit:.3, who:'all', put:'mark', fx:'zap' }, { n:'Peck', hit:1.1, fx:'claw' }] },
+  strayround:{ type:'Machine', name:'Stray Round', hp:62, atk:12, size:.86, moves:[{ n:'Warning shot', hit:1.15, fx:'bash' }] },
+  floodlight:{ type:'Machine', name:'Floodlight Sentry', hp:70, atk:9, size:1, moves:[{ n:'Blinding beam', hit:.7, put:'tangle', fx:'eye' }, { n:'Burn', hit:1.2, fx:'eye' }] },
+  fencewraith:{ type:'Anomaly', name:'Fence Wraith', hp:82, atk:9, size:.96, moves:[{ n:'Wire', hit:.8, put:'tangle', fx:'claw' }, { n:'Becomes the fence', squad:'guard' }] },
+  nullsoldier:{ type:'Human', name:'Null Soldier', hp:96, atk:12, size:.98, moves:[{ n:'Drill', hit:1.1, fx:'bash' }, { n:'EXECUTE ORDER', charge:.24, hit:2, fx:'bash' }] },
+  razorhusk:{ type:'Hybrid', name:'Razorwire Husk', hp:86, atk:11, size:.9, moves:[{ n:'Thrash', hit:.8, who:'two', fx:'claw' }, { n:'Wire skin', self:'mirror' }] },
+  checkpoint:{ type:'Machine', name:'Checkpoint Turret', hp:88, atk:9, size:.9, moves:[{ n:'Suppressing fire', hit:.45, who:'all', fx:'bash' }, { n:'Lockdown', squad:'guard' }] },
+  deadtree:{ type:'Anomaly', name:'Bramblewalker', hp:112, atk:10, size:1.1, moves:[{ n:'Roots', hit:.4, who:'all', put:'tangle', fx:'claw' }, { n:'Branch', hit:1.25, fx:'bash' }] },
+
+  houndmaster:{ type:'Human', name:'The Houndmaster', boss:1, hp:600, atk:11, size:1.26, moves:[{ n:'Lash', hit:1.25, fx:'claw' }, { n:'Whistle', call:'houndpup' }, { n:'PACK HUNT', charge:.1, hit:1.05, who:'all', fx:'claw' }] },
+  sharded:{ type:'Anomaly', name:'The Sharded Man', boss:1, hp:560, atk:11, size:1.3, moves:[{ n:'Shard lance', hit:1.3, fx:'eye' }, { n:'Turns his glass', self:'mirror' }, { n:'FALL APART', charge:.1, hit:1.1, who:'all', fx:'burst' }] },
+  warden2:{ type:'Hybrid', name:'What Wears the Warden', boss:1, hp:600, atk:11, size:1.4, moves:[{ n:'Familiar claws', hit:1.3, fx:'claw' }, { n:'Static scream', hit:.45, who:'all', put:'mark', fx:'zap' }, { n:'BACK TO YOUR CELL', charge:.1, hit:1.7, put:'lock', fx:'bash' }] },
+  foreman2:{ type:'Machine', name:'The Last Checkpoint', boss:1, hp:520, atk:10.5, size:1.36, moves:[{ n:'Papers, please', hit:1.2, put:'tangle', fx:'bash' }, { n:'Barrage', hit:.65, who:'all', fx:'bash' }, { n:'FULL LOCKDOWN', charge:.09, hit:1, who:'all', fx:'burst' }, { n:'Calls the guards', call:'nullsoldier' }] },
+  gatekeeper:{ type:'Demon', name:'The Gatekeeper', boss:1, hp:780, atk:11.5, size:1.46,
+    moves:[{ n:'Slam', hit:1.35, fx:'bash' }, { n:'Swing the gate', hit:.65, who:'all', fx:'bash' }, { n:'Almost free', self:'rage' }],
+    half:{ say:'The Gatekeeper: "Nobody ever ASKED what is behind it. Why does nobody ever ask?"',
+      moves:[{ n:'OPEN THE GATE', charge:.1, hit:1.2, who:'all', fx:'burst' }, { n:'Last call', call:'fencewraith' }, { n:'Two keys', hit:1.05, who:'two', put:'tangle', fx:'bash' }, { n:'Swing the gate', hit:.7, who:'all', fx:'bash' }] } }
 };
 
 /* PAGES FROM THE NOTEBOOK: pick 1 of 3 after a fight. who = whose move it changes (null = everyone) */
@@ -159,6 +295,21 @@ const PAGES = {
   t6:{ who:null, n:'Dry socks', d:'Nobody gets tangled any more.' },
   t7:{ who:null, n:'Emergency exit', d:'Every fight starts with 25% on the Breach bar.' },
   t8:{ who:null, n:'Spare badge', d:'The first friend who falls in a fight gets back up with 25% health.' },
+  v1:{ who:'vor', n:'Not picky', d:'Small hits give him Blood too.' }, v2:{ who:'vor', n:'Second glass', d:'Crimson Feast leaves him 2 Blood.' },
+  h1:{ who:'stitchheart', n:'Double knot', d:'It takes the pain, but only feels half of it.' }, h2:{ who:'stitchheart', n:'Loud heart', d:'It starts every fight with 3 Heartbeats.' },
+  c1:{ who:'caspic', n:'Stolen disks', d:'He starts with 3 more Disks.' }, c2:{ who:'caspic', n:'Return to sender', d:'Attacks he cancels also hit the attacker.' },
+  w1:{ who:'redwalker', n:'Thick skin', d:"Doom's Curse costs only 6% of his health." }, w2:{ who:'redwalker', n:'Trick shot', d:'Shield Throw bounces 2 more times.' },
+  k1:{ who:'chaser', n:'Running start', d:'He starts every fight with 2 Speed.' }, k2:{ who:'chaser', n:'No brakes', d:'Hits after the round are 50% stronger.' },
+  g1:{ who:'wugang', n:'Original sin', d:'Every enemy starts with 2 Sin.' }, g2:{ who:'wugang', n:'Heavy conscience', d:'Every Sin counts 40% more.' },
+  u1:{ who:'tulu', n:'Always plugged in', d:'He starts every fight with 2 Charge, and gains 1 every round.' }, u2:{ who:'tulu', n:'Extension cord', d:'Fatal Surge hits the other enemies twice as hard.' },
+  d1:{ who:'demure', n:'Long summer', d:'Summer lasts two rounds.' }, d2:{ who:'demure', n:'Green blood', d:'Every season heals him a little.' },
+  o1:{ who:'soundemon', n:'Louder', d:'Echo plays at 120%.' }, o2:{ who:'soundemon', n:'Second voice', d:'Echo also hits the enemy next to it for half.' },
+  p1:{ who:'punchline', n:'One more!', d:'Tell a Joke makes two funny things happen.' }, p2:{ who:'punchline', n:'Belly laugh', d:'His healing always rolls high.' },
+  l1:{ who:'lovesick', n:'Growing family', d:'Takeover is ready 1 round sooner, and the taken enemy hits twice as hard.' }, l2:{ who:'lovesick', n:'Bright light', d:'Healing Light also heals the most hurt other friend for half.' },
+  q1:{ who:'hush', n:'Good listener', d:'Click also gives 12 armor.' }, q2:{ who:'hush', n:'Soft steps', d:'They only stop listening below 15% health, but Shriek is always 50% stronger.' },
+  z1:{ who:null, again:1, n:'Extra rations', d:'Everybody gets 6 more health. You can find this page again and again.' },
+  z2:{ who:null, again:1, n:'Practice', d:'Everybody hits 4% harder. You can find this page again and again.' },
+  z3:{ who:null, again:1, n:'Clean bandages', d:'All healing is 6% stronger. You can find this page again and again.' },
   t1:{ who:null, n:'Canteen food', d:'Everyone gets 15% more health.' },
   t2:{ who:null, n:'Directors first', d:'The first hero to act each round hits 30% harder.' },
   t3:{ who:null, n:'Loose wires', d:'The Breach bar fills 40% faster.' },
@@ -175,10 +326,11 @@ const beats = (a, b) => { const i = TYPES.findIndex(t => t[0] === a); return i >
 const typeHit = (a, b) => beats(typeOf(a), typeOf(b)) ? 1.3 : beats(typeOf(b), typeOf(a)) ? .8 : 1;
 
 const DIFF = { easy:{ n:'Easy', dmg:.55 }, normal:{ n:'Normal', dmg:1 }, hard:{ n:'Hard', dmg:1.5 } };
-const FLOOR_NAMES = ['Breakout', 'Cell Block', 'Laboratory', 'Ventilation', 'Reactor Core', "Warden's Office", 'Storm Drain', 'Second Cell Block', 'Pump Station', 'Spore Garden', 'Drowned Cathedral'];
-const FLOOR_BG = ['cell', 'cell', 'lab', 'vent', 'reactor', 'office', 'drain', 'block', 'pump', 'spore', 'church'];
+const FLOOR_NAMES = ['Breakout', 'Cell Block', 'Laboratory', 'Ventilation', 'Reactor Core', "Warden's Office", 'Storm Drain', 'Second Cell Block', 'Pump Station', 'Spore Garden', 'Drowned Cathedral', 'The Fence', 'Dead Forest', 'The Empty Village', 'Last Checkpoint', 'The Gate'];
+const FLOOR_BG = ['cell', 'cell', 'lab', 'vent', 'reactor', 'office', 'drain', 'block', 'pump', 'spore', 'church', 'fence', 'forest', 'village', 'road', 'gate'];
+const LIGHT = 11;   /* from this floor on, a searchlight picks one hero every round */
 const WET = 6;   /* from this floor on, the water rises every 3rd round */
-const FLOOR_HP = [.72, 1.15, 1.45, 1.75, 2.1, 2.4, 2.4, 2.5, 2.65, 2.8, 2.95];    /* how much health normal enemies have on each floor (bosses have their own number) */
-const FLOOR_ATK = [.85, 1.9, 2.5, 2.7, 3, 3.1, 3.2, 3.3, 3.4, 3.55, 3.7];   /* how hard enemies hit on each floor */
+const FLOOR_HP = [.72, 1.15, 1.45, 1.75, 2.1, 2.4, 2.4, 2.5, 2.65, 2.8, 2.95, 3.05, 3.15, 3.25, 3.35, 3.45];    /* how much health normal enemies have on each floor (bosses have their own number) */
+const FLOOR_ATK = [.85, 1.9, 2.5, 2.7, 3, 3.1, 3.2, 3.3, 3.4, 3.55, 3.7, 3.75, 3.85, 3.95, 4.05, 4.15];   /* how hard enemies hit on each floor */
 const BOSS_HP = 1.35, BOSS_ATK = 1.2;
-if (typeof module !== 'undefined') module.exports = { TYPES, typeOf, beats, typeHit, HEROES, ORDER, START, WET, MOVES, SIGNS, FOES, PAGES, DIFF, FLOOR_NAMES, FLOOR_BG, FLOOR_HP, FLOOR_ATK, BOSS_HP, BOSS_ATK };
+if (typeof module !== 'undefined') module.exports = { TYPES, typeOf, beats, typeHit, HEROES, ORDER, START, WET, LIGHT, MOVES, SIGNS, FOES, PAGES, DIFF, FLOOR_NAMES, FLOOR_BG, FLOOR_HP, FLOOR_ATK, BOSS_HP, BOSS_ATK };

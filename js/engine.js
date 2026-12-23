@@ -13,9 +13,10 @@ class Battle {
     const b = this.hero('bearer'); if (b && this.has('b1')) b.meter = 4;
     const r = this.hero('radiant'); if (r) r.meter = 20;
     const sn = this.hero('snavo'); if (sn) sn.meter = 4; if (this.has('n3') && this.hero('sna')) for (const h of this.heroes) h.s.armor = 15; this.spare = this.has('t8');
+    for (const [k, n] of [['caspic', this.has('c1') ? 5 : 2], ['stitchheart', this.has('h2') ? 3 : 0], ['chaser', this.has('k1') ? 2 : 0], ['tulu', this.has('u1') ? 1 : 0]]) if (this.hero(k)) this.hero(k).meter = n;
     this.foes = foes.map(k => this.makeFoe(k));
     if (sn && this.has('s3')) for (let i = 0; i < 2; i++) this.latch(this.foes[i % this.foes.length]);
-    this.breach = Math.min(100, (run.breach || 0) + (this.has('t7') ? 25 : 0)); if (run.full) this.breach = 100; this.first = true; this.bit = new Set();
+    this.breach = Math.min(100, (run.breach || 0) + (this.has('t7') ? 25 : 0)); if (run.full) this.breach = 100; this.first = true; this.bit = new Set(); this.best = 0; if (this.has('g1')) for (const f of this.foes) f.s.sin = 2;
   }
   static maxHp(k, run) { return Math.round(HEROES[k].hp * (run.pages.includes('t1') ? 1.15 : 1)) + (run.bonus[k] || 0); }
   v(what, info) { return this.view(what, info || {}, this); }
@@ -37,16 +38,23 @@ class Battle {
   latch(t) { const h = this.hero('snavo'); if (h && h.meter > 0 && t && t.up) { h.meter--; t.s.snake = (t.s.snake || 0) + 1; return true; } }
   unlatch(f) { const h = this.hero('snavo'); if (h && f.s.snake) h.meter = Math.min(4, h.meter + f.s.snake); delete f.s.snake; }
   /* how hard an enemy move hits, before luck. The paper above its head uses this too. */
-  power(f, m) { return f.atk * (m.hit || 0) * DIFF[this.run.diff || 'normal'].dmg * Math.max(.6, 1 - .1 * (this.run.help || 0)) * (this.anger || 1) * (f.s.rage ? 1.35 : 1) * (this.flood && m.fx === 'zap' ? 1.4 : 1) * (f.s.grip ? .5 : 1); }
+  power(f, m) { return f.atk * (m.hit || 0) * DIFF[this.run.diff || 'normal'].dmg * Math.max(.6, 1 - .1 * (this.run.help || 0)) * (this.anger || 1) * (f.s.rage ? 1.35 : 1) * (this.flood && m.fx === 'zap' ? 1.4 : 1) * (f.s.grip ? .5 : 1) * (f.s.blur ? .5 : 1); }
+  /* what makes a hero hit harder right now */
+  might(h) { return (1 + .04 * (this.run.pow || 0)) * (h.s.lit ? 1.3 : 1) * (h.key === 'vor' ? 1 + .07 * h.meter : h.key === 'redwalker' ? 1 + .25 * h.meter : 1); }
+  season() { const r = this.round - 1; return ['Spring', 'Summer', 'Autumn', 'Winter'][this.has('d1') ? [0, 1, 1, 2, 3][r % 5] : r % 4]; }
+  /* the enemy loses its turn. A boss only hits half as hard. */
+  async stun(t) { if (!t.up) return; if (t.boss) return this.put(t, 'blur'); t.plan.broken = true; await this.v('stunhit', { u:t }); }
 
   /* ---------- a round ---------- */
   async start() { await this.v('begin'); await this.newRound(); }
   async newRound() {
     this.round++; this.first = true;
-    for (const h of this.heroes) { h.acted = false; delete h.s.pull; for (const m in h.cd) if (h.cd[m] > 0) h.cd[m]--; }
-    this.flood = this.floor >= WET && this.round % 3 === 0;
+    for (const h of this.heroes) { h.acted = false; for (const k of ['pull', 'dare', 'still', 'lit']) delete h.s[k]; for (const m in h.cd) if (h.cd[m] > 0) h.cd[m]--; }
+    this.flood = this.floor >= WET && this.floor < LIGHT && this.round % 3 === 0;
     if (this.flood) { for (const u of [...this.aliveH(), ...this.aliveF()]) for (const k of ['rad', 'spore', 'tangle', 'mark', 'rage', 'wall']) delete u.s[k]; }
-    for (const f of this.aliveF()) { delete f.s.grip; delete f.s.guard; delete f.s.mirror; if (f.s.wall) { delete f.s.wall; f.s.guard = 1; } this.plan(f); }
+    this.best = 0; const cas = this.hero('caspic'), tul = this.hero('tulu'); if (cas) this.gain(cas, 1); if (tul && this.has('u1')) this.gain(tul, 1);
+    if (this.floor >= LIGHT) this.pick(this.aliveH()).s.lit = 1;
+    for (const f of this.aliveF()) { delete f.s.grip; delete f.s.taken; delete f.s.guard; delete f.s.mirror; if (f.s.wall) { delete f.s.wall; f.s.guard = 1; } this.plan(f); }
     this.anger = this.round > 9 ? 1 + .1 * (this.round - 9) : 1;
     await this.v('round', { round:this.round, anger:this.anger });
     for (const h of this.aliveH()) if (h.s.lock) { h.acted = true; delete h.s.lock; await this.v('locked', { u:h }); }
@@ -65,10 +73,14 @@ class Battle {
     const m = MOVES[k];
     if (this.over || !h.up || h.acted) return 'Already moved';
     if (m.ult) return this.breach >= 100 ? '' : 'Breach bar not full';
-    if (h.cd[k] > 0) return h.cd[k] === 1 ? 'Ready next round' : 'Ready in ' + h.cd[k] + ' rounds';
+    if (h.cd[k] > 0 && !(k === 'shriek' && this.wild(h))) return h.cd[k] === 1 ? 'Ready next round' : 'Ready in ' + h.cd[k] + ' rounds';
+    if (m.echo && !this.best) return 'Nobody has hit yet';
+    if (['click', 'still'].includes(k) && this.wild(h)) return 'They are not listening';
+    if (k === 'curse' && (h.meter >= 5 || h.hp <= h.max * .13)) return h.meter >= 5 ? 'No skin left to give' : 'Too hurt';
     if (m.need && h.meter < m.need) return 'Needs ' + m.need + ' ' + HEROES[h.key].meter;
     return '';
   }
+  wild(h) { return h.hp < h.max * (this.has('q2') ? .15 : .35); }
   targets(k) { const t = MOVES[k].target; return t === 'enemy' ? this.aliveF() : t === 'ally' ? this.aliveH() : []; }
 
   /* ---------- hero moves ---------- */
@@ -80,7 +92,7 @@ class Battle {
     if (m.cd) h.cd[k] = m.cd;
     if (m.ult) { this.breach = 0; await this.v('ult', { u:h, k }); } else this.fill(5);
     await this.v('move', { u:h, k, t, tangled });
-    await this['m_' + k](h, t);
+    await this['m_' + k](h, t); if (k === 'curse') h.acted = false;
     if (this.run.full) this.breach = 100; this.boost = 1; await this.v('moved', { u:h, k });
     await this.checkEnd();
     if (!this.over && this.aliveH().every(x => x.acted)) await this.endTurn();
@@ -125,6 +137,73 @@ class Battle {
     for (let i = 0; i < n; i++) { const l = this.aliveF(); if (!l.length) break; await this.hit(h, this.pick(l), p * (this.has('b2') ? 1.3 : 1), { fx:'demon', quick:1, i }); }
   }
   async m_legion(h) { const n = h.meter; h.meter = 0; await this.demons(h, n, .55); }
+  /* ----- the twelve who joined in R5 ----- */
+  async m_bbite(h, t) { const d = await this.hit(h, t, 1.25, { fx:'bite' }); this.gain(h, 1); await this.heal(h, d * .5); }
+  async m_rake(h) { h.s.dare = 1; for (const f of this.aliveF()) await this.hit(h, f, .8, { fx:'claw', quick:1 }); await this.v('sign', { u:h, k:'dare' }); }
+  async m_feastb(h, t) { const n = h.meter; await this.hit(h, t, .55 * n, { fx:'bite' }); h.meter = this.has('v2') ? 2 : 0; await this.heal(h, h.max * .05 * n); }
+  async m_moon(h) { for (const f of this.aliveF()) await this.hit(h, f, 2.4, { fx:'claw', quick:1 }); h.meter = 6; }
+  async m_stitch(h, t) { await this.hit(h, t, 1.25, { fx:'claw' }); const x = this.aliveH().find(o => o.s.tie); if (x) await this.heal(x, x.max * .1); }
+  async m_tether(h, t) { for (const x of this.heroes) delete x.s.tie; if (t === h) t = this.aliveH().filter(x => x !== h).sort((a, b) => a.hp / a.max - b.hp / b.max)[0] || h; if (t !== h) { t.s.tie = 1; await this.v('sign', { u:t, k:'tie' }); await this.heal(t, t.max * .1); } }
+  async m_cardiac(h, t) { const n = h.meter; h.meter = 0; await this.hit(h, t, .7 + .65 * n, { fx:'claw' }); }
+  async m_twohearts(h) { h.meter = 5; for (const x of this.aliveH()) await this.heal(x, x.max * .3, 1); }
+  async m_ccut(h, t) { await this.hit(h, t, 1.4, { fx:'slash' }); }
+  async m_comeon(h) { this.gain(h, 2); h.s.dare = 1; await this.v('sign', { u:h, k:'dare' }); }
+  async m_hardcancel(h, t) { await this.stun(t); }
+  async m_totalcancel(h) { h.meter = 6; for (const f of this.aliveF()) { await this.hit(h, f, 1.2, { fx:'slash', quick:1 }); await this.stun(f); } for (const x of this.aliveH()) for (const s of ['rad', 'spore', 'tangle', 'mark', 'lock']) delete x.s[s]; }
+  async bounce(h, t, n, p) { for (let i = 0; i < n; i++) { const l = this.aliveF(); if (!l.length) break; if (!t || !t.up || i) { const o = l.filter(x => x !== t); t = o.length ? this.pick(o) : l[0]; } await this.hit(h, t, p, { fx:'shield', quick:1 }); } }
+  async m_throw(h, t) { await this.bounce(h, t, this.has('w2') ? 5 : 3, .56); }
+  async m_sbash(h, t) { await this.hit(h, t, 1.6, { fx:'bash' }); await this.put(h, 'brace'); }
+  async m_curse(h) { this.gain(h, 1); await this.lose(h, Math.min(h.hp - 1, h.max * (this.has('w1') ? .06 : .12)), 'curse'); }
+  async m_doom(h) { await this.bounce(h, null, 7, 1); }
+  async m_cslash(h, t) { await this.hit(h, t, 1.05, { fx:'slash' }); this.gain(h, 1); }
+  async m_through(h) { const p = .5 + .1 * h.meter; for (const f of this.aliveF()) await this.hit(h, f, p, { fx:'slash', quick:1 }); this.gain(h, 1); }
+  async m_race(h, t) { await this.hit(h, t, 1.6, { fx:'slash' }); this.gain(h, 2); }
+  async m_photo(h) { for (const f of this.aliveF()) await this.hit(h, f, 2.6, { fx:'slash', quick:1 }); h.meter = 5; }
+  sinp(t) { return (t.s.sin || 0) * (this.has('g2') ? 1.4 : 1); }
+  async m_sinfist(h, t) { await this.hit(h, t, 1 + .2 * this.sinp(t), { fx:'sin' }); }
+  async m_spear(h) { for (const f of this.aliveF()) await this.hit(h, f, .5 + .14 * this.sinp(f), { fx:'sin', quick:1 }); }
+  async m_lookat(h, t) { await this.hit(h, t, .6, { fx:'eye' }); if (t.up) { t.s.sin = Math.min(9, (t.s.sin || 0) + 2); await this.put(t, 'blur'); } }
+  async m_domain(h) { for (const f of this.aliveF()) { f.s.sin = Math.min(9, (f.s.sin || 0) + 3); await this.hit(h, f, 1 + .24 * this.sinp(f), { fx:'sin', quick:1 }); } }
+  async m_rend(h, t) { await this.hit(h, t, 1.1, { fx:'slash' }); this.gain(h, 1); }
+  async m_cord(h, t) { const o = this.aliveF().filter(x => x !== t); await this.hit(h, t, .9, { fx:'zap' }); if (o.length) await this.hit(h, this.pick(o), .9, { fx:'zap', quick:1 }); this.gain(h, 1); await this.put(h, 'eye'); }
+  async m_surge(h, t) { const n = h.meter; h.meter = 0; const o = this.aliveF().filter(x => x !== t); await this.hit(h, t, .3 + .8 * n, { fx:'zap' }); for (const f of o) await this.hit(h, f, (this.has('u2') ? .24 : .12) * n, { fx:'zap', quick:1 }); }
+  async m_blackout(h) { for (const f of this.aliveF()) { await this.hit(h, f, 2, { fx:'zap', quick:1 }); await this.stun(f); } }
+  async nat(h, t, p, all, quick) {
+    const s = all ? 'Spring Summer Autumn Winter' : this.season(), l = this.aliveF(), i = l.indexOf(t), next = l[i + 1] || l[i - 1];
+    const d = await this.hit(h, t, p * (s.includes('Summer') ? 1.4 : 1), { fx:'leaf', quick }); if (s.includes('Winter') && t.up) await this.put(t, 'blur');
+    if (s.includes('Autumn') && next && !quick) await this.hit(h, next, p * .5, { fx:'leaf', quick:1 }); if (s.includes('Spring') || this.has('d2')) await this.heal(h, d * (s.includes('Spring') ? .5 : .15), 1);
+  }
+  async m_knife(h, t) { await this.nat(h, t, 1.25); }
+  async m_nature(h) { for (const f of this.aliveF()) await this.nat(h, f, .75, false, 1); }
+  async m_outseason(h, t) { await this.nat(h, t, 1.3, true); }
+  async m_year(h) { for (const f of this.aliveF()) await this.nat(h, f, 1.8, true, 1); }
+  async m_sburst(h, t) { await this.hit(h, t, 1.2, { fx:'sound' }); }
+  async m_echo(h, t) { const d = this.best * (this.has('o1') ? 1.2 : .9), l = this.aliveF(), i = l.indexOf(t), o = this.has('o2') && (l[i + 1] || l[i - 1]); await this.hit(h, t, d / h.atk, { fx:'sound', flat:1 }); if (o) await this.hit(h, o, d / h.atk / 2, { fx:'sound', flat:1, quick:1 }); }
+  async m_silence(h, t) { await this.hit(h, t, .6, { fx:'sound' }); await this.stun(t); }
+  async m_volume(h) { for (const f of this.aliveF()) { await this.hit(h, f, 2.6, { fx:'sound', quick:1 }); await this.put(f, 'mark'); } }
+  async funny(h) {
+    const l = this.aliveF(); if (!l.length) return; const t = this.pick(l), o = this.pick(l.filter(x => x !== t)) || t, k = Math.floor(this.rnd() * 5);
+    if (k === 0) { await this.v('joke', { u:t, t:'A pie, from nowhere' }); await this.hit(h, t, 1.7, { fx:'burst' }); }
+    else if (k === 1) { await this.v('joke', { u:t, t:'Slips on a banana' }); await this.hit(h, t, .9, { fx:'bash' }); await this.stun(t); }
+    else if (k === 2) { await this.v('joke', { u:t, t:'They bump heads' }); await this.hit(h, t, 1.1, { fx:'bash', quick:1 }); await this.hit(h, o, 1.1, { fx:'bash' }); }
+    else if (k === 3) { await this.v('joke', { u:t, t:'A piano falls down' }); await this.hit(h, t, 2.5, { fx:'bash' }); }
+    else { await this.v('joke', { u:t, t:'It has to laugh too' }); await this.hit(h, t, .8, { fx:'burst' }); await this.put(t, 'blur'); for (const x of this.aliveH()) await this.heal(x, x.max * .07, 1); }
+  }
+  roll(a, b) { return this.has('p2') ? b - (b - a) * .2 * this.rnd() : a + (b - a) * this.rnd(); }
+  async m_joke(h) { await this.funny(h); if (this.has('p1')) await this.funny(h); }
+  async m_goodone(h, t) { await this.heal(t, t.max * this.roll(.12, .32)); }
+  async m_laugh(h) { for (const x of this.aliveH()) await this.heal(x, x.max * this.roll(.08, .2), 1); }
+  async m_bigone(h) { for (let i = 0; i < 5; i++) await this.funny(h); for (const x of this.aliveH()) await this.heal(x, x.max * .2, 1); }
+  hurt(not) { return this.aliveH().filter(x => x !== not).sort((a, b) => a.hp / a.max - b.hp / b.max)[0]; }
+  async m_plash(h, t) { const d = await this.hit(h, t, .95, { fx:'claw' }), x = this.hurt(); if (x) await this.heal(x, d); }
+  async m_hlight(h, t) { for (const s of ['rad', 'spore', 'tangle', 'mark']) delete t.s[s]; await this.heal(t, t.max * .26); const o = this.has('l2') && this.hurt(t); if (o) await this.heal(o, o.max * .12); }
+  async m_takeover(h, t) { if (this.has('l1')) h.cd.takeover = 2; if (t.boss) return this.put(t, 'blur'); t.s.taken = 1; await this.v('sign', { u:t, k:'taken' }); }
+  async m_choirup(h) { for (const x of this.heroes) if (!x.up) { x.up = true; x.acted = true; x.s = {}; x.hp = Math.round(x.max * .5); await this.v('rise', { u:x }); } else await this.heal(x, x.max * .3, 1); }
+  async m_click(h, t) { await this.heal(t, t.max * .28); if (this.has('q1')) await this.armor(t, 12); }
+  async m_still(h, t) { t.s.still = 1; await this.v('sign', { u:t, k:'still' }); }
+  async m_shriek(h) { const p = .8 * (this.wild(h) ? 3 : 1) * (this.has('q2') ? 1.5 : 1); for (const f of this.aliveF()) await this.hit(h, f, p, { fx:'sound', quick:1 }); }
+  async m_fullecho(h) { for (const x of this.aliveH()) { x.s.still = 1; await this.heal(x, x.max * .2, 1); await this.v('sign', { u:x, k:'still' }); } }
+
   async m_lash(h, t) { await this.hit(h, t, 1, { fx:'bite' }); if (this.latch(t)) await this.v('sign', { u:t, k:'snake' }); }
   async m_fang(h, t) {
     const out = this.aliveF().reduce((n, f) => n + (f.s.snake || 0), 0); for (const f of this.aliveF()) this.unlatch(f);
@@ -154,15 +233,22 @@ class Battle {
   /* ---------- damage and healing ---------- */
   async hit(a, t, p, o = {}) {
     if (!t || !t.up) return 0;
-    let d = (a.side === 'foe' ? this.power(a, { hit:p, fx:o.fx }) : a.atk * p * (o.flat ? 1 : this.boost || 1)) * (.94 + this.rnd() * .12);
+    let d = (a.side === 'foe' ? this.power(a, { hit:p, fx:o.fx }) : a.atk * p * (o.flat ? 1 : (this.boost || 1) * this.might(a))) * (.94 + this.rnd() * .12);
     if (t.s.eye && a.side === 'foe') {
       delete t.s.eye; await this.v('miss', { u:t, a });
       const e = this.hero('eyianix'); if (this.has('e2') && e && e.up && a.up) { this.boost = 1; await this.hit(e, a, .8, { fx:'eye', quick:1 }); }
       return 0;
     }
-    const ty = o.fx?.startsWith('demon') ? typeHit('bearer', t.key) : typeHit(a.key, t.key); d *= ty;
+    if (a.side === 'foe' && t.side === 'hero') {
+      if (this.hero('wugang') && a.up) a.s.sin = Math.min(9, (a.s.sin || 0) + 1);
+      if (t.s.still) { await this.v('safe', { u:t }); return 0; }
+      if (t.key === 'caspic' && t.meter > 0) { t.meter--; await this.v('safe', { u:t, cancel:1 }); if (this.has('c2') && a.up) await this.hit(t, a, .9, { fx:'slash', quick:1, flat:1 }); return 0; }
+      if (t.key === 'tulu' && o.fx === 'zap') { d *= .5; this.gain(t, 1); } if (t.key === 'vor') d *= 1 - .05 * t.meter;
+    }
+    const ty = o.echoed ? 1 : o.fx?.startsWith('demon') ? typeHit('bearer', t.key) : typeHit(a.key, t.key); d *= ty;
     const marked = !!t.s.mark; if (marked) { d *= 1.5; if (--t.s.mark <= 0) delete t.s.mark; }
     if (t.s.guard) d *= .5; if (t.s.brace) { d *= .5; delete t.s.brace; } if (o.swallow) d *= .5;
+    const heart = this.hero('stitchheart'), share = a.side === 'foe' && t.s.tie && heart && heart.up && heart !== t; if (share) d *= .5;
     d = Math.max(1, Math.round(d)); let block = 0;
     if (t.s.armor) { block = Math.min(t.s.armor, d); d -= block; t.s.armor -= block; if (t.s.armor <= 0) delete t.s.armor; }
     const real = Math.min(d, t.hp - (t.side === 'hero' && this.run.god ? 1 : 0)); t.hp -= real;
@@ -170,6 +256,9 @@ class Battle {
     let broke = false;
     if (t.plan && t.plan.need && !t.plan.broken && a.side === 'hero') { t.plan.got += d; broke = t.plan.got >= t.plan.need; if (broke) t.plan.broken = true; }
     await this.v('hit', { a, t, d, ty, block, marked, broke, ...o });
+    if (a.side === 'hero' && !o.flat && a.key !== 'soundemon') this.best = Math.max(this.best, d);
+    const vor = this.hero('vor'); if (vor && vor.up && real >= t.max * (this.has('v1') ? .05 : .16)) this.gain(vor, 1);
+    if (share) { this.gain(heart, 1); await this.lose(heart, d * (this.has('h1') ? .4 : .75), 'tie'); }
     if (broke && t.hp > 0) await this.v('broke', { u:t });
     if (block && this.has('n2') && a.side === 'foe' && a.up) await this.lose(a, block * .5, 'mirror');
     if (t.s.mirror && a.side === 'hero' && !o.flat && !o.fx?.startsWith('demon')) { const back = Math.max(1, Math.round(d * .3)); await this.lose(a, Math.min(back, a.hp - 1), 'mirror'); }
@@ -187,9 +276,10 @@ class Battle {
     u.second = true; u.moves = h.moves; u.step = 0; u.plan = { m:{ n:'Losing his temper', wait:1 }, need:0, hold:1 };
     const sk = u.s.snake; u.s = sk ? { snake:sk } : {}; await this.v('half', { u, say:h.say });
   }
-  async heal(u, n, quick) { if (!u.up) return; const d = Math.min(Math.round(n), u.max - u.hp); u.hp += Math.max(0, d); await this.v('heal', { u, d:Math.max(0, d), quick }); }
+  async heal(u, n, quick) { if (!u.up) return; if (u.side === 'hero') n *= 1 + .06 * (this.run.care || 0); const d = Math.min(Math.round(n), u.max - u.hp); u.hp += Math.max(0, d); await this.v('heal', { u, d:Math.max(0, d), quick }); }
   async put(u, k, n = 1) {
-    if (!u.up || (k === 'tangle' && u.side === 'hero' && this.has('t6'))) return;
+    if (!u.up || (k === 'tangle' && u.side === 'hero' && (this.has('t6') || u.key === 'tulu'))) return;
+    if (k === 'tangle' && u.key === 'chaser' && u.meter) { u.meter = 0; await this.v('crash', { u }); }
     if (k === 'rad' && u.key === 'radiant') { this.gain(u, 15); return this.v('charge', { u }); }
     u.s[k] = k === 'rad' || k === 'spore' ? Math.max(u.s[k] || 0, n, 2) : Math.max(u.s[k] || 0, n); await this.v('sign', { u, k });
   }
@@ -197,7 +287,7 @@ class Battle {
     if (!u.up) return; u.hp = 0;
     if (u.regrow) { u.regrow = false; u.hp = Math.round(u.max * .5); u.s = {}; return this.v('regrow', { u }); }
     if (u.side === 'hero' && this.spare) { this.spare = false; u.hp = Math.round(u.max * .25); u.s = {}; return this.v('regrow', { u, spare:1 }); }
-    if (u.side === 'foe') this.unlatch(u); if (u.key === 'snavo') { for (const f of this.foes) this.unlatch(f); }
+    if (u.side === 'foe') this.unlatch(u); if (u.key === 'snavo') { for (const f of this.foes) this.unlatch(f); } if (u.key === 'stitchheart') for (const x of this.heroes) delete x.s.tie;
     u.up = false; u.s = {}; await this.v('fall', { u, how });
     if (u.side === 'foe' && FOES[u.key].pop && how !== 'eaten') { await this.v('burst', { u }); for (const h of this.aliveH()) await this.hit(u, h, FOES[u.key].pop, { fx:'spore', quick:1 }); }
     if (u.side === 'foe') { const b = this.hero('bearer'); if (b && b.up && this.has('b3')) this.gain(b, 2); this.fill(5); }
@@ -229,14 +319,16 @@ class Battle {
     }
     if (m.hit) {
       let l = m.who === 'all' ? this.aliveH() : m.who === 'two' ? [this.hero(p.t), this.pick(this.aliveH())] : [this.hero(p.t)];
+      if (f.s.taken) { delete f.s.taken; const o = this.aliveF().filter(x => x !== f); await this.v('sign', { u:f, k:'taken' }); if (o.length) { this.boost = 1; const t = this.pick(o); await this.hit({ side:'hero', key:'lovesick', id:f.id, name:f.name, atk:f.atk, s:{}, up:true, hp:1, max:1 }, t, m.hit * 1.4 * (this.has('l1') ? 2 : 1), { fx:m.fx, flat:1 }); } return; }
       const holder = f.s.grip && this.hero('sna'); if (holder && holder.up && m.who !== 'all') l = [holder];
       l = l.map(t => t && t.up ? t : this.pick(this.aliveH())).filter(Boolean);
+      const dare = m.who !== 'all' && (this.aliveH().find(h => h.s.dare) || this.aliveH().find(h => h.s.lit)); if (dare && !(holder && holder.up)) l = [dare];
       const puller = this.aliveH().find(h => h.s.pull);
       if (puller) { this.gain(puller, 1); await this.v('swallow', { u:puller, a:f });
         await this.strike(f, puller, { ...m, hit:m.hit * (m.who === 'all' ? 2 : m.who === 'two' ? 1.5 : 1) }, true);
         if (this.has('f4') && f.up) { this.boost = 1; await this.hit(puller, f, 1.1, { fx:'void', quick:1 }); }
       } else for (const t of l) if (t.up) await this.strike(f, t, m, false, l.length > 1);
-      delete f.s.rage;
+      delete f.s.rage; delete f.s.blur;
       if (m.die && f.up) { f.hp = 0; await this.fall(f, 'burst'); }
     }
   }
@@ -244,6 +336,7 @@ class Battle {
 
   async endRound() {
     await this.checkEnd(); if (this.over) return;
+    const ch = this.hero('chaser'); if (ch && ch.up && ch.meter) { this.boost = 1; for (let i = 0; i < ch.meter; i++) { const l = this.aliveF(); if (l.length) await this.hit(ch, this.pick(l), .32 * (this.has('k2') ? 1.5 : 1), { fx:'slash', quick:1 }); } await this.checkEnd(); if (this.over) return; }
     const r = this.hero('radiant');
     if (r && r.up && r.meter >= this.leakAt()) { await this.v('leak', { u:r }); for (const f of this.aliveF()) await this.lose(f, r.atk * (r.meter >= 90 ? .65 : .45), 'rad'); }
     for (const u of [...this.aliveH(), ...this.aliveF()]) for (const k of ['rad', 'spore']) if (u.up && u.s[k]) { await this.lose(u, u.max * (u.boss ? .02 : .06), k); if (u.up && u.s[k] && --u.s[k] <= 0) delete u.s[k]; }

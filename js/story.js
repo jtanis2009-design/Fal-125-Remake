@@ -4,7 +4,7 @@
    scene lines:  'Narration'   or   ['Who', 'What they say', face]     tags inside a line: {flash} {shake} {dark}
    cast = who stands on the screen, left to right. fuja_h and radiant_h are the human ones. */
 const NAMES = { fuja:'Fuja', fuja_h:'Fuja', radiant:'Radiant', radiant_h:'Radiant', eyianix:'Eyianix', bearer:'Bearer', colonel:'The Colonel', intercom:'Intercom', warden:'The Warden',
-  kennel:'Kennel Master', matron:'Mirror Matron', choir:'Static Choir', foreman:'Reactor Foreman', snavo:'Snavo', stranger:'???', sna:'Sna', ratking:'The Rat King', sludgemother:'Sludge Mother', eelqueen:'Voltaic Queen', mothermold:'Mother Mold', drownedking:'The Drowned King', guard:'Guard' };
+  kennel:'Kennel Master', matron:'Mirror Matron', choir:'Static Choir', foreman:'Reactor Foreman', snavo:'Snavo', stranger:'???', sna:'Sna', ratking:'The Rat King', sludgemother:'Sludge Mother', eelqueen:'Voltaic Queen', mothermold:'Mother Mold', drownedking:'The Drowned King', houndmaster:'The Houndmaster', sharded:'The Sharded Man', warden2:'What Wears the Warden', foreman2:'The Last Checkpoint', gatekeeper:'The Gatekeeper', guard:'Guard' };
 
 const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bearer', Fh = 'fuja_h', Rh = 'radiant_h'; return [
   /* ================= PROLOGUE ================= */
@@ -284,6 +284,102 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     [R, 'No. This time we go last.'],
     'One after the other, they climb. At the top is a hatch, and on the hatch is a sign: FAL-125 PROPERTY. WE WILL FIND YOU.',
     'And above that, for the first time, a sky.{flash}'] },
+
+  /* ================= WORLD 3: BEYOND THE FACILITY ================= */
+  { scene:'The Fence', chapter:'World 3: Beyond the Facility', bg:'fence', cast:[F, R, 'sna', 'snavo'], lines:[
+    'Grass. Wind. A sky full of stars. For a long time nobody says anything.',
+    ['snavo', 'The snakes want to know what the green stuff is.'],
+    ['sna', 'Grass.'],
+    ['snavo', 'They want to know if it is dangerous.'],
+    [R, 'We chose this place because no road could see it. I was proud of that.'],
+    [F, 'There was one fence on our plans. I count four.'],
+    'Then a light comes on. It moves over the grass, slowly, like a finger over a page, and it stops on one of you.{flash}'] },
+  { fight:['houndpup', 'floodlight', 'houndpup'], floor:11, tips:['The searchlight picks one hero every round. All single attacks go to that hero, but in the light that hero also hits 30% harder.'] },
+  { floor:11, fork:[
+    { n:'The dog run', d:'Long grass. It moves, and there is no wind.', fight:['houndpup', 'hound', 'signalcrow', 'houndpup'], pages:2, bg:'fence' },
+    { n:'The guard cabin', d:'A warm window. A radio is playing.', fight:['strayround', 'houndpup'], rest:1, bg:'house' } ] },
+  { scene:'The Houndmaster', bg:'fence', cast:[F, B, 'houndmaster'], lines:[
+    ['houndmaster', 'My brother ran the kennels. Downstairs. He stopped answering the phone.'],
+    [F, 'He set his dogs on us.'],
+    ['houndmaster', 'That is his job. This is mine.'],
+    [B, 'The nine say his dogs are afraid of him. So are three of the nine.'] ] },
+  { fight:['houndpup', 'houndmaster'], floor:11, boss:1, tips:['PACK HUNT hits everybody. Break it, or let Fuja swallow it.'] },
+  { scene:'Dead Forest', bg:'forest', cast:[E, R, F], lines:[
+    'The trees have no leaves, and they stand in straight rows. Like something that was planted by people who had only heard about forests.',
+    [E, 'I looked ahead to find the way out. I see trees. Then trees. Then the same tree.'],
+    [R, 'Fuja. Look up. That star, and that star. They are the same star.'],
+    [F, 'You need to sleep, Radiant.'],
+    [R, 'I do not sleep any more. That is why I look at stars.'] ] },
+  { fight:['deadtree', 'signalcrow', 'fencewraith'], floor:12 },
+  { floor:12, fork:[
+    { n:'The oldest trees', d:'They do not have roots. They have feet.', fight:['deadtree', 'razorhusk', 'deadtree'], pages:2, bg:'forest' },
+    { n:'The hunting cabin', d:'Somebody cooks here. The pot is still moving.', fight:['razorhusk', 'signalcrow'], rest:1, bg:'house' } ] },
+  { scene:'The Sharded Man', bg:'forest', cast:[E, 'sna', 'sharded'], lines:[
+    'He stands between the trees, and you see yourselves in him. In every piece, one of you is missing.',
+    ['sharded', 'I went to the end of the forest. I walked into it. It broke, and so did I.'],
+    [E, 'He walked into what?'],
+    ['sharded', 'The end. It is made of glass. It is painted very well.'],
+    ['sna', 'I do not like any of that.'] ] },
+  { fight:['fencewraith', 'sharded'], floor:12, boss:1, tips:['When he turns his glass, everyone who hits him gets hurt. Use that round to heal and to get ready.'] },
+  { scene:'The Empty Village', bg:'village', cast:[R, 'snavo', F], lines:[
+    'Six houses, a well and a little shop. Lights in every window. Nobody at any table.',
+    ['snavo', 'Who lives here?'],
+    [R, 'Nobody. This was never on a map. We checked. There was nothing here for forty miles.'],
+    [F, 'The soup is warm.'],
+    [R, 'Do not eat the soup.'],
+    [F, '...The soup was warm.'] ] },
+  { fight:['nullsoldier', 'strayround', 'signalcrow'], floor:13 },
+  { floor:13, fork:[
+    { n:'The shop', d:'Everything costs the same. The price is a name.', fight:['razorhusk', 'nullsoldier', 'fencewraith'], pages:2, bg:'archive' },
+    { n:'House number 3', d:'A family photo on the wall. The faces are not finished yet.', fight:['strayround', 'husk'], rest:1, bg:'house' } ] },
+  { scene:'What Wears the Warden', bg:'village', cast:[F, R, 'warden2'], lines:[
+    'He is waiting at the well. The same coat. The same red eye. The coat fits him perfectly, and that is the problem.',
+    ['warden2', 'Subjects. You are far from your cells.'],
+    [F, 'We killed you.'],
+    ['warden2', 'You killed a Warden. There is always a Warden. It was on my list this morning.'],
+    [R, 'Whose list?'],
+    ['warden2', 'It has a black seal on it. I do not ask. You should have taught yourselves that.'] ] },
+  { fight:['warden2', 'nullsoldier'], floor:13, boss:1, tips:['He locks heroes up, just like the first one. Break his red attack.'] },
+  { scene:'Last Checkpoint', bg:'road', cast:['snavo', E, 'sna'], lines:[
+    'A road. A real road, with a line in the middle. It goes straight to a building that is all lights and guns.',
+    ['sna', 'I take the front.'],
+    ['snavo', 'You always take the front. What do you do when there is no front?'],
+    ['sna', 'I turn around. Then there is one.'],
+    [E, 'I like him more every day. It does not end well for my plans.'] ] },
+  { fight:['checkpoint', 'nullsoldier', 'strayround'], floor:14 },
+  { floor:14, fork:[
+    { n:'Straight through the gate', d:'They have a very big sign: STOP. They mean it.', fight:['checkpoint', 'nullsoldier', 'floodlight', 'nullsoldier'], pages:2, bg:'road' },
+    { n:'The drivers\' room', d:'Old coffee and one truck key.', fight:['nullsoldier', 'signalcrow'], rest:1, bg:'dorm' } ] },
+  { scene:'The Last Checkpoint', bg:'road', cast:[R, F, 'foreman2'], lines:[
+    ['foreman2', 'PAPERS, PLEASE.'],
+    [R, 'We do not have papers. We have a notebook.'],
+    ['foreman2', 'SHOW ME THE PAGE THAT SAYS YOU MAY LEAVE.'],
+    'Radiant looks through the notebook. All of it. It takes a while.',
+    [R, 'There is no page like that. I never wrote one.'],
+    [F, 'Then write it.'] ] },
+  { fight:['checkpoint', 'foreman2'], floor:14, boss:1, tips:['It is a machine. Hybrids like Sna, Snavo and Vor are strong against machines.'] },
+  { scene:'The Gate', bg:'gate', cast:[F, R, E, B], lines:[
+    'The road ends at a gate. There is no wall next to it. Only the gate, and grass on both sides.',
+    [B, 'The nine say: walk around it.'],
+    'Bearer walks around it. He walks for a while. Then he comes back from the other side.',
+    [B, 'The nine say: do not walk around it.'],
+    [E, 'Strange. I cannot see past that gate. I can always see past a gate.'] ] },
+  { fight:['fencewraith', 'floodlight', 'razorhusk'], floor:15 },
+  { scene:'The Gatekeeper', bg:'gate', cast:[F, R, 'gatekeeper'], lines:[
+    ['gatekeeper', 'Through here is a place that welcomes survivors. Warm beds. Nice people. Fal-125 cannot touch you there.'],
+    [R, 'That is exactly what our first poster said.'],
+    ['gatekeeper', 'You may go in. Everybody may go in. I only have to see if you are survivors.'],
+    [F, 'And how do you see that?'],
+    ['gatekeeper', 'Well.{shake}'] ] },
+  { fight:['gatekeeper'], floor:15, boss:1, tips:['When he is almost free, his next attack hits harder. Get ready for it.'] },
+  { scene:'Warm lights', bg:'gate', cast:[F, R, E, 'snavo'], lines:[
+    'The Gatekeeper puts down his two keys, very carefully, next to each other. He almost looks happy.',
+    ['snavo', 'So. Were we survivors?'],
+    'The gate opens by itself. Warm light. Music. Somebody on the other side is already waving.',
+    [E, 'They know our names. All of them are saying our names.'],
+    [R, 'Fuja. The lamps. Listen to the lamps. I know that hum.'],
+    [F, 'One night, Radiant. One bed. Then we worry about the lamps.'],
+    'One after the other, you walk through. Behind you, the stars go out. All at the same time. Like a lamp.{dark}'] },
   { end:1 }
 ]; })();
 const joinAt = k => STEPS.findIndex(s => s.join === k);
@@ -300,7 +396,12 @@ const CHAPTERS = [
   { w:2, n:'Second Cell Block', from:'Second Cell Block', foe:'sludgemother', bg:'block' },
   { w:2, n:'Pump Station', from:'Pump Station', foe:'eelqueen', bg:'pump' },
   { w:2, n:'Spore Garden', from:'Spore Garden', foe:'mothermold', bg:'spore' },
-  { w:2, n:'Drowned Cathedral', from:'Drowned Cathedral', foe:'drownedking', bg:'church' }
+  { w:2, n:'Drowned Cathedral', from:'Drowned Cathedral', foe:'drownedking', bg:'church' },
+  { w:3, n:'The Fence', from:'The Fence', foe:'houndmaster', bg:'fence' },
+  { w:3, n:'Dead Forest', from:'Dead Forest', foe:'sharded', bg:'forest' },
+  { w:3, n:'The Empty Village', from:'The Empty Village', foe:'warden2', bg:'village' },
+  { w:3, n:'Last Checkpoint', from:'Last Checkpoint', foe:'foreman2', bg:'road' },
+  { w:3, n:'The Gate', from:'The Gate', foe:'gatekeeper', bg:'gate' }
 ];
 CHAPTERS.forEach(c => { c.at = STEPS.findIndex(s => s.scene === c.from); });
 if (typeof module !== 'undefined') module.exports = { STEPS, CHAPTERS, joinAt };

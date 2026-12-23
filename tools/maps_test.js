@@ -1,5 +1,5 @@
 /* Checks every floor map: doors go both ways, every key can be reached BEFORE the door that needs it, and there is always a way to the boss.  node tools/maps_test.js */
-const { MAPS } = require('../js/maps.js'), { STEPS } = require('../js/story.js'), { FOES, FLOOR_NAMES } = require('../js/data.js'); let bad = 0; const no = t => { bad++; console.log('WRONG: ' + t); };
+const { MAPS } = require('../js/maps.js'), { STEPS } = require('../js/story.js'), { FOES, FLOOR_NAMES, HEROES, ORDER, START } = require('../js/data.js'); let bad = 0; const met = []; const no = t => { bad++; console.log('WRONG: ' + t); };
 const paint = require('fs').readFileSync(__dirname + '/../js/art.js', 'utf8');
 for (const f in MAPS) {
   const m = MAPS[f], seen = new Set([m.start]), have = new Set(); let boss = null, n = 0;
@@ -13,8 +13,10 @@ for (const f in MAPS) {
   for (let again = true; again;) { again = false; for (const id of [...seen]) { const r = m.rooms[id];
     for (const [i, t] of (r.things || []).entries()) if ((['key', 'lever'].includes(t.k) || t.key) && !have.has(id + i)) { have.add(id + i); again = true; }
     for (const d of r.doors) { if (d.need && have.size < d.need) continue; if (d.to === 'boss') { boss = boss || have.size; } else if (!seen.has(d.to)) { seen.add(d.to); again = true; } } } if (++n > 99) break; }
+  const rec = Object.values(m.rooms).flatMap(r => (r.things || []).filter(t => t.k === 'recruit').map(t => [t.hero, r])); for (const [h, r] of rec) { met.push(h); if (!HEROES[h]) no(`floor ${f}: unknown hero ${h}`); if (r.foe && !r.foe.main) no(`floor ${f}: ${h} is behind a fight you may skip`); }
   if (!boss) no(`floor ${f}: the boss cannot be reached`); if (seen.size !== Object.keys(m.rooms).length) no(`floor ${f}: some rooms cannot be reached`);
   if (!Object.values(m.rooms).some(r => r.foe?.main)) no(`floor ${f}: no first fight`);
   console.log(`floor ${f} ${FLOOR_NAMES[f]}: ${seen.size} rooms, ${have.size} keys`);
 }
+for (const h of ORDER) { const n = met.filter(x => x === h).length + START.includes(h) + STEPS.some(s => s.join === h); if (n !== 1) no(`${h} can be met ${n} times`); }
 console.log(bad ? bad + ' problems' : 'All maps are fine.'); process.exit(bad ? 1 : 0);

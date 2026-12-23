@@ -9,7 +9,7 @@ const Walk = (() => {
   function enter(st) {
     const f = st.floor; M = MAPS[f]; if (!P() || P().f !== f) S.map = { f, room:M.start, x:.14, done:[], got:[], seen:[], open:[], keys:0 };
     if (st.fork && !P().done.length) P().done.push(Object.keys(M.rooms).find(k => M.rooms[k].foe?.main));   /* a save from before the maps: the first fight was already won */
-    B = null; app.classList.remove('dark', 'foeTurn'); mode('walk'); Rooms.on(null, 'cell'); Sound.music(f >= WET ? 'sewer' : 'deep'); $('#where').textContent = FLOOR_NAMES[f]; $('#dots').innerHTML = ''; bar();
+    B = null; app.classList.remove('dark', 'foeTurn'); mode('walk'); Rooms.on(null, 'cell'); Sound.music(f >= LIGHT ? 'night' : f >= WET ? 'sewer' : 'deep'); $('#where').textContent = FLOOR_NAMES[f]; $('#dots').innerHTML = ''; bar();
     show_(P().room, P().x); if (!S.walked) { S.walked = 1; save(); hint('Tap where you want to go, or use the arrow keys. Tap things to look at them.', 7000); }
   }
   function go(to, from) { const r = M.rooms[to], d = r.doors.find(q => q.to === from), px = !d ? .12 : d.side === 'L' ? .1 : d.side === 'R' ? .9 : d.x; Sound.play('page'); if (!calm && !quick()) $('#walk').animate([{ opacity:0 }, { opacity:1 }], { duration:260 }); show_(to, px); }
@@ -32,6 +32,9 @@ const Walk = (() => {
     }
     (room.things || []).forEach((t, i) => {
       const key = id + i, used = got(key), isKey = t.k === 'key' || t.k === 'lever' || t.key; if (used && t.k === 'key') return;
+      if (t.k === 'recruit') { if (roster().includes(t.hero)) return; const h = HEROES[t.hero], o = { x:t.x, kind:'thing', fresh:true, label:'Talk' };
+        o.run = () => sheet(`<div class="find"><img src="${pic(t.hero)}" alt=""><div><p>${t.t}</p></div></div><h2>${h.name} wants to come along</h2><p>${chip(h.type)} <b>${h.role}.</b> ${h.how}</p><button class="btn main" id="ok">Welcome</button>`, { ok:() => { S.met = [...new Set([...(S.met || []), t.hero])]; P().x = x; save(); Sound.play('win'); teamSheet(`${h.name} joins you`, 'Four heroes can go. To swap, tap someone to leave them behind, then tap who comes along.', () => { bar(); rebuild(); save(); }, t.hero); } });
+        return add(o, `<span class="lbl">!</span><img class="who" src="${pic(t.hero)}" alt="${h.name}">`, 'person', 17, 4); }
       const o = { x:t.x, kind:'thing', fresh:!used, label:{ note:'Read', key:'Take', lever:used ? 'Look' : 'Pull', locker:used ? 'Look' : 'Open', bed:'Rest', pot:'Eat', tree:'Eat', person:'Talk' }[t.k] };
       o.run = () => {
         const g = t.gift, first = !got(key); if (first) { P().got.push(key); if (isKey) { P().keys++; Sound.play('win'); } else Sound.play(g ? 'heal' : 'page');
@@ -102,8 +105,8 @@ function freeplay() {
 }
 function leaveFree() { if (MAIN) { S = MAIN; MAIN = null; } }
 const home = () => S.free ? free() : select();
-const ROOMS = { cell:'Cell block', dorm:'Dorm', canteen:'Canteen', lab:'Laboratory', archive:'Archive', vent:'Ventilation', boiler:'Boiler room', reactor:'Reactor', office:'Office', drain:'Storm drain', pipe:'Pipe', block:'Flooded cells', pump:'Pump station', spore:'Spore garden', church:'Cathedral', closet:'Hidden room', lake:'Dry lake' };
-function freeRun() { const l = Object.keys(PAGES).filter(p => !PAGES[p].who || team().includes(PAGES[p].who)); return { ...newRun(), pages:S.have === 'all' ? l : S.have === 'some' ? l.filter((_, i) => i % 3 === 0) : [], god:S.god, full:S.full, breach:0 }; }
+const ROOMS = { cell:'Cell block', dorm:'Dorm', canteen:'Canteen', lab:'Laboratory', archive:'Archive', vent:'Ventilation', boiler:'Boiler room', reactor:'Reactor', office:'Office', drain:'Storm drain', pipe:'Pipe', block:'Flooded cells', pump:'Pump station', spore:'Spore garden', church:'Cathedral', fence:'The fence', forest:'Dead forest', village:'Village', road:'Checkpoint', gate:'The gate', house:'Cabin', closet:'Hidden room', lake:'Dry lake' };
+function freeRun() { const l = Object.keys(PAGES).filter(p => !PAGES[p].again && (!PAGES[p].who || team().includes(PAGES[p].who))); return { ...newRun(), pages:S.have === 'all' ? l : S.have === 'some' ? l.filter((_, i) => i % 3 === 0) : [], god:S.god, full:S.full, breach:0 }; }
 function free() {
   sceneNo++; B = null; Walk.stop(); closeSheet(); app.classList.remove('dark', 'foeTurn'); mode('select'); Rooms.on(null, 'office'); Sound.music('title'); S.map = null; S.owed = 0; save();
   const seg = (id, l, v) => `<div class="seg" data-g="${id}">${l.map(([k, n]) => `<button data-v="${k}" aria-pressed="${String(v) === String(k)}">${n}</button>`).join('')}</div>`, D = $('#desk'), T = team();
@@ -115,10 +118,10 @@ function free() {
       <div class="row"><b>Notebook pages</b>${seg('have', [['none', 'None'], ['some', 'Some'], ['all', 'All']], S.have)}</div>
       <div class="row"><b>Heroes can fall</b>${seg('god', [[false, 'Yes'], [true, 'No']], S.god)}</div>
       <div class="row"><b>Breach bar</b>${seg('full', [[false, 'Normal'], [true, 'Always full']], S.full)}</div>
-      ${S.tab === 'fight' ? `<div class="row"><label for="lv"><b>Enemy strength: <span id="lvn">${S.level}</span></b></label><input type="range" id="lv" min="1" max="10" value="${S.level}"></div><div class="row"><label for="pl"><b>Place</b></label><select id="pl">${Object.keys(ROOMS).map(k => `<option value="${k}"${k === S.place ? ' selected' : ''}>${ROOMS[k]}</option>`).join('')}</select></div>` : ''}</div>
+      ${S.tab === 'fight' ? `<div class="row"><label for="lv"><b>Enemy strength: <span id="lvn">${S.level}</span></b></label><input type="range" id="lv" min="1" max="15" value="${S.level}"></div><div class="row"><label for="pl"><b>Place</b></label><select id="pl">${Object.keys(ROOMS).map(k => `<option value="${k}"${k === S.place ? ' selected' : ''}>${ROOMS[k]}</option>`).join('')}</select></div>` : ''}</div>
     ${S.tab === 'fight' ? `<div class="lineup"><h4>Enemies in this fight (up to 4). Tap to take one out.</h4><div class="line">${[0, 1, 2, 3].map(i => S.pick[i] ? `<button data-out="${i}"><img src="${pic(S.pick[i])}" alt=""><small>${FOES[S.pick[i]].name}</small></button>` : '<div>+</div>').join('')}</div><button class="btn main" id="enter" ${S.pick.length ? '' : 'disabled'}>Start the fight</button></div>` : `<div class="lineup"><h4>Walk through any floor, with its story and boss. Nothing here changes your own game.</h4><div class="floors">${CHAPTERS.map((c, i) => `<button class="btn" data-c="${i}">${c.n}</button>`).join('')}</div></div>`}</div>
     <div class="squad"><div class="team">${T.map(k => `<button data-h="${k}" style="--c:${HEROES[k].color}"><span><img src="${pic(k)}" alt=""></span><div><b>${HEROES[k].name}</b><small>${HEROES[k].role}, ${HEROES[k].type}</small></div></button>`).join('')}</div><button class="btn" id="crew">Choose your team <small>All ${ORDER.length} heroes</small></button></div>
-    ${S.tab === 'fight' ? `<div class="zoobox">${pal('World 1', foes.filter(k => foes.indexOf(k) < foes.indexOf('gutterrat')))}${pal('World 2', foes.filter(k => foes.indexOf(k) >= foes.indexOf('gutterrat')))}</div>` : ''}`;
+    ${S.tab === 'fight' ? `<div class="zoobox">${pal('World 1', foes.filter(k => foes.indexOf(k) < foes.indexOf('gutterrat')))}${pal('World 2', foes.slice(foes.indexOf('gutterrat'), foes.indexOf('houndpup')))}${pal('World 3', foes.slice(foes.indexOf('houndpup')))}</div>` : ''}`;
   const on = (q, f) => D.querySelectorAll(q).forEach(b => b.onclick = () => { Sound.wake(); Sound.play('tap'); f(b); }), again = () => { const y = $('#select').scrollTop; free(); $('#select').scrollTop = y; };
   on('[data-t]', b => { S.tab = b.dataset.t; free(); }); on('[data-g] button', b => { const g = b.parentNode.dataset.g, v = b.dataset.v; if (g === 'diff') S.set.diff = v; else S[g] = v === 'true' ? true : v === 'false' ? false : v; again(); });
   on('[data-f]', b => { if (S.pick.length < 4) S.pick.push(b.dataset.f); again(); }); on('[data-out]', b => { S.pick.splice(+b.dataset.out, 1); again(); }); on('[data-h]', b => heroFile(b.dataset.h)); on('#crew', () => teamSheet('Choose your team', '', free)); on('#back', title); on('#gear', menu);
