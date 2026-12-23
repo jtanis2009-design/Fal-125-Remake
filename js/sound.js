@@ -1,6 +1,6 @@
 /* FAL125 REMAKE: every sound and song is made by the browser, there are no sound files. */
 const Sound = (() => {
-  let ac, sfx, mus, noise, timer, song = null, step = 0, next = 0; const vol = { sfx:.7, music:.45 };
+  let ac, sfx, mus, noise, timer, song = null, step = 0, next = 0, dread = 0; const vol = { sfx:.7, music:.45 };
   function wake() {
     if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
     const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ac = new A();
@@ -16,7 +16,10 @@ const Sound = (() => {
     heal:() => [523, 659, 784].forEach((f, i) => tone(f, 0, .2, 'triangle', .16, ac && ac.currentTime + i * .06)), hole:() => { tone(300, 28, .9, 'sine', .5); hiss(.8, 200, .5); }, miss:() => hiss(.2, 6000, .22), charge:() => tone(200, 800, .3, 'triangle', .2), warn:() => [0, .16].forEach(d => tone(330, 320, .12, 'square', .13, ac && ac.currentTime + d)),
     down:() => tone(330, 50, .6, 'triangle', .4), broke:() => { hiss(.3, 4200, .6); tone(1000, 90, .3, 'square', .2); }, ult:() => { tone(80, 640, .5, 'sawtooth', .28); hiss(.6, 700, .4); }, win:() => [392, 523, 659, 784, 1046].forEach((f, i) => tone(f, 0, .3, 'square', .1, ac && ac.currentTime + i * .1)), page:() => hiss(.18, 2600, .3), flash:() => { hiss(.7, 500, .7); tone(60, 24, .8, 'sine', .6); }
   };
-  const n = m => 440 * 2 ** ((m - 69) / 12);
+  /* the higher the dread, the more the tune is out of tune */
+  const n = m => 440 * 2 ** ((m - 69 - dread * .05 + Math.sin(step * .37) * dread * .035) / 12);
+  /* under the music: a deep hum, a heart, steps that are not yours, a whisper, three knocks */
+  function under(d) { const L = dread; if (!L) return; if (step % 16 === 0) tone(41 - L * .8, 38 - L * .8, d * 17, 'sine', .05 + L * .035, next, mus); if (L > 2 && step % 8 === 0) { tone(58, 34, .16, 'sine', .1 + L * .05, next, mus); tone(52, 30, .2, 'sine', .08 + L * .04, next + .2, mus); } if (L > 3 && Math.random() < .006 * L) hiss(1.6 + Math.random(), 1500 + Math.random() * 2600, .02 + L * .012, next, mus, 5); if (L > 4 && Math.random() < .004 * L) [0, .32, .64].forEach(k => { tone(92, 48, .12, 'triangle', .42, next + k, mus); }); if (L > 5 && Math.random() < .005 * L) for (let i = 0; i < 5; i++) hiss(.07, 260, .3, next + i * .46, mus); if (L > 6 && Math.random() < .004 * L) tone(660 + Math.random() * 300, 190, 2.4, 'sine', .05 + L * .008, next, mus); }
   /* bpm, bass line, tune (0 = rest), drums, wave */
   const SONGS = {
     title:{ bpm:74, b:[33, 0, 0, 33, 0, 0, 40, 0, 29, 0, 0, 29, 0, 0, 36, 0], t:[69, 0, 72, 0, 76, 0, 0, 75, 0, 0, 72, 0, 69, 0, 0, 0, 65, 0, 69, 0, 72, 0, 0, 71, 0, 0, 68, 0, 64, 0, 0, 0], w:'triangle' },
@@ -39,15 +42,15 @@ const Sound = (() => {
     boss:{ bpm:148, b:[26, 26, 38, 26, 26, 38, 27, 39, 26, 26, 38, 26, 32, 31, 30, 29], t:[74, 0, 0, 77, 0, 75, 74, 0, 69, 0, 0, 72, 0, 71, 69, 0, 74, 0, 0, 77, 0, 80, 79, 0, 81, 80, 77, 74, 0, 68, 69, 0], d:2, w:'sawtooth' }
   };
   function tick() {
-    if (!ac || !song || ac.state !== 'running') return; const s = SONGS[song], d = 60 / s.bpm / 2; if (next < ac.currentTime - .3) next = ac.currentTime + .05;
+    if (!ac || !song || ac.state !== 'running') return; const s = SONGS[song], d = 60 / s.bpm / 2 * (1 + (song === 'cult' ? dread * .045 : 0)); if (next < ac.currentTime - .3) next = ac.currentTime + .05;
     while (next < ac.currentTime + .2) {
       /* the tune is played in 8 parts: normal, normal, higher with an echo, quiet (only bass and drums), and so on. So a short tune does not get boring. */
       const len = s.t.length, part = Math.floor(step / len) % 8, lift = [0, 0, 0, 0, 5, 5, 3, 0][part], thin = part === 3 || part === 7, rich = part === 2 || part === 5 || part === 6, b0 = s.b[step % s.b.length], t0 = s.t[step % len], b = b0 && b0 + (lift === 5 ? 5 : lift), t = t0 && t0 + (lift === 5 ? 5 : lift);
       if (b) { tone(n(b + 12), 0, d * 1.5, 'sawtooth', .11, next, mus); tone(n(b), 0, d * 1.6, 'square', .15, next, mus); if (rich && step % 2 === 0) tone(n(b + 19), 0, d * .9, 'triangle', .07, next, mus); }
-      if (t && !thin) { const g = s.w === 'sine' ? .22 : s.w === 'triangle' ? .2 : .06; tone(n(t), 0, d * 2.6, s.w, g, next, mus); tone(n(t) * 1.005, 0, d * 2, 'triangle', .07, next + d * .75, mus); if (rich) { tone(n(t + 12), 0, d * 1.4, 'triangle', .05, next, mus); tone(n(t - 5), 0, d * 2, 'triangle', .05, next + d * 1.5, mus); } }
+      if (t && !thin && !(song === 'cult' && Math.random() < dread * .05)) { const g = s.w === 'sine' ? .22 : s.w === 'triangle' ? .2 : .06; tone(n(t), 0, d * 2.6, s.w, g, next, mus); tone(n(t) * 1.005, 0, d * 2, 'triangle', .07, next + d * .75, mus); if (rich) { tone(n(t + 12), 0, d * 1.4, 'triangle', .05, next, mus); tone(n(t - 5), 0, d * 2, 'triangle', .05, next + d * 1.5, mus); } }
       if (s.d) { const fill = step % (len * 2) >= len * 2 - 4; if (step % 4 === 0) tone(120, 35, .16, 'sine', .6, next, mus); if (step % 8 === 4 || fill) hiss(.14, 1800, fill ? .22 : .3, next, mus); if (s.d > 1 || step % 2) hiss(.03, 8000, rich ? .15 : .1, next, mus); if (s.d > 1 && rich && step % 8 === 6) tone(110, 40, .12, 'sine', .45, next, mus); }
-      step++; next += d; }
+      under(d); step++; next += d; }
   }
-  return { wake, vol, set(k, v) { vol[k] = v; if (ac) (k === 'sfx' ? sfx : mus).gain.value = k === 'sfx' ? v : v * .5; }, play(k, a) { if (ac && vol.sfx && S[k]) S[k](a); }, music(k) { if (k !== song) { song = k; step = 0; } } };
+  return { wake, vol, dread(v) { dread = v; }, set(k, v) { vol[k] = v; if (ac) (k === 'sfx' ? sfx : mus).gain.value = k === 'sfx' ? v : v * .5; }, play(k, a) { if (ac && vol.sfx && S[k]) S[k](a); }, music(k) { if (k !== song) { song = k; step = 0; } } };
 })();
 document.addEventListener('visibilitychange', () => { if (document.hidden) Sound._was = Sound.vol.music, Sound.set('music', 0); else if (Sound._was != null) Sound.set('music', Sound._was); });

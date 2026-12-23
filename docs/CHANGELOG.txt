@@ -1,11 +1,24 @@
 FAL-125 REMAKE: WHAT CHANGED
 The newest version is at the top.
 
+VERSION R15 (THE CULT GETS UNDER YOUR SKIN)
+- THE OPEN EYE IS A PIXEL SPRITE NOW, made patch by patch after the author's drawing: the same arms, colours, web and pictures. There is a second picture for the second half of the fight. The drawing itself is kept in art/drawings.
+- THE WHOLE CULT SLOWLY GETS MORE TERRIFYING, from sweet and a bit wrong (floor 1) to horror (floor 10), weirdcore and horrorcore mixed:
+  Walls: words that come and go, eyes that open and all look at you, something that runs down the walls, a picture that tears, the light that goes out for a moment.
+  Someone: a black head with one white eye (from the drawing). First very small and far away. Every floor a bit closer.
+  Music: slower and more out of tune on every floor. Under it a hum, a heart, whispers, steps and knocks.
+  Words: the tips, the banners, the notes and the scenes change. From The Dream Circle on, the jokes stop.
+  Enemies: sometimes they are wrong for a moment.
+- DREAMLAND BREAKS: the last room is friendly, until the Open Eye is at half health.
+- SETTINGS: "Scary effects: Full or Less". Nothing flashes fast.
+- Changed after the author's answer: the pictures in the web have no explanation. The black figure is a part of the Open Eye.
+MADE UP BY CLAUDE: the words on the walls, and that the black figure follows you through the whole house.
+
 VERSION R14 (THE REAL OPEN EYE)
 - THE OPEN EYE, the last boss of the Cult, is the author's own drawing now, just as it was drawn. Cut out piece by piece, so that all its eyes stay. The two arms that went off the paper got a round end.
 - Its room is made after the drawing: Welcome to Dreamland, a purple sky, a green hill, and pictures that hang in a black web. The scenes, the book and its moves follow the drawing.
 - From the drawing: March 15th, 2028 is the day it opened (in the first game, the vote of the Schism started on that day). The number on the drawing (5535) is not used in the game.
-MADE UP BY CLAUDE: that every room of the Cult is one of the pictures in its web, and that the hill is its head.
+MADE UP BY CLAUDE: that the hill is its head.
 
 VERSION R13 (THE CULT)
 - WORLD 7, THE CULT, with all TEN floors of your first game: The Welcome Door, The Confession Booth, The Endless Hallway, The Rainbow Room, The Dream Circle, The Day Without Mirrors, The Tongue's Road, The Candle Vigil, The Schism and The Seventh Night. 8 new enemies, 10 bosses, 10 painted places, 3 new songs. It is the end of the Cult saga: Serpentine wakes up.

@@ -567,7 +567,7 @@ const FOES = {
       moves:[{ n:'Do not blink', hit:1.5, put:'mark', fx:'eye' }, { n:'THE DOOR STAYS OPEN', charge:.1, hit:1.3, who:'all', fx:'eye' }, { n:'Both halves look at you', hit:1, who:'two', fx:'eye' }] } },
   openeye:{ type:'Demon', name:'The Open Eye', boss:1, hp:1240, atk:13, size:1.75, wide:1,
     moves:[{ n:'It looks at you', hit:1.3, put:'mark', fx:'eye' }, { n:'A thousand eyes', hit:.65, who:'all', put:'mark', fx:'eye' }, { n:'Hides behind its pictures', self:'mirror' }, { n:'EVERY CHOICE YOU EVER MADE', charge:.09, hit:1.25, who:'all', fx:'burst' }],
-    half:{ say:'All the pictures in its web turn around. You are in every one of them.',
+    half:{ wait:'It looks at you. Only at you.', say:'All the pictures in its web turn around. You are in every one of them.',
       moves:[{ n:'THE LOOKING', charge:.09, hit:1.35, who:'all', fx:'eye' }, { n:'Give it a memory', hit:1.1, who:'two', put:'tangle', drain:.3, fx:'eye' }, { n:'Something opens', call:'eyelet' }, { n:'Hangs you in its web', hit:1.5, put:'lock', fx:'bash' }] } }
 };
 

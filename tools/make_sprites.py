@@ -37,8 +37,8 @@ def pixel(im, h):
 for k, h in SIZE.items():
     im = pixel(load(k), h)
     im.resize((im.width * 4, im.height * 4), Image.NEAREST).save(os.path.join(OUT, k + '.webp'), lossless=True, method=6)
-# drawings by the author that stay drawings (not pixel art): key = width
-for k, w in dict(openeye=1400).items():
-    im = load(k); im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(os.path.join(OUT, k + '.webp'), quality=88, method=6)
+# already pixel art, made by tools/make_openeye.py: only bigger
+for k in ('openeye', 'openeye_2'):
+    im = load(k); im.resize((im.width * 4, im.height * 4), Image.NEAREST).save(os.path.join(OUT, k + '.webp'), lossless=True, method=6)
 for k in HERO:
     load(k).save(os.path.join(OUT, k + '.webp'), lossless=True, method=6)

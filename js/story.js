@@ -743,7 +743,8 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     ["radiant", "We have been in a hallway like this. In Pleasant Hollow."],
     ["serpentine", "That was the copy. This is the one it was copied from."],
     "Serpentine looks at a piece of wall without a door. The wall looks back.",
-    "For a moment, she has two shadows." ] },
+    "For a moment, she has two shadows.",
+    "At the far end of the hallway stands something small and black. It is probably a coat." ] },
   { fight:["hollowed", "echoer"], floor:33 },
   { floor:33, fork:[
     { n:"Door 0", d:"Behind it is the hallway. But the other way around.", fight:["hollowed", "wanderer", "echoer", "mannequin"], pages:2, bg:"zero" },
@@ -777,6 +778,7 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
   { scene:"The Dream Circle", bg:"circle", cast:["radiant", "fuja", "serpentine"], lines:[
     "A ring of beds, under a moon. In the beds sleep people you know. Then you see that they are you.",
     "The moon is an eye. It is closing, finally, very gently.",
+    "Between two of the beds stands a black shape with one white eye. When you look again, it stands between two other beds.",
     ["fuja", "I am lying right there. I look so peaceful. I never look like that."],
     ["radiant", "Do not touch yourself. I mean it, Fuja. Nobody touches anybody."],
     "Serpentine stands completely still. When she moves her hand, somebody in the circle moves a hand, too.",
@@ -797,6 +799,7 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
 
   { scene:"The Day Without Mirrors", bg:"tiles", cast:["eyianix", "bearer", "sna"], lines:[
     "White tiles. A tap that drips a bit too late. In every mirror is a clean blue sky, and nobody stands in front of it.",
+    "In the last mirror, for one second, somebody stands behind you. Black, and very tall, with one white eye. Then it is only a sky again.",
     ["eyianix", "Our reflections went ahead. I can see them. They are two rooms further, and they are not waiting for us."],
     ["bearer", "The nine never had a reflection. They do not see the problem."],
     "Rule 5 is written on the glass, from the inside: IF YOU SEE YOURSELF, WAVE. DO NOT SPEAK.",
@@ -820,6 +823,7 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     ["fuja", "I am standing in a mouth. I. Am standing. In a mouth."],
     ["serpentine", "It grows when I sleep. Every time. I thought it was mine."],
     "The road tastes you, politely, and decides to wait.",
+    "Somebody counts how many you are. It is one too many. Nobody counts again.",
     "Rule 10: do not feed the tongue." ] },
   { fight:["sandhound", "eyelet", "sandhound"], floor:37 },
   { floor:37, fork:[
@@ -836,6 +840,7 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
 
   { scene:"The Candle Vigil", bg:"vigil", cast:["radiant", "bearer", "eyianix"], lines:[
     "A field of candles, up to the horizon. One for every member who is not here any more. They are still counted.",
+    "It is so quiet that you can hear the wax. And under the wax, very softly, something says all the names, one after the other, without ever taking a breath.",
     ["eyianix", "There is no wind. But all the flames lean in one direction."],
     ["bearer", "Towards us."],
     "On every candle is a name. Daniel R. Ms. Ortega. Between them stand two that are not burning yet. The wax is still soft.",
@@ -854,6 +859,7 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
 
   { scene:"The Schism", bg:"schism", cast:["radiant", "eyianix", "serpentine"], lines:[
     "On the left it is a sunny afternoon, in a garden. On the right is the same garden, at night, with one window lit. In between is a line. You know that line.",
+    "Behind you, on the way you came, the candles go out. One by one. Something is walking through them, and it does not hurry.",
     "The Order is not one Order. Half of them say: sleep is a gift. The other half says: sleep is a door.",
     ["eyianix", "The vote has been 50 to 50 since March 15th, 2028. The day it opened. They are waiting for one more vote."],
     ["serpentine", "Mine. That is why they need me asleep. If I sleep for seven nights, that is a yes."],
@@ -874,7 +880,7 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
 
   { scene:"The Seventh Night", bg:"night", cast:["fuja", "radiant", "eyianix", "serpentine"], lines:[
     "After all those dark rooms it is suddenly light. A purple sky, a green hill, and a sign with a smiley on it: WELCOME TO DREAMLAND.",
-    "Black threads hang everywhere, like a web, and in the web hang pictures. The Rainbow Room. The hill at night, with too many eyes. The houses of Pleasant Hollow, with somebody at the window. It is you.",
+    "Black threads hang everywhere, like a web, and in the web hang pictures. Nobody knows why. A rainbow, with a door in it. The hill at night, with too many eyes. The houses of Pleasant Hollow, with somebody at the window. It is you.",
     "On the hill stand seven chairs. Six are cold. The seventh one is warm.",
     ["serpentine", "That is mine."],
     ["fuja", "You do not have to sit on it."],
@@ -884,15 +890,15 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
   { fight:['lidless', 'eyelet', 'hollowed'], floor:40 },
   { scene:"The Open Eye", bg:"night", cast:["serpentine", "eyianix", "openeye"], lines:[
     "The hill moves. It was never a hill. A big black head comes up, with one white eye, and then the arms, sewn together out of every colour, and full of eyes. All the threads go to it.",
-    "Every room you walked through was only a picture in its web.{flash}",
+    "It was in the hallway, and between the beds, and behind you in the mirror. It has walked with you the whole way.{flash}",
     "It does not say anything. It does not have to. It looks at you, and you feel every choice that you ever made. In the right order.",
     "In the third year of his travels, somebody looked into a crack, and the crack looked back. It has not blinked since.",
     ["eyianix", "I see you, too."],
     ["serpentine", "It does not want to come in. It never wanted to come in. It wants somebody to let it OUT.{shake}"] ] },
   { fight:['openeye'], floor:40, boss:1, tips:['Save your strongest moves for the round before EVERY CHOICE YOU EVER MADE. At half health it hangs you in its web.'] },
-  { scene:"Awake", bg:"night", cast:["fuja", "radiant", "bearer", "serpentine"], lines:[
+  { scene:"Awake", calm:1, bg:"nightmare", cast:["fuja", "radiant", "bearer", "serpentine"], lines:[
     "The Open Eye closes, slowly, the way a tired person blinks. First the thousand small ones, arm by arm. Then the big one.",
-    "All over the house it gets quiet. The hallway. The Rainbow Room. The circle. The candles go out, one after the other, and nobody thinks that it is rude.",
+    "The red goes out of the sky. All over the house it gets quiet. The hallway. The Rainbow Room. The circle. The candles go out, one after the other, and nobody thinks that it is rude.",
     "Serpentine wakes up. Really wakes up. The sand in the room stops moving. Her outline is as sharp as a drawing.",
     ["serpentine", "Oh. So this is what it looks like. When it is not a dream."],
     ["fuja", "And? Do you like it?"],

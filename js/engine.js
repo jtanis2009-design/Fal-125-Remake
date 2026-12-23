@@ -449,7 +449,7 @@ class Battle {
   async lose(u, d, why) { u = RAW(u); if (!u.up || d < 1) return; d = Math.min(Math.round(d), u.hp - (u.side === 'hero' && this.run.god ? 1 : 0)); u.hp -= d; await this.v('lose', { u, d, why }); if (u.hp <= 0) await this.fall(u); else await this.halfway(u); }
   async halfway(u) {
     const h = u.side === 'foe' && FOES[u.key].half; if (!h || u.second || u.hp > u.max / 2) return;
-    u.second = true; u.moves = h.moves; u.step = 0; u.plan = { m:{ n:'Losing his temper', wait:1 }, need:0, hold:1 };
+    u.second = true; u.moves = h.moves; u.step = 0; u.plan = { m:{ n:h.wait || 'Losing his temper', wait:1 }, need:0, hold:1 };
     const sk = u.s.snake; u.s = sk ? { snake:sk } : {}; await this.v('half', { u, say:h.say });
   }
   async heal(u, n, quick) { u = RAW(u); if (!u.up) return; if (this.half) n *= this.half; if (u.side === 'hero' && this.build === 'hospital') n *= 1.25; if (u.side === 'hero' && this.foes.some(f => f.up && f.key === 'thetongue')) n *= .75; if (this.order === 'form') n *= .5; if (u.side === 'hero') n *= 1 + .06 * (this.run.care || 0); const d = Math.min(Math.round(n), u.max - u.hp); u.hp += Math.max(0, d); await this.v('heal', { u, d:Math.max(0, d), quick }); }
