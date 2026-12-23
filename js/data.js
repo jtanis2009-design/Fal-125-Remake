@@ -177,10 +177,41 @@ const HEROES = {
     meter:'Rage', max:6,
     how:'The mask does not hide the rage. It holds it in. Every hit fills it, and then the mask comes off.',
     passive:'Every hit on Lycion gives 1 Rage. Without the mask Lycion hits 50% harder and bites back at every attacker, and loses 2 Rage per round. At 0 the mask goes back on.',
-    moves:['lcover', 'maul', 'maskoff'], ult:'ragefull' }
+    moves:['lcover', 'maul', 'maskoff'], ult:'ragefull' },
+  /* ---- World 7 ---- */
+  eyeofsin: { type:'Cosmic', name:'Eye of Sin', id:'0053', role:'Tank', title:'Sight Seeing', color:'#5a7aff', hp:148, atk:12, size:1,
+    meter:'Sight', max:5,
+    how:'He sees the past and the future at once. He knows the hit before you do, and he answers it.',
+    passive:'Each Sight makes him take 4% less damage and hit 4% harder. When a Foreseen enemy attacks, he hits back and gets 1 Sight.',
+    moves:['foresight', 'eyeburst', 'pastfuture'], ult:'nothingnew' },
+  flick: { type:'Anomaly', name:'Flick', id:'0019', role:'Tank', title:'The Flipside', color:'#d06a5a', hp:140, atk:12, size:.86,
+    meter:null, max:0,
+    how:'Nobody sees him, until he wants it. Then everything that hits him, hits back.',
+    passive:'Invisible: enemies never choose him for a single attack, unless he shows himself or is alone.',
+    moves:['flipside', 'eyecontact', 'mouthful'], ult:'otherside' },
+  xainbow: { type:'Angel', name:'Xainbow', id:'0121', role:'Tank', title:'Colour Puppet', color:'#ff8a4a', hp:150, atk:11, size:1,
+    meter:'Colour', max:5,
+    how:'A puppet, stuffed with the colours of other people. Hit it, and it gets fuller. Then it bursts.',
+    passive:'Every hit gives 1 Colour, and each Colour makes it take 5% less damage. With Rainbow Ripper in the team, every hit also fills his machine.',
+    moves:['beads', 'confetti', 'cburst'], ult:'parade' },
+  ronin: { type:'Hybrid', name:'Ronin', id:'0070', role:'Damage', title:'Contracted Merc', color:'#7ab86a', hp:108, atk:15, size:1,
+    meter:'Goblin', max:5,
+    how:'A tired swordsman with a goblin devil under contract. Every move lets a bit more of the goblin through.',
+    passive:'Every move gives 1 Goblin. Each Goblin makes him hit 5% harder.',
+    moves:['iaido', 'grenade', 'wheel'], ult:'paidfull' },
+  rainbowripper: { type:'Angel', name:'Rainbow Ripper', short:'R. Ripper', id:'0114', role:'Healer', title:'Rainbow Machine', color:'#e06ae0', hp:108, atk:12, size:.96,
+    meter:'Colours', max:5,
+    how:'Steals the colour out of enemies and gives it to friends. The machine always wants more.',
+    passive:'Starts every fight with 2 Colours. Every enemy that falls gives 1 more.',
+    moves:['steal', 'givec', 'machine'], ult:'everycolour' },
+  painter: { type:'Human', name:'The Painter', short:'Painter', id:'0128', role:'Healer', title:"Painter's Dream", color:'#c05a8a', hp:106, atk:11, size:.94,
+    meter:null, max:0,
+    how:'Whatever he paints, comes true. He paints wounds shut, and he paints attacks away.',
+    passive:'His paint never runs out: Paint Over is always ready, and removes everything bad.',
+    moves:['paintover', 'paintwall', 'pdream'], ult:'masterpiece' }
 };
 /* from the front of the team to the back */
-const ORDER = ['fuja', 'limit', 'lycion', 'sna', 'stitchheart', 'vor', 'glitch', 'dollion', 'goodbye', 'weepingangel', 'caspic', 'redwalker', 'snavo', 'bearer', 'wugang', 'chaser', 'tulu', 'renku', 'gutter', 'demure', 'claire', 'cloak', 'marrowline', 'gloom', 'toon', 'soundemon', 'radiant', 'copyright', 'ano', 'sevalio', 'punchline', 'hush', 'lovesick', 'serpentine', 'eyianix'], START = ['fuja', 'bearer', 'radiant', 'eyianix'];
+const ORDER = ['fuja', 'limit', 'lycion', 'eyeofsin', 'xainbow', 'sna', 'stitchheart', 'vor', 'glitch', 'dollion', 'flick', 'goodbye', 'weepingangel', 'caspic', 'redwalker', 'snavo', 'bearer', 'wugang', 'chaser', 'tulu', 'renku', 'gutter', 'demure', 'claire', 'cloak', 'marrowline', 'gloom', 'toon', 'ronin', 'soundemon', 'radiant', 'copyright', 'ano', 'sevalio', 'punchline', 'hush', 'lovesick', 'painter', 'rainbowripper', 'serpentine', 'eyianix'], START = ['fuja', 'bearer', 'radiant', 'eyianix'];
 
 /* target: enemy, ally, self, all */
 const MOVES = {
@@ -307,6 +338,30 @@ const MOVES = {
   maul:     { n:'Maul', a:'hit', target:'enemy', d:'Claws, and +1 Rage. Without the mask it also drinks health.' },
   maskoff:  { n:'Mask Off', a:'wave', target:'all', need:3, d:'Needs 3 Rage. The mask comes off: hits every enemy, and Lycion stays like that until the Rage is gone.' },
   ragefull: { n:'RAGE', a:'wave', ult:1, target:'all', d:'Everything it was holding in. Huge damage to every enemy, Rage is full, and the mask is off.' },
+  foresight:{ n:'Foresight', a:'hit', target:'enemy', d:'Hits. The enemy is Foreseen: its next attack does 35% less, and Eye of Sin hits back. +1 Sight.' },
+  eyeburst: { n:'Eye Burst', a:'throw', target:'enemy', d:'Throws an eye. It explodes, hits the others a bit too, and flies back. +1 Sight.' },
+  pastfuture:{ n:'Past and Future', a:'wave', target:'all', need:3, d:'Needs 3 Sight and uses all of it. Hits every enemy, more for every Sight, and all of them get Weak.' },
+  nothingnew:{ n:'I Have Seen This', a:'wave', ult:1, target:'all', d:'Hits every enemy hard. The next attack on each friend misses. His Sight is full.' },
+  flipside: { n:'Flipside', a:'glow', target:'self', d:'He shows himself: all single attacks go to him, and 60% of the damage goes back.' },
+  eyecontact:{ n:'Eye Contact', a:'bolt', target:'enemy', cd:2, d:'The enemy has to look into his mouth and loses its turn. Flick has to look too, and loses 7% health.' },
+  mouthful: { n:'Mouthful', a:'hit', target:'enemy', d:'A big bite that goes through shields and mirrors. Heals him for 35% of it.' },
+  otherside:{ n:'The Other Side', a:'wave', ult:1, target:'all', d:'Hits every enemy. This round ALL attacks go to Flick, and all of the damage goes back.' },
+  confetti: { n:'Confetti', a:'glow', target:'self', cd:2, d:'Confetti in every eye: all enemies get Weak, and single attacks go to Xainbow. +2 Colour.' },
+  beads:    { n:'Bead Swipe', a:'hit', target:'enemy', d:'Swings its strings of beads, and gets 12 armor.' },
+  cburst:   { n:'Colour Burst', a:'wave', target:'all', need:2, d:'Needs 2 Colour and lets all of it out: hits every enemy, and heals every friend 3% for each.' },
+  parade:   { n:'The Parade', a:'wave', ult:1, target:'all', d:'Every colour there is. Huge damage to every enemy, all of them get Weak, and its Colour is full.' },
+  iaido:    { n:'Iaido', a:'hit', target:'enemy', d:'One clean cut. 30% harder against Demons. When the goblin drives, he cuts twice. +1 Goblin.' },
+  grenade:  { n:'Frag Grenade', a:'throw', target:'enemy', cd:2, d:'Pin out, throw, duck. Hits one enemy hard and all the others a bit. +1 Goblin.' },
+  wheel:    { n:'Goblin Takes the Wheel', a:'glow', target:'self', need:3, d:'Needs 3 Goblin and uses all. For 2 rounds the goblin drives: 40% more damage, and Iaido cuts twice. Heals 15%.' },
+  paidfull: { n:'Paid in Full', a:'hit', ult:1, target:'all', d:'Seven cuts. The contract is over when nobody stands.' },
+  steal:    { n:'Steal Colour', a:'bolt', target:'enemy', d:'Hits, and the enemy goes grey: it gets Weak. +2 Colours.' },
+  givec:    { n:'Give Colour', a:'glow', target:'ally', need:1, d:'Uses 1 Colour. Heals a friend 28%.' },
+  machine:  { n:'Rainbow Machine', a:'glow', target:'all', need:2, d:'Needs 2 Colours and uses all of them: everybody heals 5%, and 5% more for each.' },
+  everycolour:{ n:'Every Colour at Once', a:'glow', ult:1, target:'all', d:'Everybody heals 35%. Every enemy goes grey and gets hit. The machine is full.' },
+  paintover:{ n:'Paint Over', a:'glow', target:'ally', d:'Paints a wound shut: heals 24%, and removes everything bad.' },
+  paintwall:{ n:'Paint a Wall', a:'glow', target:'ally', d:'A painted wall in front of a friend: 30 armor.' },
+  pdream:   { n:"Painter's Dream", a:'glow', target:'all', cd:3, d:'The next 2 enemy hits are painted out and never happen. Everybody heals 6%.' },
+  masterpiece:{ n:'Masterpiece', a:'glow', ult:1, target:'all', d:'The next 5 enemy hits never happen. Everybody heals 28%.' },
   moon:     { n:'Blood Moon', a:'wave', ult:1, target:'all', d:'Every enemy bleeds, and his Blood is full.' },
   twohearts:{ n:'Heart of the Room', a:'glow', ult:1, target:'all', d:'Everybody shares one heart: all friends heal 30%, and every Heartbeat wakes up.' },
   totalcancel:{ n:'Total Cancel', a:'wave', ult:1, target:'all', d:'Every enemy loses its turn (bosses do half damage). Everything bad on your team is gone, and his Disks are full.' },
@@ -361,6 +416,9 @@ const SIGNS = {
   smile: ['Smiling', 'You cannot see what it plans. Your next hit on it does +50% and breaks the smile. If nobody hits it, it hits 30% harder.'],
   push:  ['Pushed', 'The next move hits 60% harder.'],
   mask:  ['No mask', 'Hits 50% harder and bites back. Loses 2 Rage every round.'],
+  fore:  ['Foreseen', 'Its next attack does 35% less, and Eye of Sin hits back.'],
+  wheel: ['Goblin drives', 'Hits 40% harder, and Iaido cuts twice.'],
+  flip:  ['Flipside', 'Whatever hits Flick goes back.'],
   grip:  ['Held', 'Can only hit Sna this round, for half damage.']
 };
 
@@ -483,7 +541,34 @@ const FOES = {
   shepherd:{ type:'Angel', name:'The Shepherd', boss:1, hp:1000, atk:11.5, size:1.56,
     moves:[{ n:'Everyone is welcome', hit:.5, who:'all', put:'mark', fx:'sound' }, { n:'Join us', hit:1.2, put:'lock', fx:'spore' }, { n:'Calls the flock', call:'watchers' }, { n:'EMBRACE', charge:.09, hit:1.8, fx:'bash' }],
     half:{ say:'The Shepherd: "Amen. Amen. A men. A m e n. The sermon starts again from a better place."',
-      moves:[{ n:'THE WHOLE FLOCK SINGS', charge:.09, hit:1.25, who:'all', fx:'sound' }, { n:'Two arms, and two more', hit:1.1, who:'two', put:'tangle', fx:'claw' }, { n:'Skips, and begins again', heal:.2 }, { n:'I always bring them home', hit:1.5, put:'lock', fx:'bash' }] } }
+      moves:[{ n:'THE WHOLE FLOCK SINGS', charge:.09, hit:1.25, who:'all', fx:'sound' }, { n:'Two arms, and two more', hit:1.1, who:'two', put:'tangle', fx:'claw' }, { n:'Skips, and begins again', heal:.2 }, { n:'I always bring them home', hit:1.5, put:'lock', fx:'bash' }] } },
+
+  /* ---- World 7: The Cult. The Order of the Open Eye studies you. ---- */
+  scribe:{ type:'Human', name:'Cult Scribe', hp:82, atk:10, size:.94, moves:[{ n:'Flicks ink', hit:1.05, put:'mark', fx:'eye' }, { n:'Writes down how you fight', squad:'guard' }] },
+  hollowed:{ type:'Anomaly', name:'The Hollowed', hp:104, atk:11, size:1, moves:[{ n:'Reaches into you', hit:1.15, drain:.5, fx:'claw' }, { n:'Finds nothing to hold', hit:1.3, fx:'claw' }] },
+  echoer:{ type:'Virtual', name:'Echo Congregant', hp:86, atk:10, size:.94, moves:[{ n:'Says it', hit:1.1, fx:'sound' }, { n:'Says it again', hit:.75, who:'two', fx:'sound' }] },
+  eyelet:{ type:'Demon', name:'Eyelet', hp:58, atk:11, size:.78, float:1, moves:[{ n:'Opens', hit:.95, put:'mark', fx:'eye' }, { n:'Looks at the weakest', hit:1.05, who:'weak', fx:'eye' }] },
+  glassmoth:{ type:'Animalistic', name:'Glass Moth', hp:54, atk:10, size:.82, float:1, moves:[{ n:'Dust of mirrors', hit:.4, who:'all', put:'mark', fx:'spore' }, { n:'Eats your reflection', hit:1.1, drain:.6, fx:'claw' }] },
+  sandhound:{ type:'Animalistic', name:'Sand Hound', hp:96, atk:12, size:.98, moves:[{ n:'Walks where you walked', hit:1.05, put:'tangle', fx:'claw' }, { n:'POUNCE', charge:.22, hit:1.75, fx:'claw' }] },
+  kneeler:{ type:'Human', name:'Vigil Kneeler', hp:78, atk:9, size:.9, moves:[{ n:'Hot wax', hit:.45, who:'all', put:'rad', fx:'rad' }, { n:'Hot wax, in one place', hit:1.1, fx:'rad' }, { n:'Lights a candle for them', heal:.15 }] },
+  lidless:{ type:'Cosmic', name:'The Lidless', hp:102, atk:12, size:1, moves:[{ n:'Does not blink', hit:1.25, fx:'eye' }, { n:'SLEEP IS A DOOR', charge:.2, hit:1, put:'lock', fx:'eye' }] },
+
+  welcomer:{ type:'Human', name:'The Welcomer', boss:1, hp:690, atk:11, size:1.36, moves:[{ n:'The Welcome Song', hit:.5, who:'all', put:'tangle', fx:'sound' }, { n:'Shows you to your chair', hit:1.4, fx:'bash' }, { n:'LOOK. LOOK. TURN. POINT.', charge:.1, hit:1.15, who:'all', fx:'burst' }, { n:'You were always going to come', heal:.2 }] },
+  eldersill:{ type:'Human', name:'Elder Sill', boss:1, hp:700, atk:11, size:1.36, moves:[{ n:'Reads the roll', hit:.5, who:'all', put:'mark', fx:'eye' }, { n:'STRIKES A NAME OUT', charge:.1, hit:1.8, fx:'bash' }, { n:'Files it under Resolved', self:'mirror' }] },
+  hallwaything:{ type:'Anomaly', name:'The Hallway Thing', boss:1, hp:710, atk:11.5, size:1.46, moves:[{ n:'The end moves another door away', hit:.5, who:'all', put:'tangle', fx:'eye' }, { n:'Stands very still, close', wait:1 }, { n:'IT WAS NEVER AT THE END', charge:.11, hit:1.3, who:'all', fx:'burst' }, { n:'Behind you', hit:1.6, fx:'bash' }] },
+  thirdsleeper:{ type:'Hybrid', name:'The Third Sleeper', boss:1, hp:730, atk:11, size:1.4, moves:[{ n:'Turns over', hit:.8, put:'lock', fx:'spore' }, { n:'Rainbow dream', hit:.65, who:'all', put:'mark', fx:'burst' }, { n:'SHH', charge:.1, hit:1.85, put:'tangle', fx:'bash' }] },
+  eldermarrow:{ type:'Human', name:'Elder Marrow', boss:1, hp:740, atk:11.5, size:1.38, moves:[{ n:'Who are you?', hit:.5, who:'all', put:'mark', fx:'sound' }, { n:'Since when?', hit:1.35, put:'tangle', fx:'sound' }, { n:'DO YOU WISH TO LEAVE?', charge:.1, hit:1.2, who:'all', fx:'sound' }, { n:'Did not hear the answer', heal:.2 }] },
+  reflection:{ type:'Angel', name:'The Reflection', boss:1, hp:740, atk:11.5, size:1.38, moves:[{ n:'One second behind', self:'mirror' }, { n:'Waves back first', hit:1.4, put:'blur', fx:'eye' }, { n:'IT CATCHES UP', charge:.1, hit:1.25, who:'all', fx:'burst' }] },
+  thetongue:{ type:'Demon', name:'The Tongue', boss:1, hp:600, atk:11, size:1.46, moves:[{ n:'Tastes you, politely', hit:.6, who:'all', put:'spore', fx:'spore' }, { n:'SWALLOW', charge:.1, hit:1.7, drain:.25, fx:'claw' }, { n:'Has opinions', hit:1.35, fx:'claw' }, { n:'The road swells', call:'sandhound' }] },
+  eldercandle:{ type:'Human', name:'Elder Candle', boss:1, hp:680, atk:11, size:1.38, moves:[{ n:'A candle for every name', hit:.5, who:'all', put:'rad', fx:'rad' }, { n:'SNUFF', charge:.1, hit:1.8, put:'lock', fx:'bash' }, { n:'Hot wax', hit:1.35, fx:'rad' }, { n:'Lights the vigil', call:'kneeler' }] },
+  theschism:{ type:'Cosmic', name:'The Schism', boss:1, hp:880, atk:11.5, size:1.5,
+    moves:[{ n:'Sleep is a gift', heal:.2 }, { n:'Give the world a drop', hit:.7, who:'all', put:'tangle', fx:'spore' }, { n:'SAND IN YOUR EYES', charge:.1, hit:1.5, put:'lock', fx:'spore' }],
+    half:{ say:'The Schism: "Sleep is a door. The vote was 50 to 50. Now it is 51."',
+      moves:[{ n:'Do not blink', hit:1.5, put:'mark', fx:'eye' }, { n:'THE DOOR STAYS OPEN', charge:.1, hit:1.3, who:'all', fx:'eye' }, { n:'Both halves look at you', hit:1, who:'two', fx:'eye' }] } },
+  openeye:{ type:'Demon', name:'The Open Eye', boss:1, hp:1240, atk:13, size:1.62,
+    moves:[{ n:'It looks at you', hit:1.3, put:'mark', fx:'eye' }, { n:'It has seen how this goes', hit:.65, who:'all', put:'mark', fx:'eye' }, { n:'The lid closes', self:'mirror' }, { n:'EVERY CHOICE YOU EVER MADE', charge:.09, hit:1.25, who:'all', fx:'burst' }],
+    half:{ say:'There is no more lid. There is only the looking.',
+      moves:[{ n:'THE LOOKING', charge:.09, hit:1.35, who:'all', fx:'eye' }, { n:'Give it a memory', hit:1.1, who:'two', put:'tangle', drain:.3, fx:'eye' }, { n:'Something opens', call:'eyelet' }, { n:'Sit down in the seventh chair', hit:1.5, put:'lock', fx:'bash' }] } }
 };
 
 /* PAGES FROM THE NOTEBOOK: pick 1 of 3 after a fight. who = whose move it changes (null = everyone) */
@@ -545,6 +630,12 @@ const PAGES = {
   lm1:{ who:'limit', n:'Gentle hands', d:'His push does not cost health any more.' }, lm2:{ who:'limit', n:'Good genes', d:'Mix Genes heals 26% instead of 16%.' },
   gm1:{ who:'gloom', n:'A photo of his friends', d:'He is always calm.' }, gm2:{ who:'gloom', n:'Higher', d:'Leap lands 60% harder.' },
   ly1:{ who:'lycion', n:'Loose straps', d:'Mask Off needs only 1 Rage.' }, ly2:{ who:'lycion', n:'Longer teeth', d:'Bites back twice as hard.' },
+  eo1:{ who:'eyeofsin', n:'Spare eyes', d:'He starts every fight with 3 Sight.' }, eo2:{ who:'eyeofsin', n:'I told you so', d:'He hits back twice as hard.' },
+  fl1:{ who:'flick', n:'Wider mouth', d:'Mouthful heals him for 60% of the damage.' }, fl2:{ who:'flick', n:'Both sides', d:'Flipside sends 100% of the damage back.' },
+  xa1:{ who:'xainbow', n:'More stuffing', d:'It starts every fight with 3 Colour.' }, xa2:{ who:'xainbow', n:'Brighter paint', d:'Colour Burst hits 35% harder.' },
+  ro1:{ who:'ronin', n:'Small print', d:'The goblin drives for 3 rounds instead of 2.' }, ro2:{ who:'ronin', n:'Sharp katana', d:'Iaido hits 25% harder.' },
+  rr1:{ who:'rainbowripper', n:'Full tank', d:'The machine starts with 5 Colours.' }, rr2:{ who:'rainbowripper', n:'Vibrant', d:'Give Colour also gives 14 armor.' },
+  pt1:{ who:'painter', n:'Bigger brush', d:"Painter's Dream paints out 3 hits instead of 2." }, pt2:{ who:'painter', n:'Second coat', d:'Paint Over heals 32% instead of 24%.' },
   z1:{ who:null, again:1, n:'Extra rations', d:'Everybody gets 6 more health. You can find this page again and again.' },
   z2:{ who:null, again:1, n:'Practice', d:'Everybody hits 4% harder. You can find this page again and again.' },
   z3:{ who:null, again:1, n:'Clean bandages', d:'All healing is 6% stronger. You can find this page again and again.' },
@@ -566,8 +657,8 @@ const beats = (a, b) => { const i = TYPES.findIndex(t => t[0] === a); return i >
 const typeHit = (a, b) => Math.max(...typesOf(a).map(x => Math.min(...typesOf(b).map(y => beats(x, y) ? 1.3 : beats(y, x) ? .8 : 1))));
 
 const DIFF = { easy:{ n:'Easy', dmg:.55 }, normal:{ n:'Normal', dmg:1 }, hard:{ n:'Hard', dmg:1.5 } };
-const FLOOR_NAMES = ['Breakout', 'Cell Block', 'Laboratory', 'Ventilation', 'Reactor Core', "Warden's Office", 'Storm Drain', 'Second Cell Block', 'Pump Station', 'Spore Garden', 'Drowned Cathedral', 'The Fence', 'Dead Forest', 'The Empty Village', 'Last Checkpoint', 'The Gate', 'Welcome Street', 'The Dining Hall', 'The Sleeping House', 'The Garden', 'The Last Door', 'The Alarm Hall', 'The Recovery Wing', 'The Broadcast Tower', 'The Ledger Hall', 'The Core', 'Pleasant Hollow', 'The Open House', 'The Yellow Halls', 'The Dream Wing', 'The Congregation'];
-const FLOOR_BG = ['cell', 'cell', 'lab', 'vent', 'reactor', 'office', 'drain', 'block', 'pump', 'spore', 'church', 'fence', 'forest', 'village', 'road', 'gate', 'welcome', 'dining', 'sleep', 'garden', 'stairs', 'alarm', 'recovery', 'tower', 'ledger', 'core', 'hollow', 'openhouse', 'yellow', 'dreamwing', 'pews'];
+const FLOOR_NAMES = ['Breakout', 'Cell Block', 'Laboratory', 'Ventilation', 'Reactor Core', "Warden's Office", 'Storm Drain', 'Second Cell Block', 'Pump Station', 'Spore Garden', 'Drowned Cathedral', 'The Fence', 'Dead Forest', 'The Empty Village', 'Last Checkpoint', 'The Gate', 'Welcome Street', 'The Dining Hall', 'The Sleeping House', 'The Garden', 'The Last Door', 'The Alarm Hall', 'The Recovery Wing', 'The Broadcast Tower', 'The Ledger Hall', 'The Core', 'Pleasant Hollow', 'The Open House', 'The Yellow Halls', 'The Dream Wing', 'The Congregation', 'The Welcome Door', 'The Confession Booth', 'The Endless Hallway', 'The Rainbow Room', 'The Dream Circle', 'The Day Without Mirrors', "The Tongue's Road", 'The Candle Vigil', 'The Schism', 'The Seventh Night'];
+const FLOOR_BG = ['cell', 'cell', 'lab', 'vent', 'reactor', 'office', 'drain', 'block', 'pump', 'spore', 'church', 'fence', 'forest', 'village', 'road', 'gate', 'welcome', 'dining', 'sleep', 'garden', 'stairs', 'alarm', 'recovery', 'tower', 'ledger', 'core', 'hollow', 'openhouse', 'yellow', 'dreamwing', 'pews', 'party', 'booth', 'zero', 'rainbow', 'circle', 'tiles', 'tongue', 'vigil', 'schism', 'night'];
 const ORDERS = 21;   /* World 5 (floors 21 to 25): Fal-125 gives one order in every fight. Each one is good for you AND bad for you. */
 const DIRECTIVES = {
   line:{ n:'Stand in line', d:'Everybody hits 30% harder. You and them.' }, form:{ n:'Fill in the form', d:'All healing is halved. Your team hits 30% harder.' },
@@ -575,8 +666,21 @@ const DIRECTIVES = {
 const LIGHT = 11;   /* World 3 (floors 11 to 15): a searchlight picks one entity every round */
 const HAVEN = 16;   /* World 4 (floors 16 to 20): tea heals everybody, but who does not attack gets Comfortable */
 const SMILE = 26;   /* World 6 (floors 26 to 30): every round one enemy smiles, and hides what it plans */
+const STUDY = 31;   /* World 7 (floors 31 to 40): the Order learns. The same move twice in a row is 40% weaker, a new move is 20% stronger */
+const WORLD_END = [5, 10, 15, 20, 25, 30, 40];   /* the last floor of every world */
+/* TEAM BUILDS: what kind of team you have, and the small bonus for it. A team has ONE build at a time (the player chooses if more than one fits). */
+const BUILDS = {
+  classic:{ n:'The Classic', need:'A Tank, a Damage and a Healer.', d:'The Breach bar starts every fight 25% full.', how:'Good against everything. The best start for a new boss.' },
+  wall:{ n:'The Wall', need:'2 Tanks.', d:'Everybody starts every fight with 18 armor.', how:'Slow and safe. Good against one very big hit.' },
+  storm:{ n:'The Storm', need:'3 Damage.', d:'Everybody hits 15% harder.', how:'Over fast, one way or the other. Break every red attack.' },
+  hospital:{ n:'The Hospital', need:'2 Healers.', d:'All healing is 25% stronger.', how:'Nobody falls. Good against enemies who hit everybody.' },
+  kind:{ n:'One of a Kind', need:'3 entities with the same type.', d:'When your type is strong, it is 55% stronger instead of 30%.', how:'Only against the right enemy. Then it is the strongest one.' },
+  friends:{ n:'Old Friends', need:'2 pairs with a bond.', d:'Friends can attack together TWICE in every fight.', how:'For teams that stay together.' }
+};
+/* which builds fit this team. pairs = how many bonds are in it */
+const buildsOf = (t, pairs) => { const n = r => t.filter(k => HEROES[k].role.includes(r)).length, ty = {}; for (const k of t) for (const x of typesOf(k)) ty[x] = (ty[x] || 0) + 1; const ok = { friends:pairs >= 2, kind:Math.max(...Object.values(ty)) >= 3, storm:n('Damage') >= 3, wall:n('Tank') >= 2, hospital:n('Healer') >= 2, classic:n('Tank') && n('Damage') && n('Healer') }; return Object.keys(ok).filter(k => ok[k]); };
 const WET = 6;   /* from this floor on, the water rises every 3rd round */
-const FLOOR_HP = [.72, 1.15, 1.45, 1.75, 2.1, 2.4, 2.4, 2.5, 2.65, 2.8, 2.95, 3.05, 3.15, 3.25, 3.35, 3.45, 3.55, 3.65, 3.75, 3.85, 3.95, 4.05, 4.15, 4.25, 4.35, 4.45, 4.5, 4.6, 4.7, 4.8, 4.9];    /* how much health normal enemies have on each floor (bosses have their own number) */
-const FLOOR_ATK = [.85, 1.9, 2.5, 2.7, 3, 3.1, 3.2, 3.3, 3.4, 3.55, 3.7, 3.75, 3.85, 3.95, 4.05, 4.15, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5, 5.1, 5.35, 5.45, 5.6, 5.7, 5.85];   /* how hard enemies hit on each floor */
+const FLOOR_HP = [.72, 1.15, 1.45, 1.75, 2.1, 2.4, 2.4, 2.5, 2.65, 2.8, 2.95, 3.05, 3.15, 3.25, 3.35, 3.45, 3.55, 3.65, 3.75, 3.85, 3.95, 4.05, 4.15, 4.25, 4.35, 4.45, 4.5, 4.6, 4.7, 4.8, 4.9, 4.95, 5, 5.05, 5.1, 5.15, 5.2, 5.25, 5.3, 5.35, 5.4];    /* how much health normal enemies have on each floor (bosses have their own number) */
+const FLOOR_ATK = [.85, 1.9, 2.5, 2.7, 3, 3.1, 3.2, 3.3, 3.4, 3.55, 3.7, 3.75, 3.85, 3.95, 4.05, 4.15, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5, 5.1, 5.35, 5.45, 5.6, 5.7, 5.85, 5.9, 5.95, 6.1, 6.2, 6.3, 6.4, 6.45, 6.55, 6.65, 6.8];   /* how hard enemies hit on each floor */
 const BOSS_HP = 1.35, BOSS_ATK = 1.2;
-if (typeof module !== 'undefined') module.exports = { TYPES, SWAP, typesOf, typeOf, beats, typeHit, HEROES, ORDER, START, WET, LIGHT, HAVEN, ORDERS, SMILE, DIRECTIVES, MOVES, SIGNS, FOES, PAGES, DIFF, FLOOR_NAMES, FLOOR_BG, FLOOR_HP, FLOOR_ATK, BOSS_HP, BOSS_ATK };
+if (typeof module !== 'undefined') module.exports = { TYPES, SWAP, typesOf, typeOf, beats, typeHit, HEROES, ORDER, START, WET, LIGHT, HAVEN, ORDERS, SMILE, STUDY, WORLD_END, BUILDS, buildsOf, DIRECTIVES, MOVES, SIGNS, FOES, PAGES, DIFF, FLOOR_NAMES, FLOOR_BG, FLOOR_HP, FLOOR_ATK, BOSS_HP, BOSS_ATK };

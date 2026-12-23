@@ -4,7 +4,7 @@
    scene lines:  'Narration'   or   ['Who', 'What they say', face]     tags inside a line: {flash} {shake} {dark}
    cast = who stands on the screen, left to right. fuja_h and radiant_h are the human ones. */
 const NAMES = { fuja:'Fuja', fuja_h:'Fuja', radiant:'Radiant', radiant_h:'Radiant', eyianix:'Eyianix', bearer:'Bearer', colonel:'The Colonel', intercom:'Intercom', warden:'The Warden',
-  kennel:'Kennel Master', matron:'Mirror Matron', choir:'Static Choir', foreman:'Reactor Foreman', snavo:'Snavo', stranger:'???', sna:'Sna', ratking:'The Rat King', sludgemother:'Sludge Mother', eelqueen:'Voltaic Queen', mothermold:'Mother Mold', drownedking:'The Drowned King', houndmaster:'The Houndmaster', sharded:'The Sharded Man', warden2:'What Wears the Warden', foreman2:'The Last Checkpoint', gatekeeper:'The Gatekeeper', greeter:'The Greeter', cook:'The Cook', nightnurse:'Sister Goodnight', gardener:'The Gardener', thehost:'The Host', neighbor:'Friendly Neighbor', recoverychief:'The Recovery Chief', protozero:'Prototype Zero', announcer:'The Announcer', accountant:'The Accountant', fal125:'FAL-125', serpentine:'Serpentine', deaconhale:'Deacon Hale', marigold:'Sister Marigold', hallwalker:'The Hallwalker', thedreamer:'The Dreamer', shepherd:'The Shepherd', guard:'Guard' };
+  kennel:'Kennel Master', matron:'Mirror Matron', choir:'Static Choir', foreman:'Reactor Foreman', snavo:'Snavo', stranger:'???', sna:'Sna', ratking:'The Rat King', sludgemother:'Sludge Mother', eelqueen:'Voltaic Queen', mothermold:'Mother Mold', drownedking:'The Drowned King', houndmaster:'The Houndmaster', sharded:'The Sharded Man', warden2:'What Wears the Warden', foreman2:'The Last Checkpoint', gatekeeper:'The Gatekeeper', greeter:'The Greeter', cook:'The Cook', nightnurse:'Sister Goodnight', gardener:'The Gardener', thehost:'The Host', neighbor:'Friendly Neighbor', recoverychief:'The Recovery Chief', protozero:'Prototype Zero', announcer:'The Announcer', accountant:'The Accountant', fal125:'FAL-125', serpentine:'Serpentine', deaconhale:'Deacon Hale', marigold:'Sister Marigold', hallwalker:'The Hallwalker', thedreamer:'The Dreamer', shepherd:'The Shepherd', welcomer:'The Welcomer', eldersill:'Elder Sill', hallwaything:'The Hallway Thing', thirdsleeper:'The Third Sleeper', eldermarrow:'Elder Marrow', reflection:'The Reflection', thetongue:'The Tongue', eldercandle:'Elder Candle', theschism:'The Schism', openeye:'The Open Eye', guard:'Guard' };
 
 const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bearer', Fh = 'fuja_h', Rh = 'radiant_h'; return [
   /* ================= PROLOGUE ================= */
@@ -698,6 +698,207 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     ['serpentine', 'There is a door in it. I have a key for that door. Why do I have a key for that door?'],
     'She is standing very still. Her outline does not flicker any more. That is somehow worse.',
     'And behind the line, somebody has left the light on, and the table is laid, and a banner says: WELCOME HOME.{dark}'] },
+
+  /* ================= WORLD 7: THE CULT (10 floors, the author's wish). The Order of the Open Eye. Bosses, places, rules and many lines come from the author's first game. ================= */
+  { scene:"The Welcome Door", chapter:"World 7: The Cult", bg:"party", cast:["fuja", "eyianix", "welcomer"], lines:[
+    "Behind the line in the air there is a birthday party. It has been waiting for a very long time. The banner says: WELC0ME HOME.",
+    "Nobody is smiling any more. Nobody offers you supper. The friendly town was only the front door. This is the house.",
+    ["welcomer", "Everyone is welcomed. Everyone welcomed has always been here."],
+    ["eyianix", "An eye that never closes. I do not care for the competition."],
+    ["fuja", "The cake is still warm. No, Radiant. I am not going to."],
+    "Seven candles, and it is nobody's birthday. Behind you, very softly, the door is gone." ] },
+  { fight:["scribe", "eyelet", "scribe"], floor:31, tips:["The Order studies you. The same move twice in a row does 40% less. A new move does 20% more. Do not repeat yourself!"] },
+  { floor:31, fork:[
+    { n:"The gift room", d:"A mountain of presents. All of them have your name on them.", fight:["echoer", "scribe", "eyelet", "eyelet"], pages:2, bg:"party" },
+    { n:"The cloakroom", d:"A hundred coats, and nobody ever came back for one.", fight:["scribe", "glassmoth"], rest:1, bg:"closet" } ] },
+  { scene:"The Welcomer", bg:"party", cast:["bearer", "serpentine", "welcomer"], lines:[
+    ["welcomer", "Take a chair, and take a name. Nothing here will be the same."],
+    ["serpentine", "I know this song. I know what comes after it. Why do I know what comes after it?"],
+    ["welcomer", "Because you sang it at the door, dear. For all the others."],
+    ["bearer", "The nine say: do not let her sit down."],
+    "The Welcomer gives the sign. Look. Look. Turn. Point. You find that you are giving it back.{shake}" ] },
+  { fight:["scribe", "welcomer"], floor:31, boss:1, tips:["The Welcomer heals himself. Do not let the fight get too long."] },
+
+  { scene:"The Confession Booth", bg:"booth", cast:["fuja", "radiant", "serpentine"], lines:[
+    "A room full of small wooden booths. In front of the lattice sits you. Behind the lattice sits an eye. It is not clear who of you is confessing.",
+    "On the wall hangs the roll, with all the names of the members.",
+    ["fuja", "Mine does not say Fuja. It says Director. So does yours."],
+    ["radiant", "They did not find us by accident. They have been reading the same crack that we have. From the other side."],
+    ["serpentine", "I am on it, too. Twice. The second one has no name. Only a number of nights."] ] },
+  { fight:["scribe", "hollowed", "eyelet"], floor:32 },
+  { floor:32, fork:[
+    { n:"The long queue", d:"They have been waiting to confess since before the building was here.", fight:["hollowed", "scribe", "hollowed", "eyelet"], pages:2, bg:"booth" },
+    { n:"The payphone", d:"The line is not dead. Somebody is breathing on the other end, patiently.", fight:["echoer", "scribe"], rest:1, bg:"closet" } ] },
+  { scene:"Elder Sill", bg:"booth", cast:["radiant", "bearer", "eldersill"], lines:[
+    ["eldersill", "The roll has more names than members. That is correct."],
+    ["radiant", "How can that be correct?"],
+    ["eldersill", "Some of them are not members yet."],
+    ["bearer", "The nine want to know if they are nine names or one name."],
+    ["eldersill", "One line. In very small letters. Would you like to confess something, or shall I just write it down?"] ] },
+  { fight:["scribe", "eldersill"], floor:32, boss:1, tips:["STRIKES A NAME OUT is one very big hit. Break it. And do not hit him when his mirror is up."] },
+
+  { scene:"The Endless Hallway", bg:"zero", cast:["radiant", "snavo", "serpentine"], lines:[
+    "Every door has the number 0. Somebody has painted the house rules on the wall. Rule 3: do not look for the end of it.",
+    ["snavo", "The snakes want to look for the end of it."],
+    ["radiant", "We have been in a hallway like this. In Pleasant Hollow."],
+    ["serpentine", "That was the copy. This is the one it was copied from."],
+    "Serpentine looks at a piece of wall without a door. The wall looks back.",
+    "For a moment, she has two shadows." ] },
+  { fight:["hollowed", "echoer"], floor:33 },
+  { floor:33, fork:[
+    { n:"Door 0", d:"Behind it is the hallway. But the other way around.", fight:["hollowed", "wanderer", "echoer", "mannequin"], pages:2, bg:"zero" },
+    { n:"The other door 0", d:"Behind it is a very normal kitchen. Do not think about it.", fight:["echoer", "eyelet"], rest:1, bg:"openhouse" } ] },
+  { scene:"The Hallway Thing", bg:"zero", cast:["eyianix", "sna", "hallwaything"], lines:[
+    "Everybody who has seen it describes it in a different way. In every description, somebody stands very still. Very close.",
+    ["eyianix", "I looked for the end. I know, rule 3. There is no end. There is only the thing that people think is the end."],
+    ["sna", "Where is it now?"],
+    ["eyianix", "That is what I am trying to tell you. It was never at the end.{flash}"],
+    ["hallwaything", "we believe the hallway has no end   and that this is also a kindness"] ] },
+  { fight:["wanderer", "hallwaything"], floor:33, boss:1, tips:["It stands still for one round. Use that round: after it comes the big one."] },
+
+  { scene:"The Rainbow Room", bg:"rainbow", cast:["fuja", "eyianix", "serpentine"], lines:[
+    "Suddenly there is colour. So much of it that it hurts. A sun with a face smiles at you, exactly as fast as everybody else.",
+    "Rule 6: this room is peaceful. Be suspicious. Check the second bed.",
+    ["fuja", "There are drawings on the wall. Children, holding hands in a circle."],
+    ["eyianix", "They have too many fingers. And they are not looking at each other. They are looking at us."],
+    ["serpentine", "I slept in the first bed. For how long did I sleep in the first bed?"] ] },
+  { fight:["dreamdoll", "eyelet", "glassmoth"], floor:34 },
+  { floor:34, fork:[
+    { n:"The ball pit", d:"Something moves under the red ones. It is only laughter.", fight:["dreamdoll", "glassmoth", "hollowed", "dreamdoll"], pages:2, bg:"rainbow" },
+    { n:"The blanket fort", d:"Two chairs, one blanket, a torch. The only honest room in the house.", fight:["eyelet", "glassmoth"], rest:1, bg:"dorm" } ] },
+  { scene:"The Third Sleeper", bg:"rainbow", cast:["radiant", "serpentine", "thirdsleeper"], lines:[
+    "In the second bed, something turns over.",
+    ["serpentine", "Do not wake it. The first one sleeps so that it can listen. That was me. The second one sleeps so that it can dream. This one..."],
+    ["radiant", "This one what?"],
+    ["thirdsleeper", "shh"],
+    "The blanket is warm. It is a little bit too tight." ] },
+  { fight:["glassmoth", "thirdsleeper"], floor:34, boss:1, tips:["It puts your entities to sleep. Break SHH, or give it to a tank."] },
+
+  { scene:"The Dream Circle", bg:"circle", cast:["radiant", "fuja", "serpentine"], lines:[
+    "A ring of beds, under a moon. In the beds sleep people you know. Then you see that they are you.",
+    "The moon is an eye. It is closing, finally, very gently.",
+    ["fuja", "I am lying right there. I look so peaceful. I never look like that."],
+    ["radiant", "Do not touch yourself. I mean it, Fuja. Nobody touches anybody."],
+    "Serpentine stands completely still. When she moves her hand, somebody in the circle moves a hand, too.",
+    ["serpentine", "It is not a room. It is a row of beds, and they are putting me back into it. One night at a time."] ] },
+  { fight:["sandhound", "echoer", "hollowed"], floor:35 },
+  { floor:35, fork:[
+    { n:"The inside of the ring", d:"You are lying in the middle. All of you. Do not wake up.", fight:["sandhound", "hollowed", "echoer", "dreamdoll"], pages:2, bg:"circle" },
+    { n:"The night light", d:"A little lamp in the shape of a duck. It works.", fight:["echoer", "glassmoth"], rest:1, bg:"sleep" } ] },
+  { scene:"Elder Marrow", bg:"circle", cast:["eyianix", "radiant", "eldermarrow"], lines:[
+    ["eldermarrow", "Who are you?"],
+    ["radiant", "You know who we are."],
+    ["eldermarrow", "\"A member.\" Since when?"],
+    ["radiant", "We are not..."],
+    ["eldermarrow", "\"Since before I was asked.\" Very good. Do you wish to leave?"],
+    ["eyianix", "That is the third one who answers a question with a different question."],
+    ["eldermarrow", "I did not hear the question.{shake}"] ] },
+  { fight:["echoer", "eldermarrow"], floor:35, boss:1, tips:["His last question is the dangerous one. Do enough damage before he can ask it."] },
+
+  { scene:"The Day Without Mirrors", bg:"tiles", cast:["eyianix", "bearer", "sna"], lines:[
+    "White tiles. A tap that drips a bit too late. In every mirror is a clean blue sky, and nobody stands in front of it.",
+    ["eyianix", "Our reflections went ahead. I can see them. They are two rooms further, and they are not waiting for us."],
+    ["bearer", "The nine never had a reflection. They do not see the problem."],
+    "Rule 5 is written on the glass, from the inside: IF YOU SEE YOURSELF, WAVE. DO NOT SPEAK.",
+    ["sna", "I see myself."],
+    "It waves back first." ] },
+  { fight:["glassmoth", "hollowed", "glassmoth"], floor:36 },
+  { floor:36, fork:[
+    { n:"The shower room", d:"Steam. Somebody writes on the mirror, and nobody is there.", fight:["glassmoth", "mannequin", "eyelet", "glassmoth"], pages:2, bg:"tiles" },
+    { n:"The changing room", d:"Your own clothes hang here. They are dry. Yours are wet.", fight:["glassmoth", "echoer"], rest:1, bg:"tiles" } ] },
+  { scene:"The Reflection", bg:"tiles", cast:["fuja", "radiant", "reflection"], lines:[
+    "You stand in front of the last mirror. All of you are in it. A little bit taller. A little bit too calm.",
+    ["fuja", "They look better than we do."],
+    ["radiant", "They are one second behind. Look. I lift my hand, and then..."],
+    "And then nothing. The one in the mirror looks at Radiant's hand, and keeps his own down.",
+    ["reflection", "It was never behind. It was waiting.{flash}"] ] },
+  { fight:["glassmoth", "reflection"], floor:36, boss:1, tips:["When it is one second behind, its mirror is up. Heal, or let somebody bite right through it."] },
+
+  { scene:"The Tongue's Road", bg:"tongue", cast:["fuja", "snavo", "serpentine"], lines:[
+    "The floor is warm, and soft, and pink. White pillars stand on both sides. It takes a while before somebody says it.",
+    ["snavo", "These are teeth."],
+    ["fuja", "I am standing in a mouth. I. Am standing. In a mouth."],
+    ["serpentine", "It grows when I sleep. Every time. I thought it was mine."],
+    "The road tastes you, politely, and decides to wait.",
+    "Rule 10: do not feed the tongue." ] },
+  { fight:["sandhound", "eyelet", "sandhound"], floor:37 },
+  { floor:37, fork:[
+    { n:"Between the teeth", d:"Something is stuck there. It has a pocket watch.", fight:["sandhound", "hollowed", "sandhound", "eyelet"], pages:2, bg:"tongue" },
+    { n:"The dry spot", d:"The only place on the road that does not taste you.", fight:["sandhound", "glassmoth"], rest:1, bg:"closet" } ] },
+  { scene:"The Tongue", bg:"tongue", cast:["fuja", "serpentine", "thetongue"], lines:[
+    "The road stands up.",
+    ["thetongue", "mmmm.  the hungry one."],
+    ["fuja", "No. No, no. I am the one who says that."],
+    ["thetongue", "you ate. so much. in the little town. where do you think. it went."],
+    "Nobody says anything. Fuja looks at his own stomach for a long time.",
+    ["serpentine", "It is the rest of me. The part that stayed asleep. I am so sorry. Please hit it very hard."] ] },
+  { fight:["sandhound", "thetongue"], floor:37, boss:1, tips:["Do not feed it: as long as the Tongue lives, all your healing is 25% weaker."] },
+
+  { scene:"The Candle Vigil", bg:"vigil", cast:["radiant", "bearer", "eyianix"], lines:[
+    "A field of candles, up to the horizon. One for every member who is not here any more. They are still counted.",
+    ["eyianix", "There is no wind. But all the flames lean in one direction."],
+    ["bearer", "Towards us."],
+    "On every candle is a name. Daniel R. Ms. Ortega. Between them stand two that are not burning yet. The wax is still soft.",
+    ["radiant", "Director F. Director R. They spelled it right. Somebody was very careful with the spelling."] ] },
+  { fight:["kneeler", "hollowed", "kneeler"], floor:38 },
+  { floor:38, fork:[
+    { n:"The front row", d:"They have knelt so long that the wax has reached their knees.", fight:["kneeler", "hollowed", "lidless", "kneeler"], pages:2, bg:"vigil" },
+    { n:"The wax kitchen", d:"Big pots, warm light. It smells like honey and like somebody's birthday.", fight:["kneeler", "eyelet"], rest:1, bg:"church" } ] },
+  { scene:"Elder Candle", bg:"vigil", cast:["radiant", "fuja", "eldercandle"], lines:[
+    ["eldercandle", "Nobody lights the candles. They light themselves, when it is time. I only take the credit."],
+    ["radiant", "What happens when a candle goes out?"],
+    ["eldercandle", "Nobody ever let one go out. That would be terribly rude."],
+    ["fuja", "I am very good at making things go away."],
+    "For the first time, one of the Elders stops smiling, and it is because of Fuja's stomach." ] },
+  { fight:["kneeler", "eldercandle"], floor:38, boss:1, tips:["He calls Kneelers, and they heal him. Take them out first."] },
+
+  { scene:"The Schism", bg:"schism", cast:["radiant", "eyianix", "serpentine"], lines:[
+    "On the left it is a sunny afternoon, in a garden. On the right is the same garden, at night, with one window lit. In between is a line. You know that line.",
+    "The Order is not one Order. Half of them say: sleep is a gift. The other half says: sleep is a door.",
+    ["eyianix", "The vote has been 50 to 50 for years. They are waiting for one more vote."],
+    ["serpentine", "Mine. That is why they need me asleep. If I sleep for seven nights, that is a yes."],
+    ["radiant", "And how many nights did you sleep?"],
+    "Serpentine counts on her fingers. She counts twice.",
+    ["serpentine", "Six."] ] },
+  { fight:["lidless", "kneeler", "lidless"], floor:39 },
+  { floor:39, fork:[
+    { n:"The night side", d:"No one here blinks. They would like you to stop, too.", fight:["lidless", "eyelet", "lidless", "echoer"], pages:2, bg:"schism" },
+    { n:"The day side", d:"Lemonade again. This time it is real. That is almost worse.", fight:["kneeler", "sandhound"], rest:1, bg:"garden" } ] },
+  { scene:"Lie down, get up", bg:"schism", cast:["bearer", "serpentine", "theschism"], lines:[
+    "Both halves of the Order stand up at the same time. They stand up into each other.",
+    ["theschism", "SLEEP IS A GIFT.  sleep is a door.  LIE DOWN.  get up.  LIE DOWN."],
+    ["bearer", "The nine know this one. This is what it is like. Every day."],
+    ["serpentine", "Bearer? How do you decide?"],
+    ["bearer", "We do not. We ask who is hurt, and then all nine go there."] ] },
+  { fight:["lidless", "theschism"], floor:39, boss:1, tips:["First the soft half, then the other one. At half health it stops healing and starts looking."] },
+
+  { scene:"The Seventh Night", bg:"night", cast:["fuja", "radiant", "eyianix", "serpentine"], lines:[
+    "The last room has no walls. It has a sky, and the sky is an eye, and in the middle of the eye, small and golden, lies Pleasant Hollow. Somebody waves from a window. It is you.",
+    "In front of it stand seven chairs. Six are cold. The seventh one is warm.",
+    ["serpentine", "That is mine."],
+    ["fuja", "You do not have to sit on it."],
+    ["serpentine", "I am so tired, Fuja. You have no idea. I have been humming for six nights, so that somebody would come and keep me awake."],
+    ["radiant", "Then we keep you awake."],
+    ["eyianix", "I have a hundred eyes, and I will not close a single one of them tonight. Let us see who blinks first."] ] },
+  { fight:['lidless', 'eyelet', 'hollowed'], floor:40 },
+  { scene:"The Open Eye", bg:"night", cast:["serpentine", "eyianix", "openeye"], lines:[
+    "The Open Eye does not say anything. It does not have to. It looks at you, and you feel every choice that you ever made. In the right order.",
+    "In the third year of his travels, somebody looked into a crack, and the crack looked back. It has not blinked since.",
+    ["eyianix", "I see you, too."],
+    ["serpentine", "It does not want to come in. It never wanted to come in. It wants somebody to let it OUT.{shake}"] ] },
+  { fight:['openeye'], floor:40, boss:1, tips:['Save your strongest moves for the round before EVERY CHOICE YOU EVER MADE. At half health there is no more lid.'] },
+  { scene:"Awake", bg:"night", cast:["fuja", "radiant", "bearer", "serpentine"], lines:[
+    "The Open Eye closes, slowly, the way a tired person blinks.",
+    "All over the house it gets quiet. The hallway. The Rainbow Room. The circle. The candles go out, one after the other, and nobody thinks that it is rude.",
+    "Serpentine wakes up. Really wakes up. The sand in the room stops moving. Her outline is as sharp as a drawing.",
+    ["serpentine", "Oh. So this is what it looks like. When it is not a dream."],
+    ["fuja", "And? Do you like it?"],
+    ["serpentine", "It is a lot smaller. I like it very much."],
+    ["bearer", "The nine are not arguing. That is new. They are afraid of whatever is under this."],
+    ["radiant", "Under this? There is nothing under..."],
+    "Radiant looks down. The floor is gone.",
+    ["fuja", "It is always down, isn't it.{flash}"],
+    "And while you fall, for one moment, somebody falls next to you. He has your face. He is not falling. He is only pretending.{dark}" ] },
   { end:1 }
 ]; })();
 const joinAt = k => STEPS.findIndex(s => s.join === k);
@@ -737,7 +938,17 @@ const CHAPTERS = [
   { w:6, n:'The Open House', from:'The Open House', foe:'marigold', bg:'openhouse' },
   { w:6, n:'The Yellow Halls', from:'The Yellow Halls', foe:'hallwalker', bg:'yellow' },
   { w:6, n:'The Dream Wing', from:'The Dream Wing', foe:'thedreamer', bg:'dreamwing' },
-  { w:6, n:'The Congregation', from:'The Congregation', foe:'shepherd', bg:'pews' }
+  { w:6, n:'The Congregation', from:'The Congregation', foe:'shepherd', bg:'pews' },
+  { w:7, n:"The Welcome Door", from:"The Welcome Door", foe:'welcomer', bg:'party' },
+  { w:7, n:"The Confession Booth", from:"The Confession Booth", foe:'eldersill', bg:'booth' },
+  { w:7, n:"The Endless Hallway", from:"The Endless Hallway", foe:'hallwaything', bg:'zero' },
+  { w:7, n:"The Rainbow Room", from:"The Rainbow Room", foe:'thirdsleeper', bg:'rainbow' },
+  { w:7, n:"The Dream Circle", from:"The Dream Circle", foe:'eldermarrow', bg:'circle' },
+  { w:7, n:"The Day Without Mirrors", from:"The Day Without Mirrors", foe:'reflection', bg:'tiles' },
+  { w:7, n:"The Tongue's Road", from:"The Tongue's Road", foe:'thetongue', bg:'tongue' },
+  { w:7, n:"The Candle Vigil", from:"The Candle Vigil", foe:'eldercandle', bg:'vigil' },
+  { w:7, n:"The Schism", from:"The Schism", foe:'theschism', bg:'schism' },
+  { w:7, n:'The Seventh Night', from:'The Seventh Night', foe:'openeye', bg:'night' }
 ];
 CHAPTERS.forEach(c => { c.at = STEPS.findIndex(s => s.scene === c.from); });
 if (typeof module !== 'undefined') module.exports = { STEPS, CHAPTERS, joinAt };

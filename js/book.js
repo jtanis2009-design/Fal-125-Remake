@@ -37,6 +37,12 @@ const STORY = {
   limit:'His skin is invisible, so you only see what is under it. It does not hurt. He can push a body to its limit, and mix two of them. The guards he tried it on were very strong afterwards, and in tears. He said sorry to each of them. Best friend of Toon.',
   gloom:'An experimental soldier from a program with a black line through its name. One blow to the head is enough. He needs to be watched day and night, except when Lycion or Ano is in the room. Then he is calm, and nobody knows why. The three of them won Survivalist together.',
   lycion:'A white mask with a pink X. Under it is a mouth, and a lot of teeth, and everybody who saw it describes it differently. The mask does not hide the rage. It holds it in. Lycion shares a cell with Gloom, and they keep each other calm. Ano is allowed to put the mask back on.',
+  eyeofsin:'He sees the past and the future at the same time, and he finds it hard to talk to people who do not. His eyes explode when he throws them. Then they fly back, and grow again. He looked at the Open Eye once. The Open Eye remembers it.',
+  ronin:'A mercenary with a goblin devil under contract, and the green in his coat is not paint. He sits where you put him, and does not ask why. He worked for Fal-125 for a while, together with his friend Gutter. He always pays his debts. He also always writes down yours.',
+  rainbowripper:'A big stitched head with one spiral eye. It steals the colour out of people, or gives them too much of it, to keep a machine running that keeps it alive. Two guards turned grey in its cell, and neither of them has smiled since. Ask it which of the two it is going to do, before you come closer.',
+  xainbow:'A puppet, made by Rainbow Ripper. All the colours that people lost are sewn into it. When you hit it, it sheds confetti, and the confetti stays on your clothes for weeks. It is not alive. It is only full of the lives of others. Nobody has explained the difference to it.',
+  painter:'He paints day and night, and whatever he paints comes true. Once he painted a door on the wall of his cell, and walked out. His paint never runs out, and nobody ever delivered any. Some of the red is paint.',
+  flick:'You cannot see him. You can hear him say "look at me", and you should think about that for a moment. When he shows himself, he is mostly a mouth. Whatever you do to him then, happens to you.',
   copyright:'You cannot take a picture of him. The picture would have a copy of him in it, and that copy would have a picture. There are at least three of him, and they do not agree on who came first. He always asks before he copies you.',
 
   /* ---- World 1 ---- */
@@ -126,7 +132,26 @@ const STORY = {
   marigold:'Her table is laid for exactly as many as you are. The cups are the only things in her house that have a shadow. In the family photos, nobody has a face. Only smiles.',
   hallwalker:'It stands at the far end of every hallway. It is always at the far end. It is a little closer when you blink.',
   thedreamer:'Somebody put it to sleep, and the room began to dream around it. If it wakes up, the dream is over, and nothing in here will remember you.',
-  shepherd:'It has a book, and a face like a kind person. "Every flock strays," it says. "I always bring them home." It was listening to you the whole way here. It was listening before you saw the sign.'
+  shepherd:'It has a book, and a face like a kind person. "Every flock strays," it says. "I always bring them home." It was listening to you the whole way here. It was listening before you saw the sign.',
+  /* ---- World 7 ---- */
+  scribe:'He writes down how you fight, and the others read it. His handwriting is beautiful. He has never been in a fight himself, and he would rather not start today.',
+  hollowed:'There used to be somebody in here. They gave everything they had to the Order, piece by piece, and nobody told them to stop.',
+  echoer:'It says it. Then it says it again. After a while you are not sure any more which of the two was first.',
+  eyelet:'A small eye. The big one opens hundreds of them, just to see you from the other side.',
+  glassmoth:'It eats reflections. That is why nobody in this house knows what they look like. Most of them are happier that way.',
+  sandhound:'It walks exactly where you walked, one minute later. When you stop, it has one minute to think about it.',
+  kneeler:'He has been kneeling for so long that the wax has reached his knees. He lights a candle for everybody who left. He is a little bit jealous of them.',
+  lidless:'The half of the Order that says that sleep is a door. They have stopped blinking, to keep it open. Their eyes hurt all the time, and they are very proud of it.',
+  welcomer:'He stands at the door, and he has always known that you would come. The party is for you. It has been for you for a very long time. He sings a bit too loud, so that nobody hears the lock.',
+  eldersill:'He keeps the roll. The roll has more names than members, and Elder Sill says that this is correct. When he crosses out a name, somebody feels a little lighter, and a little worse.',
+  hallwaything:'Everybody describes it in a different way. In every description, somebody stands very still, and very close. It was never at the end of the hallway. That is only what people think the end looks like.',
+  thirdsleeper:'It lies in the second bed. The first one sleeps so that it can listen, the second one so that it can dream. What the third one does, nobody has written down. The page is still wet.',
+  eldermarrow:'"Who are you?" - "A member." - "Since when?" - "Since before I was asked." He has not asked a real question in years. He has not heard an answer in even longer.',
+  reflection:'It is always one second behind. That is what everybody thinks. It was only waiting, to see what you would do. If you see yourself: wave. Do not speak.',
+  thetongue:'It is the road. It grows whenever Serpentine sleeps, and it has opinions. It is the part of her that never woke up. She is very sorry about it.',
+  eldercandle:'Nobody lights the candles. He takes the credit. He knows every name on every candle, and he always spells it right, because if you spell it wrong, somebody else comes.',
+  theschism:'"Sleep is a gift," says one half. "Sleep is a door," says the other half. The vote has been 50 to 50 for years. They are the only ones who voted, and they are one person.',
+  openeye:'Somebody looked into a crack once, and the crack looked back. It has not blinked since. It does not want to come in. It never wanted to come in. In the middle of it lies a small, golden town, and somebody waves from a window. It is you.'
 };
 
 /* ---------- bonds ---------- */
@@ -140,6 +165,8 @@ const DUOS = {
   'gutter|marrowline':{ n:'Hot Touch', say:[['gutter', 'Same as last time? I open the door, you shoot through it?'], ['marrowline', '*points at himself, then at the door, and nods very fast*']] },
   'demure|gutter':{ n:'Winter Storage', say:[['demure', 'You kept some of my snow. After the game.'], ['gutter', 'I keep everything. Do you want it back?'], ['demure', 'No. Now it has a place.']] },
   'demure|marrowline':{ n:'Dry Summer', say:[['demure', 'I make it summer. The grass gets dry. Then you.'], ['marrowline', '*his fuse starts to burn, all by itself*']] },
+  'gutter|ronin':{ n:'Two Contracts', say:[['ronin', 'You owe me a sandwich.'], ['gutter', 'I kept it for you. It is in here somewhere. It has been in here since spring.'], ['ronin', '...Then you owe me two.']] },
+  'rainbowripper|xainbow':{ n:'Grand Finale', say:[['xainbow', '*holds up its arm, where a seam has come loose*'], ['rainbowripper', 'Oh dear. Hold still. I will give you the blue one. I was saving it for something special.'], ['xainbow', '*holds very, very still*']] },
   'limit|toon':{ n:'The Frozen Hunt', say:[['toon', 'Do you remember the ice? You carried me. I was flat.'], ['limit', 'You fold very easily. I kept you in my belt.'], ['toon', 'Best day of my life.']] },
   'gloom|lycion':{ n:'One Cell', say:[['gloom', 'Too loud here. Too many.'], ['lycion', '*sits down next to him, and says nothing, for a long time*'], ['gloom', 'Better.']] },
   'ano|gloom':{ n:'Easy, Now', say:[['ano', 'Breathe. Unclench the left hand. Now the other left hand.'], ['gloom', 'You talk like it is easy.'], ['ano', 'It is not. That is why I say it slowly.']] },
@@ -152,6 +179,7 @@ const PALS = {
   stitchheart:'*ties its tail around your wrist, very softly*', goodbye:'You remembered me. Nobody ever does that.', weepingangel:'You may look away. I will not hurt you.', dollion:'I made a doll of you. It sits on the good shelf.', glitch:'y-y-you do not make me angry. w-w-weird.',
   wugang:'I looked for your sins. I stopped counting. They do not matter.', chaser:'You are almost as fast as me. ALMOST.', tulu:'If I get stuck in a wire, you are the one who may pull.', renku:'I will cut a door for you, whenever you want one.', gutter:'I have a room for things I want to keep. You are in there. Only your name, relax.',
   marrowline:'*pats you on the head, which hurts a bit*', demure:'It feels like spring when you are here. Real spring.', claire:'You came to get me out. I squeaked. That was a thank you.', cloak:'One day I will shake your hand. I promise. I am practising with stones.', soundemon:'Your footsteps are in tune. Do not change them.',
+  eyeofsin:'We are friends. We have been, since next week.', flick:'Look at me. Good. Not everybody does that twice.', xainbow:'*puts a handful of confetti in your pocket, and pats the pocket*', ronin:'I do not work for free. For you, I will send the bill very late.', rainbowripper:'I will not take your colour. I looked at it. It is a good one. Keep it.', painter:'I painted you. You are in the good part of the picture, where the light is.',
   serpentine:'I dreamed about you. It was one of the good ones.', toon:'If you ever fall off a cliff: do not look down. Works for me.', limit:'You are strong already. I will only help a little. Sorry in advance.', gloom:'You are quiet inside. I like that.', lycion:'*gives you one end of the red sleeve to hold*',
   punchline:'You laugh at my jokes before I say them! I like that.', hush:'I know the sound of your heart now. I can find you anywhere.', lovesick:'We like you! Both of us. The dead one, too.', sevalio:'Try not to get hurt. But if you do, I call first.', ano:'I made you a small bird. It is made of handcuffs.', copyright:'I will never copy you. There should be only one.'
 };
