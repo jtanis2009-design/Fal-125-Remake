@@ -10,9 +10,10 @@ SIZE = dict(drone=84, husk=84, medic=84, riot=92, hound=84, spotter=88, brute=98
             gutterrat=78, sludge=80, leech=84, angler=98, bloat=86, eel=88, drowned=92, mold=94, ratking=124, sludgemother=130, eelqueen=136, mothermold=132, drownedking=128,
             houndpup=80, signalcrow=84, strayround=86, floodlight=94, fencewraith=94, nullsoldier=94, razorhusk=90, checkpoint=90, deadtree=106,
             houndmaster=126, sharded=126, warden2=136, foreman2=130, gatekeeper=144,
-            neighbor=90, volunteer=90, counselor=98, songbird=78, wagon=86, returned=88, nicelamp=94, greeter=130, cook=134, nightnurse=134, gardener=136, thehost=146)
-HERO = ['fuja', 'bearer', 'bearer_atk', 'bearer_ko', 'radiant', 'radiant_atk', 'radiant_ko', 'eyianix', 'eyianix_atk', 'eyianix_ko', 'snavo', 'snavo_atk', 'snavo_ko', 'sna', 'sna_atk', 'sna_ko', 'fuja_h', 'radiant_h'] + [
-    k + p for k in ('vor', 'tulu', 'hush', 'redwalker', 'lovesick', 'caspic', 'soundemon', 'stitchheart', 'demure', 'punchline', 'wugang', 'chaser', 'sevalio', 'claire', 'cloak', 'renku') for p in ('', '_atk', '_ko')]
+            neighbor=90, volunteer=90, counselor=98, songbird=78, wagon=86, returned=88, nicelamp=94, greeter=130, cook=134, nightnurse=134, gardener=136, thehost=146,
+            agent=92, tracker=80, siren=88, handler=92, restrainer=98, vanguard=98, cullbeast=96, recoverychief=132, protozero=136, announcer=132, accountant=132, fal125=160)
+HERO = ['fuja', 'bearer', 'bearer_atk', 'bearer_ko', 'radiant', 'radiant_atk', 'radiant_ko', 'eyianix', 'eyianix_atk', 'eyianix_ko', 'snavo', 'snavo_atk', 'snavo_ko', 'sna', 'sna_atk', 'sna_ko', 'fuja_h', 'radiant_h', 'gutter'] + [
+    k + p for k in ('vor', 'tulu', 'hush', 'redwalker', 'lovesick', 'caspic', 'soundemon', 'stitchheart', 'demure', 'punchline', 'wugang', 'chaser', 'sevalio', 'claire', 'cloak', 'renku', 'goodbye', 'weepingangel', 'ano', 'dollion', 'copyright', 'marrowline', 'glitch') for p in ('', '_atk', '_ko')]
 
 def load(k):
     p = os.path.join(ROOT, 'art', k + '.webp')

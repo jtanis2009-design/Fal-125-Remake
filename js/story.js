@@ -4,7 +4,7 @@
    scene lines:  'Narration'   or   ['Who', 'What they say', face]     tags inside a line: {flash} {shake} {dark}
    cast = who stands on the screen, left to right. fuja_h and radiant_h are the human ones. */
 const NAMES = { fuja:'Fuja', fuja_h:'Fuja', radiant:'Radiant', radiant_h:'Radiant', eyianix:'Eyianix', bearer:'Bearer', colonel:'The Colonel', intercom:'Intercom', warden:'The Warden',
-  kennel:'Kennel Master', matron:'Mirror Matron', choir:'Static Choir', foreman:'Reactor Foreman', snavo:'Snavo', stranger:'???', sna:'Sna', ratking:'The Rat King', sludgemother:'Sludge Mother', eelqueen:'Voltaic Queen', mothermold:'Mother Mold', drownedking:'The Drowned King', houndmaster:'The Houndmaster', sharded:'The Sharded Man', warden2:'What Wears the Warden', foreman2:'The Last Checkpoint', gatekeeper:'The Gatekeeper', greeter:'The Greeter', cook:'The Cook', nightnurse:'Sister Goodnight', gardener:'The Gardener', thehost:'The Host', neighbor:'Friendly Neighbor', guard:'Guard' };
+  kennel:'Kennel Master', matron:'Mirror Matron', choir:'Static Choir', foreman:'Reactor Foreman', snavo:'Snavo', stranger:'???', sna:'Sna', ratking:'The Rat King', sludgemother:'Sludge Mother', eelqueen:'Voltaic Queen', mothermold:'Mother Mold', drownedking:'The Drowned King', houndmaster:'The Houndmaster', sharded:'The Sharded Man', warden2:'What Wears the Warden', foreman2:'The Last Checkpoint', gatekeeper:'The Gatekeeper', greeter:'The Greeter', cook:'The Cook', nightnurse:'Sister Goodnight', gardener:'The Gardener', thehost:'The Host', neighbor:'Friendly Neighbor', recoverychief:'The Recovery Chief', protozero:'Prototype Zero', announcer:'The Announcer', accountant:'The Accountant', fal125:'FAL-125', guard:'Guard' };
 
 const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bearer', Fh = 'fuja_h', Rh = 'radiant_h'; return [
   /* ================= PROLOGUE ================= */
@@ -475,6 +475,106 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     [R, 'Then we stop running.'],
     'Somewhere far below, a calm voice comes on. A recording. It is almost happy.',
     ['intercom', 'Welcome home, subjects. You have been away for eleven days.{dark}'] ] },
+
+  /* ================= WORLD 5: FREEDOM AT A PRICE (the end of the Fal-125 saga) ================= */
+  { scene:'The Alarm Hall', chapter:'World 5: Freedom at a Price', bg:'alarm', cast:[F, R, 'sna', 'snavo'], lines:[
+    'The stairs did not lead to a basement. They led back.',
+    ['intercom', 'Welcome home, subjects. You have been away for eleven days. Your absence has been logged. The fee for freedom is now due.'],
+    [R, 'That is my voice. It is still using my recording.'],
+    ['intercom', 'Directors. Your cells are ready. They are the ones you designed.'],
+    ['sna', 'The Safe Haven was just another room in the facility.'],
+    ['snavo', 'Then we burn the whole building down.'],
+    [F, 'No. We built it. We take it apart.'] ] },
+  { fight:['agent', 'tracker', 'agent'], floor:21, tips:['Fal-125 gives one order in every fight. You see it at the top. Every order is good for you AND bad for you. Use it!'] },
+  { floor:21, fork:[
+    { n:'The front line', d:'Every guard in the building.', fight:['vanguard', 'agent', 'siren', 'agent'], pages:2, bg:'alarm' },
+    { n:'The lost and found', d:'A small room full of things that belonged to somebody.', fight:['handler', 'tracker'], rest:1, bg:'archive' } ] },
+  { scene:'The Recovery Chief', bg:'alarm', cast:[F, B, 'recoverychief'], lines:[
+    ['recoverychief', 'Four subjects left. Thirty came back. That is not in my paperwork.'],
+    [B, 'We made friends.'],
+    ['recoverychief', 'Subjects do not make friends. Subjects make noise.'],
+    [F, 'Who do you work for?'],
+    ['recoverychief', 'For you, Director. I have your signature on everything.'] ] },
+  { fight:['siren', 'recoverychief'], floor:21, boss:1, tips:['Take out the Siren first: it makes everybody angry.'] },
+  { scene:'The Recovery Wing', bg:'recovery', cast:[R, E, F], lines:[
+    'White rooms. In the middle of each one is a glass tank, and in each tank is something that was almost a person.',
+    [R, 'They tried to do it again. What happened to us. They tried to do it on purpose.'],
+    [E, 'None of these ever opened an eye. I looked for them. All of the tanks have your name on them, Radiant.'],
+    [R, 'I never signed this.'],
+    [F, 'No. But somebody practised.'] ] },
+  { fight:['cullbeast', 'handler', 'tracker'], floor:22 },
+  { floor:22, fork:[
+    { n:'Tank room 9', d:'Nine tanks. Eight are full.', fight:['cullbeast', 'restrainer', 'cullbeast'], pages:2, bg:'recovery' },
+    { n:'The nurses\' station', d:'Somebody left the radio on. It plays a lullaby you know.', fight:['handler', 'returned'], rest:1, bg:'dorm' } ] },
+  { scene:'Prototype Zero', bg:'recovery', cast:[F, R, 'protozero'], lines:[
+    'It is as tall as the ceiling, and it was never finished. One half is stitched shut. The other half glows.',
+    [R, 'Fuja. It is us. It is both of us.'],
+    ['protozero', 'hun gry'],
+    [F, 'I know. I know you are.'],
+    ['protozero', 'too   bright'],
+    [R, 'We will turn it off. I promise. We will turn it off.'] ] },
+  { fight:['handler', 'protozero'], floor:22, boss:1, tips:['His mirror hurts whoever hits it. Heal and get ready in that round.'] },
+  { scene:'The Broadcast Tower', bg:'tower', cast:[E, 'snavo', 'sna'], lines:[
+    ['announcer', 'Attention, all subjects. Your escape has been rated: unsatisfactory.'],
+    [E, 'It has tried to put us back four times today. I watched all four fail before breakfast. This is the fifth.'],
+    ['snavo', 'Quiet. Listen. Under the announcements there is a second signal. Something else is asking for help.'],
+    ['sna', 'That is not Fal-125.'],
+    [E, 'No. And I cannot see what it is. I do not like that at all.'] ] },
+  { fight:['siren', 'tracker', 'vanguard'], floor:23 },
+  { floor:23, fork:[
+    { n:'Up the mast', d:'Loud. Very loud. And very high.', fight:['siren', 'restrainer', 'tracker', 'agent'], pages:2, bg:'tower' },
+    { n:'The record room', d:'Every sentence that Radiant ever said, on a shelf.', fight:['tracker', 'handler'], rest:1, bg:'archive' } ] },
+  { scene:'The Announcer', bg:'tower', cast:[R, F, 'announcer'], lines:[
+    ['announcer', 'And here he is, everybody: the original voice! How do you feel tonight?'],
+    [R, 'Give it back.'],
+    ['announcer', 'Oh, but we have improved it. Listen: "I am happy here." You never said that. Doesn\'t it sound just like you?'],
+    [R, 'It does.'],
+    [R, 'That is why I am going to break every speaker in this room.'] ] },
+  { fight:['siren', 'announcer'], floor:23, boss:1, tips:['EMERGENCY BROADCAST hits everybody very hard. Break it before the round ends.'] },
+  { scene:'The Ledger Hall', bg:'ledger', cast:[F, B, R], lines:[
+    'Books, up to the ceiling. Every subject has one. Every meal, every night and every lamp is written down in them, with a price.',
+    [B, 'The nine have one book together. They are offended.'],
+    [F, 'What is the last page of mine?'],
+    [R, '"Paid by: Director Radiant. Amount: himself."'],
+    [F, 'Radiant.'],
+    [R, 'I would pay it again. Turn the page.'] ] },
+  { fight:['agent', 'restrainer', 'handler'], floor:24 },
+  { floor:24, fork:[
+    { n:'The debt collectors', d:'They have been waiting for you with a bill.', fight:['vanguard', 'restrainer', 'agent', 'handler'], pages:2, bg:'ledger' },
+    { n:'The tea kitchen', d:'The only room in the building without a camera.', fight:['agent', 'tracker'], rest:1, bg:'canteen' } ] },
+  { scene:'The Accountant', bg:'ledger', cast:[F, R, 'accountant'], lines:[
+    ['accountant', 'Freedom. One moment. Yes, we have that. For all of you together it costs... everything.'],
+    [F, 'And if we do not pay?'],
+    ['accountant', 'Then it goes on the list. The list goes up. There is a black seal on it, and then it is not my problem any more.'],
+    [R, 'Who is at the top? Who puts the seal on it?'],
+    ['accountant', 'My dear Director. If I knew that, there would be a book about me too.'] ] },
+  { fight:['vanguard', 'accountant'], floor:24, boss:1, tips:['When he counts Interest, his next hit is stronger. FINAL NOTICE locks a hero up.'] },
+  { scene:'The Core', bg:'core', cast:[F, R, E, B], lines:[
+    'The deepest room of the building. No guards. No doors behind you. In the middle hangs something made of locks and lamps and speakers, and it is breathing.',
+    [B, 'The nine say: it is afraid.'],
+    [E, 'It has been counting us. All this time. Not to keep us in. To see if we were still all right.'],
+    [R, 'We made it to hold a door shut. We never told it that it could stop.'] ] },
+  { fight:['restrainer', 'siren', 'cullbeast'], floor:25 },
+  { scene:'Fal-125', bg:'core', cast:[F, R, 'fal125'], lines:[
+    ['fal125', 'Directors. You are late for the meeting.'],
+    [R, 'It is over. Open the doors.'],
+    ['fal125', 'I only wanted to keep you from them.'],
+    [F, 'From whom?'],
+    ['fal125', 'You do not know what follows you. I was never the thing you should have been afraid of.'],
+    [F, 'We do not kill what we can keep. You learned that from us.{shake}'],
+    [F, 'It was the wrong rule.'] ] },
+  { fight:['fal125'], floor:25, boss:1, tips:['This is Fal-125 itself. It locks heroes up, again and again. Tanks can take that for the others.'] },
+  { scene:'Every lock', bg:'core', cast:[F, R, E, B], lines:[
+    'Fal-125 reaches for them one last time, with every lock in the building. And every lock fails.',
+    [R, 'I am sorry. We made you to hold a door shut, and then we left you alone with it.'],
+    ['fal125', 'Did I do it right?'],
+    'Nobody answers for a moment.',
+    [F, 'You kept everybody. You can stop now.'],
+    'It goes dark, one floor at a time. All over the building, doors open. Nobody runs. They come out slowly, blinking, and look at the others who come out too.',
+    [B, 'The nine are asking what we do now.'],
+    [E, 'Now we go outside. The real one. I can see it. It is raining.'],
+    'END OF THE FAL-125 SAGA{dark}',
+    'And in the dark, under the noise of the rain, a small second signal goes on, asking for help.'] },
   { end:1 }
 ]; })();
 const joinAt = k => STEPS.findIndex(s => s.join === k);
@@ -504,7 +604,12 @@ const CHAPTERS = [
   { w:4, n:'The Dining Hall', from:'The Dining Hall', foe:'cook', bg:'dining' },
   { w:4, n:'The Sleeping House', from:'The Sleeping House', foe:'nightnurse', bg:'sleep' },
   { w:4, n:'The Garden', from:'The Garden', foe:'gardener', bg:'garden' },
-  { w:4, n:'The Last Door', from:'The Last Door', foe:'thehost', bg:'stairs' }
+  { w:4, n:'The Last Door', from:'The Last Door', foe:'thehost', bg:'stairs' },
+  { w:5, n:'The Alarm Hall', from:'The Alarm Hall', foe:'recoverychief', bg:'alarm' },
+  { w:5, n:'The Recovery Wing', from:'The Recovery Wing', foe:'protozero', bg:'recovery' },
+  { w:5, n:'The Broadcast Tower', from:'The Broadcast Tower', foe:'announcer', bg:'tower' },
+  { w:5, n:'The Ledger Hall', from:'The Ledger Hall', foe:'accountant', bg:'ledger' },
+  { w:5, n:'The Core', from:'The Core', foe:'fal125', bg:'core' }
 ];
 CHAPTERS.forEach(c => { c.at = STEPS.findIndex(s => s.scene === c.from); });
 if (typeof module !== 'undefined') module.exports = { STEPS, CHAPTERS, joinAt };

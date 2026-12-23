@@ -1,6 +1,26 @@
 FAL-125 REMAKE: WHAT CHANGED
 The newest version is at the top.
 
+VERSION R9 (FREEDOM AT A PRICE)
+- WORLD 5, FREEDOM AT A PRICE, the end of the Fal-125 saga: The Alarm Hall, The Recovery Wing, The Broadcast Tower, The Ledger Hall and The Core. 7 new enemies, 5 bosses, 5 painted places, 2 new songs. At the end you face FAL-125 itself.
+  ORDERS (from your lore): Fal-125 gives one order in every fight, and every order is good for you AND bad for you.
+- EIGHT NEW HEROES, 30 now. In World 4: GOODBYE (enemies forget who they were aiming at) and WEEPING ANGEL (takes the hits for one friend). In World 5: ANO (bends metal, armor for everybody, very strong against machines), DOLLION (what happens to him happens to the dolls), GLITCH (saves up every hit and gives it back), COPYRIGHT (turns your hardest hit into healing), GUTTER (everything that falls becomes his weapon) and MARROWLINE (loads his cannon, and then the whole street goes).
+- 870 different fusions.
+IMPROVED
+- REPAIRED: the game got stuck when a world ended while you had a special reward but no fusion.
+- REPAIRED: the big banner ("Your move", names of bosses, "Broken!") was half outside the screen, since the first version.
+- A label at the top shows the rule of the world, and when the next flood comes. Tap it to read it.
+- HOW TO PLAY in the menu: how a fight works, and what every sign means.
+- The game loads only the pictures it needs, so it starts faster.
+- All heroes were measured against each other. Caspic, Weeping Angel, Soundemon and Gutter hit harder now.
+- An ending for the Fal-125 saga, with everybody who walked out with you.
+- The second room of the Storm Drain looks like a sewer now, not like a boiler room.
+
+MADE UP BY CLAUDE IN R9, NOT CANON YET (change anything)
+- Prototype Zero being an unfinished copy of Fuja AND Radiant ("copy 14"). "Fal-125 is the hundred and twenty-fifth." Fuja and Radiant crossing out the rule together. Fal-125 asking "Did I do it right?". The Host's Haven bringing people back on purpose.
+- How the eight new heroes are found. Gutter quitting his contract.
+- The pictures of World 5's enemies are temporary drawings.
+
 VERSION R8 (LESS WALKING, MORE FIGHTING)
 - EVERY FLOOR IS SHORTER: the way to the boss is 2 rooms now, not 5 or 6. No more keys, switches and locked doors.
 - MORE FIGHTS: there is always a second fight on the way, so every floor has at least 3 fights. With the side doors there are 4 or 5.
@@ -118,6 +138,7 @@ MADE UP BY CLAUDE, NOT CANON YET (change anything)
 
 STILL MISSING
 - Attack and knocked-out pictures for Fuja. A real sprite for the Warden.
-- Worlds 5 to 10.
+- Worlds 6 to 10.
+- Sprites for World 5: Retrieval Agent, Tracker Drone, Alarm Siren, Handler, Restraint Unit, Vanguard Guard, The Culled, Recovery Chief, Prototype Zero, The Announcer, The Accountant, FAL-125. Attack and knocked-out pictures for Gutter.
 - Sprites for World 4: Friendly Neighbor, Volunteer, Camp Counselor, Songbird, Welcome Wagon, Returned Subject, Nice Lamp, The Greeter, The Cook, Sister Goodnight, The Gardener, The Host.
 - Sprites for World 3: Loose Hound, Signal Crow, Stray Round, Floodlight Sentry, Fence Wraith, Null Soldier, Razorwire Husk, Checkpoint Turret, Bramblewalker, Houndmaster, Sharded Man, What Wears the Warden, The Last Checkpoint, Gatekeeper.

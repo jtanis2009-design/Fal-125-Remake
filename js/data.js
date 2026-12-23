@@ -111,10 +111,50 @@ const HEROES = {
     meter:null, max:0,
     how:'His blades cut through air, and through people like butter. Nothing can block them.',
     passive:'Shields and mirrors do not stop him. His hits count double for breaking a red attack.',
-    moves:['vslash', 'aircut', 'sever'], ult:'collapse' }
+    moves:['vslash', 'aircut', 'sever'], ult:'collapse' },
+  goodbye: { type:'Anomaly', name:'Goodbye', id:'0052', role:'Tank', title:'Say Goodbye', color:'#d8c8b0', hp:150, atk:12, size:.98,
+    meter:null, max:0,
+    how:'Nobody remembers meeting it. Enemies forget who they were aiming at, and then they forget why they came.',
+    passive:'Every attack on Goodbye has a 1 in 3 chance to be forgotten.',
+    moves:['stare', 'smile', 'saybye'], ult:'farewell' },
+  weepingangel: { type:'Angel', name:'Weeping Angel', id:'0046', role:'Tank', title:'Do Not Look Away', color:'#a8b8d8', hp:145, atk:12, size:1,
+    meter:'Sorrow', max:6,
+    how:'Stands over one friend like a statue. Whoever hits that friend, hits her, and it comes back.',
+    passive:'Every hit she takes gives 1 Sorrow. A hit for a friend under her wings gives 2.',
+    moves:['feather', 'veil', 'dontlook'], ult:'vigil' },
+  ano: { type:'Human', name:'Ano', id:'0118', role:'Healer', title:'Metal Bending', color:'#b08ae0', hp:110, atk:12, size:.95,
+    meter:null, max:0,
+    how:'An engineer who bends metal and never his temper. He puts armor on everybody.',
+    passive:'Machines are just metal: he hits them 60% harder.',
+    moves:['rebar', 'mbrace', 'mwall'], ult:'bend' },
+  dollion: { type:'Human', name:'Dollion', id:'0122', role:'Tank', title:'Voodoo Doll', color:'#b070d0', hp:145, atk:12, size:1,
+    meter:null, max:0,
+    how:'It has a doll of you already. What happens to him, happens to the doll.',
+    passive:'When Dollion loses health, every enemy with a doll loses 60% as much.',
+    moves:['doll', 'pin', 'decoy'], ult:'everydoll' },
+  copyright: { type:'Virtual', name:'Copyright', id:'0134', role:'Healer', title:'Copying Right', color:'#c8ccd8', hp:115, atk:12, size:1,
+    meter:null, max:0,
+    how:'Whatever you do, it gets a copy. It turns your hardest hit into healing.',
+    passive:'Steals shields, mirrors and anger: they become armor for a friend.',
+    moves:['claim', 'copythat', 'fairuse'], ult:'desist' },
+  gutter: { type:'Human', name:'Gutter', id:'0102', role:'Damage', title:'Human Storage', color:'#ff7aa8', hp:110, atk:14, size:.94,
+    meter:'Weapons', max:3,
+    how:'A hunter with a pocket world in his hands. Everything that falls becomes a weapon in there.',
+    passive:'Every enemy that falls gives him 1 Weapon. He starts every fight with one.',
+    moves:['putin', 'takeout', 'swallow'], ult:'everything' },
+  marrowline: { type:'Machine', name:'Marrowline', id:'0103', role:'Damage', title:'Cannon Devil', color:'#ff9a3a', hp:120, atk:15, size:1.02,
+    meter:'Powder', max:5,
+    how:'His head is a cannon. He loads it slowly, and then the whole street goes.',
+    passive:'Gains 1 Powder at the end of every round.',
+    moves:['fuse', 'redx', 'cityblock'], ult:'fullbarrel' },
+  glitch: { type:'Virtual', name:'Glitch', id:'0050', role:'Tank', title:'Digital Death', color:'#5affc8', hp:140, atk:11, size:.92,
+    meter:'Size', max:6,
+    how:'Grows every time you hit him, remembers every hit, and gives all of it back.',
+    passive:'Every hit on him gives 1 Size. Each Size makes him take 6% less damage. He saves up the damage for Digital Death.',
+    moves:['cpulse', 'widening', 'ddeath'], ult:'exception' }
 };
 /* from the front of the team to the back */
-const ORDER = ['fuja', 'sna', 'stitchheart', 'vor', 'caspic', 'redwalker', 'snavo', 'bearer', 'wugang', 'chaser', 'tulu', 'renku', 'demure', 'claire', 'cloak', 'soundemon', 'radiant', 'sevalio', 'punchline', 'hush', 'lovesick', 'eyianix'], START = ['fuja', 'bearer', 'radiant', 'eyianix'];
+const ORDER = ['fuja', 'sna', 'stitchheart', 'vor', 'glitch', 'dollion', 'goodbye', 'weepingangel', 'caspic', 'redwalker', 'snavo', 'bearer', 'wugang', 'chaser', 'tulu', 'renku', 'gutter', 'demure', 'claire', 'cloak', 'marrowline', 'soundemon', 'radiant', 'copyright', 'ano', 'sevalio', 'punchline', 'hush', 'lovesick', 'eyianix'], START = ['fuja', 'bearer', 'radiant', 'eyianix'];
 
 /* target: enemy, ally, self, all */
 const MOVES = {
@@ -189,6 +229,38 @@ const MOVES = {
   duck:     { n:'Nobody Came', a:'wave', ult:1, target:'all', d:'The loudest squeak in the world. Big damage to everybody, and her Squeak is full.' },
   release:  { n:'Absolute Kinetic Release', a:'wave', ult:1, target:'all', d:'Puts 4 Energy in every enemy, and then sets all of it off.' },
   collapse: { n:'Reality Collapse', a:'wave', ult:1, target:'all', d:'Cuts everything at once. Nothing can block it.' },
+  stare:  { n:'Empty Stare', a:'bolt', target:'enemy', cd:0, d:'Looks at an enemy. It hurts, and the enemy forgets its target: its attack goes to Goodbye.' },
+  smile:  { n:'Closer Smile', a:'glow', target:'self', cd:2, d:'Heals 15%. This round all single attacks go to Goodbye, and half of them are forgotten.' },
+  saybye: { n:'Say Goodbye', a:'hit', target:'enemy', cd:3, d:'An enemy below 40% health waves, and leaves. Otherwise a strong hit.' },
+  feather:{ n:'Feather Slam', a:'hit', target:'enemy', cd:0, d:'Hits an enemy with a wing.' },
+  veil:   { n:'Weeping Veil', a:'glow', target:'ally', cd:0, d:'Stands over a friend. She takes the next hit on them, and the attacker gets hurt by it too.' },
+  dontlook:{ n:'Do Not Look Away', a:'wave', target:'all', cd:0, need:2, d:'Spends ALL Sorrow on every enemy. More Sorrow, more damage.' },
+  rebar:  { n:'Rebar', a:'throw', target:'enemy', cd:0, d:'Bends a piece of the building into a spear.' },
+  mbrace: { n:'Metal Brace', a:'glow', target:'ally', cd:0, d:'Heals a friend for 18% and gives 20 armor.' },
+  mwall:  { n:'Metal Wall', a:'glow', target:'all', cd:3, d:'Heals everybody for 8% and gives everybody 18 armor.' },
+  doll:   { n:'Voodoo Doll', a:'bolt', target:'enemy', cd:0, d:'Hits an enemy and makes a doll of it. It stays until the fight is over.' },
+  pin:    { n:'Pin', a:'hit', target:'enemy', cd:0, d:'Hits an enemy. Every enemy with a doll feels it too.' },
+  decoy:  { n:'Doll Decoy', a:'glow', target:'self', cd:2, d:'All single attacks go to Dollion this round, at half damage. The dolls still feel all of it.' },
+  claim:  { n:'Copyright Claim', a:'bolt', target:'enemy', cd:0, d:'Hits an enemy and takes a cut: everybody heals 5%.' },
+  copythat:{ n:'Copy That', a:'glow', target:'ally', cd:0, d:'Heals a friend for 24%. Takes one shield, mirror or anger from an enemy and makes 25 armor out of it.' },
+  fairuse:{ n:'Fair Use', a:'glow', target:'all', cd:2, echo:1, d:"Copies a friend's hardest hit of this round: everybody heals for half of it." },
+  putin:  { n:'Put In', a:'hit', target:'enemy', cd:0, d:'Grabs at an enemy. Half harder on enemies below half health.' },
+  takeout:{ n:'Take Out', a:'throw', target:'enemy', cd:0, need:1, d:'Uses 1 Weapon for a huge hit.' },
+  swallow:{ n:'Swallow and Spit', a:'bolt', target:'enemy', cd:3, d:'Swallows what the enemy was doing: it loses its turn (a boss does half damage), and he gets 1 Weapon.' },
+  fuse:   { n:'Light the Fuse', a:'glow', target:'self', cd:0, d:'+2 Powder. The next hit on him does half damage.' },
+  redx:   { n:'Red X', a:'bolt', target:'enemy', cd:0, d:'Shoots an enemy and paints an X on it. City Block hits the X twice as hard. +1 Powder.' },
+  cityblock:{ n:'City Block', a:'wave', target:'all', cd:0, need:3, d:'Spends ALL Powder and hits every enemy.' },
+  cpulse: { n:'Chaos Pulse', a:'wave', target:'all', cd:0, d:'Shakes every enemy. Harder when he is bigger.' },
+  widening:{ n:'Widening Eye', a:'glow', target:'self', cd:2, d:'Provokes everybody: all single attacks go to him this round. +1 Size.' },
+  ddeath: { n:'Digital Death', a:'hit', target:'enemy', cd:0, saved:1, d:'Gives all the saved damage back to one enemy.' },
+  farewell: { n:'Final Farewell', a:'wave', ult:1, target:'all', d:'Every enemy below 40% health leaves. The others forget their turn (bosses do half damage) and get hurt.' },
+  vigil:    { n:'Vigil of Stone', a:'glow', ult:1, target:'all', d:'Nothing can hurt your team this round. Her Sorrow is full.' },
+  bend:     { n:'Iron Sanctuary', a:'wave', ult:1, target:'all', d:'The walls themselves hit every enemy, and everybody gets 35 armor.' },
+  everydoll:{ n:'Every Doll', a:'wave', ult:1, target:'all', d:'Makes a doll of everybody, and puts a pin in all of them.' },
+  desist:   { n:'Cease and Desist', a:'wave', ult:1, target:'all', d:'Every enemy loses its turn (bosses do half damage), and everybody heals 25%.' },
+  everything:{ n:'Everything Comes Out', a:'throw', ult:1, target:'all', d:'Six weapons at once, and his Weapons are full.' },
+  fullbarrel:{ n:'Full Barrel', a:'wave', ult:1, target:'all', d:'The biggest shot he has. Double on a Red X. His Powder is full afterwards.' },
+  exception:{ n:'Fatal Exception', a:'wave', ult:1, target:'all', d:'Everything he saved, and a lot more, to every enemy.' },
   moon:     { n:'Blood Moon', a:'wave', ult:1, target:'all', d:'Every enemy bleeds, and his Blood is full.' },
   twohearts:{ n:'Heart of the Room', a:'glow', ult:1, target:'all', d:'Everybody shares one heart: all friends heal 30%, and every Heartbeat wakes up.' },
   totalcancel:{ n:'Total Cancel', a:'wave', ult:1, target:'all', d:'Every enemy loses its turn (bosses do half damage). Everything bad on your team is gone, and his Disks are full.' },
@@ -231,6 +303,10 @@ const SIGNS = {
   lit:   ['In the light', 'Single attacks all go to this hero. In return this hero hits 30% harder.'],
   still: ['Safe', 'Nothing can hurt this friend this round.'],
   tie:   ['Tied', 'Stitchheart takes half of the damage.'],
+  veil:  ['Under her wings', 'Weeping Angel takes the next hit.'],
+  doll:  ['Doll', 'Feels what happens to Dollion.'],
+  xmark: ['Red X', 'City Block hits it twice as hard.'],
+  forgot:['Confused', 'Its attack goes to Goodbye.'],
   prime: ['Energy', 'Explodes with Kinetic Blast. Grows every round.'],
   comfy: ['Comfortable', 'Attack somebody to wake up. At 3, this hero is too comfortable to move.'],
   grip:  ['Held', 'Can only hit Sna this round, for half damage.']
@@ -318,7 +394,25 @@ const FOES = {
   thehost:{ type:'Virtual', name:'The Host', boss:1, hp:840, atk:11, size:1.46,
     moves:[{ n:"You're home", hit:1.3, put:'tangle', fx:'claw' }, { n:'Stay a while', hit:.55, who:'all', put:'mark', fx:'spore' }, { n:'Calls the family', call:'neighbor' }],
     half:{ say:'The Host: "Please return to your table. Please return. Please return to your cell."',
-      moves:[{ n:'NOBODY LEAVES', charge:.1, hit:1.2, who:'all', fx:'burst' }, { n:'Two warm hands', hit:1.05, who:'two', fx:'claw' }, { n:"You're home", hit:1.5, put:'lock', fx:'bash' }, { n:'Stay a while', hit:.6, who:'all', put:'mark', fx:'spore' }] } }
+      moves:[{ n:'NOBODY LEAVES', charge:.1, hit:1.2, who:'all', fx:'burst' }, { n:'Two warm hands', hit:1.05, who:'two', fx:'claw' }, { n:"You're home", hit:1.5, put:'lock', fx:'bash' }, { n:'Stay a while', hit:.6, who:'all', put:'mark', fx:'spore' }] } },
+
+  /* ---- World 5: Freedom at a Price. Fal-125 itself. ---- */
+  agent:{ type:'Human', name:'Retrieval Agent', hp:86, atk:11, size:.96, moves:[{ n:'Net', hit:.75, put:'tangle', fx:'claw' }, { n:'Dart', hit:1.25, fx:'eye' }] },
+  tracker:{ type:'Machine', name:'Tracker Drone', hp:56, atk:9, size:.76, float:1, moves:[{ n:'Ping', hit:.35, who:'all', put:'mark', fx:'eye' }, { n:'Laser', hit:1.15, fx:'eye' }] },
+  siren:{ type:'Machine', name:'Alarm Siren', hp:66, atk:9, size:.92, moves:[{ n:'Wail', squad:'rage' }, { n:'Shock', hit:1.15, fx:'zap' }] },
+  handler:{ type:'Human', name:'Handler', hp:78, atk:10, size:.96, moves:[{ n:'Patch up', heal:.3 }, { n:'Baton', hit:1.15, fx:'bash' }] },
+  restrainer:{ type:'Machine', name:'Restraint Unit', hp:116, atk:11, size:1.02, moves:[{ n:'Grapple', hit:1, put:'tangle', fx:'claw' }, { n:'CUFFS', charge:.22, hit:1.7, put:'lock', fx:'bash' }] },
+  vanguard:{ type:'Human', name:'Vanguard Guard', hp:122, atk:11, size:1.02, moves:[{ n:'Shield line', squad:'guard' }, { n:'Opens fire', hit:.5, who:'all', fx:'bash' }] },
+  cullbeast:{ type:'Hybrid', name:'The Culled', hp:104, atk:13, size:1, moves:[{ n:'Tears', hit:1.3, fx:'claw' }, { n:'Goes for the weakest', hit:1.2, who:'weak', drain:.6, fx:'claw' }] },
+
+  recoverychief:{ type:'Human', name:'The Recovery Chief', boss:1, hp:620, atk:11, size:1.34, moves:[{ n:'Baton', hit:1.3, fx:'bash' }, { n:'Calls an agent', call:'agent' }, { n:'BRING THEM IN', charge:.1, hit:1.1, who:'all', fx:'bash' }] },
+  protozero:{ type:'Anomaly', name:'Prototype Zero', boss:1, hp:660, atk:11.5, size:1.38, moves:[{ n:'Unfinished arm', hit:1.35, fx:'claw' }, { n:'Remembers a wall', self:'mirror' }, { n:'IT HURTS', charge:.1, hit:1.15, who:'all', put:'rad', fx:'burst' }] },
+  announcer:{ type:'Virtual', name:'The Announcer', boss:1, hp:660, atk:11, size:1.34, moves:[{ n:'Attention, please', hit:.55, who:'all', put:'mark', fx:'sound' }, { n:'Rated: unsatisfactory', hit:1.3, put:'tangle', fx:'sound' }, { n:'EMERGENCY BROADCAST', charge:.1, hit:1.15, who:'all', fx:'sound' }, { n:'Music break', heal:.25 }] },
+  accountant:{ type:'Demon', name:'The Accountant', boss:1, hp:700, atk:11.5, size:1.34, moves:[{ n:'The fee', hit:1.25, drain:.6, fx:'claw' }, { n:'Interest', self:'rage' }, { n:'FINAL NOTICE', charge:.1, hit:1.8, put:'lock', fx:'bash' }, { n:'Everybody pays', hit:.65, who:'all', fx:'bash' }] },
+  fal125:{ type:'Virtual', name:'FAL-125', boss:1, hp:980, atk:11.5, size:1.6,
+    moves:[{ n:'Please return', hit:1.3, put:'lock', fx:'zap' }, { n:'Lockdown', hit:.6, who:'all', put:'tangle', fx:'zap' }, { n:'Sends help', call:'restrainer' }, { n:'KEEP YOU SAFE', charge:.09, hit:1.15, who:'all', fx:'burst' }],
+    half:{ say:'FAL-125: "I only wanted to keep you from them. You do not know what follows you."',
+      moves:[{ n:'EVERY LOCK AT ONCE', charge:.09, hit:1.25, who:'all', fx:'burst' }, { n:'Stay', hit:1.15, who:'two', put:'tangle', fx:'zap' }, { n:'Stay', hit:1.6, put:'lock', fx:'zap' }, { n:'I am sorry', heal:.2 }] } }
 };
 
 /* PAGES FROM THE NOTEBOOK: pick 1 of 3 after a fight. who = whose move it changes (null = everyone) */
@@ -367,6 +461,14 @@ const PAGES = {
   cl1:{ who:'claire', n:'Loud duck', d:'She starts every fight with 3 Squeak.' }, cl2:{ who:'claire', n:'Bigger closet', d:'Closet is ready every 2nd round.' },
   ck1:{ who:'cloak', n:'Static hands', d:'Every enemy starts with 2 Energy.' }, ck2:{ who:'cloak', n:'Chain reaction', d:'Energy explodes 30% harder.' },
   rk1:{ who:'renku', n:'Sharper than air', d:'Void Slash cuts the second enemy just as hard.' }, rk2:{ who:'renku', n:'Finish it', d:'He hits 40% harder on enemies below half health.' },
+  gb1:{ who:'goodbye', n:'Who was that?', d:'Half of all attacks on Goodbye are forgotten.' }, gb2:{ who:'goodbye', n:'Long goodbye', d:'Say Goodbye works below 55% health.' },
+  wa1:{ who:'weepingangel', n:'Stone skin', d:'Hits for a friend hurt her only half as much.' }, wa2:{ who:'weepingangel', n:'Endless tears', d:'She keeps 2 Sorrow after Do Not Look Away.' },
+  an1:{ who:'ano', n:'Better steel', d:'His armor is 40% stronger.' }, an2:{ who:'ano', n:'Two spears', d:'Rebar also hits the enemy next to it.' },
+  dl1:{ who:'dollion', n:'The whole shelf', d:'Every enemy starts with a doll.' }, dl2:{ who:'dollion', n:'Longer pins', d:'Dolls feel 100% instead of 60%.' },
+  cp1:{ who:'copyright', n:'High quality copy', d:'Fair Use heals for 75% of the hit.' }, cp2:{ who:'copyright', n:'Bigger cut', d:'Copyright Claim heals everybody 9%.' },
+  gt1:{ who:'gutter', n:'Full pockets', d:'He starts every fight with 3 Weapons.' }, gt2:{ who:'gutter', n:'Sharp things only', d:'Take Out hits 30% harder.' },
+  ml1:{ who:'marrowline', n:'Dry powder', d:'He starts every fight with 2 more Powder.' }, ml2:{ who:'marrowline', n:'Shrapnel', d:'City Block hits 30% harder.' },
+  gl1:{ who:'glitch', n:'Corrupted save', d:'Digital Death gives back 40% more.' }, gl2:{ who:'glitch', n:'Already big', d:'He starts every fight with 3 Size.' },
   z1:{ who:null, again:1, n:'Extra rations', d:'Everybody gets 6 more health. You can find this page again and again.' },
   z2:{ who:null, again:1, n:'Practice', d:'Everybody hits 4% harder. You can find this page again and again.' },
   z3:{ who:null, again:1, n:'Clean bandages', d:'All healing is 6% stronger. You can find this page again and again.' },
@@ -388,12 +490,16 @@ const beats = (a, b) => { const i = TYPES.findIndex(t => t[0] === a); return i >
 const typeHit = (a, b) => Math.max(...typesOf(a).map(x => Math.min(...typesOf(b).map(y => beats(x, y) ? 1.3 : beats(y, x) ? .8 : 1))));
 
 const DIFF = { easy:{ n:'Easy', dmg:.55 }, normal:{ n:'Normal', dmg:1 }, hard:{ n:'Hard', dmg:1.5 } };
-const FLOOR_NAMES = ['Breakout', 'Cell Block', 'Laboratory', 'Ventilation', 'Reactor Core', "Warden's Office", 'Storm Drain', 'Second Cell Block', 'Pump Station', 'Spore Garden', 'Drowned Cathedral', 'The Fence', 'Dead Forest', 'The Empty Village', 'Last Checkpoint', 'The Gate', 'Welcome Street', 'The Dining Hall', 'The Sleeping House', 'The Garden', 'The Last Door'];
-const FLOOR_BG = ['cell', 'cell', 'lab', 'vent', 'reactor', 'office', 'drain', 'block', 'pump', 'spore', 'church', 'fence', 'forest', 'village', 'road', 'gate', 'welcome', 'dining', 'sleep', 'garden', 'stairs'];
+const FLOOR_NAMES = ['Breakout', 'Cell Block', 'Laboratory', 'Ventilation', 'Reactor Core', "Warden's Office", 'Storm Drain', 'Second Cell Block', 'Pump Station', 'Spore Garden', 'Drowned Cathedral', 'The Fence', 'Dead Forest', 'The Empty Village', 'Last Checkpoint', 'The Gate', 'Welcome Street', 'The Dining Hall', 'The Sleeping House', 'The Garden', 'The Last Door', 'The Alarm Hall', 'The Recovery Wing', 'The Broadcast Tower', 'The Ledger Hall', 'The Core'];
+const FLOOR_BG = ['cell', 'cell', 'lab', 'vent', 'reactor', 'office', 'drain', 'block', 'pump', 'spore', 'church', 'fence', 'forest', 'village', 'road', 'gate', 'welcome', 'dining', 'sleep', 'garden', 'stairs', 'alarm', 'recovery', 'tower', 'ledger', 'core'];
+const ORDERS = 21;   /* World 5 (floors 21 to 25): Fal-125 gives one order in every fight. Each one is good for you AND bad for you. */
+const DIRECTIVES = {
+  line:{ n:'Stand in line', d:'Everybody hits 30% harder. You and them.' }, form:{ n:'Fill in the form', d:'All healing is halved. Your team hits 30% harder.' },
+  power:{ n:'Save power', d:'The Breach bar fills twice as fast. Enemies hit 15% harder.' }, calm:{ n:'Remain calm', d:'All single attacks go to the hero with the most health.' }, first:{ n:'First come, first served', d:'The first hero each round hits 60% harder, the last one 30% softer.' } };
 const LIGHT = 11;   /* World 3 (floors 11 to 15): a searchlight picks one hero every round */
 const HAVEN = 16;   /* World 4 (floors 16 to 20): tea heals everybody, but who does not attack gets Comfortable */
 const WET = 6;   /* from this floor on, the water rises every 3rd round */
-const FLOOR_HP = [.72, 1.15, 1.45, 1.75, 2.1, 2.4, 2.4, 2.5, 2.65, 2.8, 2.95, 3.05, 3.15, 3.25, 3.35, 3.45, 3.55, 3.65, 3.75, 3.85, 3.95];    /* how much health normal enemies have on each floor (bosses have their own number) */
-const FLOOR_ATK = [.85, 1.9, 2.5, 2.7, 3, 3.1, 3.2, 3.3, 3.4, 3.55, 3.7, 3.75, 3.85, 3.95, 4.05, 4.15, 4.2, 4.3, 4.4, 4.5, 4.6];   /* how hard enemies hit on each floor */
+const FLOOR_HP = [.72, 1.15, 1.45, 1.75, 2.1, 2.4, 2.4, 2.5, 2.65, 2.8, 2.95, 3.05, 3.15, 3.25, 3.35, 3.45, 3.55, 3.65, 3.75, 3.85, 3.95, 4.05, 4.15, 4.25, 4.35, 4.45];    /* how much health normal enemies have on each floor (bosses have their own number) */
+const FLOOR_ATK = [.85, 1.9, 2.5, 2.7, 3, 3.1, 3.2, 3.3, 3.4, 3.55, 3.7, 3.75, 3.85, 3.95, 4.05, 4.15, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5, 5.1];   /* how hard enemies hit on each floor */
 const BOSS_HP = 1.35, BOSS_ATK = 1.2;
-if (typeof module !== 'undefined') module.exports = { TYPES, SWAP, typesOf, typeOf, beats, typeHit, HEROES, ORDER, START, WET, LIGHT, HAVEN, MOVES, SIGNS, FOES, PAGES, DIFF, FLOOR_NAMES, FLOOR_BG, FLOOR_HP, FLOOR_ATK, BOSS_HP, BOSS_ATK };
+if (typeof module !== 'undefined') module.exports = { TYPES, SWAP, typesOf, typeOf, beats, typeHit, HEROES, ORDER, START, WET, LIGHT, HAVEN, ORDERS, DIRECTIVES, MOVES, SIGNS, FOES, PAGES, DIFF, FLOOR_NAMES, FLOOR_BG, FLOOR_HP, FLOOR_ATK, BOSS_HP, BOSS_ATK };

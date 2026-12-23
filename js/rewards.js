@@ -18,7 +18,7 @@ function dropPerk(k) { const p = { ...perk() }; if (k === 'fusion') { const f = 
 /* another world began: everything special is over */
 function worldEnds(st) {
   if (S.free || !st || st.end || perk().w == null || perk().w === worldOf(S.step)) return false;
-  const l = Object.keys(SPECIALS).filter(hasPerk), txt = l.map(k => `<li><b>${SPECIALS[k].n}:</b> ${{ contract:`${perkText(k)} shakes everybody's hand and goes a different way.`, fusion:`${perk().fusion.map(x => HEROES[x].name).join(' and ')} are two again. Both feel a bit strange about it.`, pet:`${perkText(k)} is free. It looks back once.`, over:`${perkText(k)} hands in the badge and sleeps for a day.`, type:`The other blood is gone.`, battery:'The reactor cell is empty.', curse:'The page turns to ash.' }[k]}</li>`).join(''); if (perk().fusion) dropPerk('fusion'); setPerk(null); save(); if (!l.length) return false;
+  const l = Object.keys(SPECIALS).filter(hasPerk), txt = l.map(k => `<li><b>${SPECIALS[k].n}:</b> ${{ contract:`${perkText(k)} shakes everybody's hand and goes a different way.`, fusion:`${(perk().fusion || []).map(x => HEROES[x].name).join(' and ')} are two again. Both feel a bit strange about it.`, pet:`${perkText(k)} is free. It looks back once.`, over:`${perkText(k)} hands in the badge and sleeps for a day.`, type:`The other blood is gone.`, battery:'The reactor cell is empty.', curse:'The page turns to ash.' }[k]}</li>`).join(''); if (perk().fusion) dropPerk('fusion'); setPerk(null); save(); if (!l.length) return false;
   mode('fork'); B = null; sheet(`<h2>A new world</h2><p>Your special rewards only lasted until here.</p><ul class="got one">${txt}</ul><button class="btn main" id="ok">Go on</button>`, { ok:play }); return true;
 }
 
