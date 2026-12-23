@@ -1,10 +1,10 @@
-/* FAL125 REMAKE: the whole story in order. Each step is a scene, a fight, a join (a new hero) or a
+/* FAL125 REMAKE: the whole story in order. Each step is a scene, a fight, a join (a new entity) or a
    fork (the two extra fights of a floor: 0 = the hard one, 1 = the easy one with rest = everybody heals almost completely).
    From floor 1 on, the fights before the boss are not played in a row: you find them by walking through the floor (js/maps.js).
    scene lines:  'Narration'   or   ['Who', 'What they say', face]     tags inside a line: {flash} {shake} {dark}
    cast = who stands on the screen, left to right. fuja_h and radiant_h are the human ones. */
 const NAMES = { fuja:'Fuja', fuja_h:'Fuja', radiant:'Radiant', radiant_h:'Radiant', eyianix:'Eyianix', bearer:'Bearer', colonel:'The Colonel', intercom:'Intercom', warden:'The Warden',
-  kennel:'Kennel Master', matron:'Mirror Matron', choir:'Static Choir', foreman:'Reactor Foreman', snavo:'Snavo', stranger:'???', sna:'Sna', ratking:'The Rat King', sludgemother:'Sludge Mother', eelqueen:'Voltaic Queen', mothermold:'Mother Mold', drownedking:'The Drowned King', houndmaster:'The Houndmaster', sharded:'The Sharded Man', warden2:'What Wears the Warden', foreman2:'The Last Checkpoint', gatekeeper:'The Gatekeeper', greeter:'The Greeter', cook:'The Cook', nightnurse:'Sister Goodnight', gardener:'The Gardener', thehost:'The Host', neighbor:'Friendly Neighbor', recoverychief:'The Recovery Chief', protozero:'Prototype Zero', announcer:'The Announcer', accountant:'The Accountant', fal125:'FAL-125', guard:'Guard' };
+  kennel:'Kennel Master', matron:'Mirror Matron', choir:'Static Choir', foreman:'Reactor Foreman', snavo:'Snavo', stranger:'???', sna:'Sna', ratking:'The Rat King', sludgemother:'Sludge Mother', eelqueen:'Voltaic Queen', mothermold:'Mother Mold', drownedking:'The Drowned King', houndmaster:'The Houndmaster', sharded:'The Sharded Man', warden2:'What Wears the Warden', foreman2:'The Last Checkpoint', gatekeeper:'The Gatekeeper', greeter:'The Greeter', cook:'The Cook', nightnurse:'Sister Goodnight', gardener:'The Gardener', thehost:'The Host', neighbor:'Friendly Neighbor', recoverychief:'The Recovery Chief', protozero:'Prototype Zero', announcer:'The Announcer', accountant:'The Accountant', fal125:'FAL-125', serpentine:'Serpentine', deaconhale:'Deacon Hale', marigold:'Sister Marigold', hallwalker:'The Hallwalker', thedreamer:'The Dreamer', shepherd:'The Shepherd', guard:'Guard' };
 
 const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bearer', Fh = 'fuja_h', Rh = 'radiant_h'; return [
   /* ================= PROLOGUE ================= */
@@ -112,7 +112,7 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     [F, 'Stay behind me. I take the front.'],
     [E, 'That camera just blinked at me. It already knows what we are going to do. So do I.'],
     [B, 'The nine can hear other doors opening. We are not the only ones out.'] ] },
-  { fight:['husk', 'drone', 'husk'], floor:1, tips:['Look at the type under each enemy. A green arrow means your chosen hero is strong against it: 30% more damage. Demons beat Humans.'] },
+  { fight:['husk', 'drone', 'husk'], floor:1, tips:['Look at the type under each enemy. A green arrow means your chosen entity is strong against it: 30% more damage. Demons beat Humans.'] },
   { floor:1, fork:[
     { n:'The guard post', d:'More guards. They have not slept.', fight:['hound', 'riot', 'spotter', 'drone'], pages:2, bg:'cell' },
     { n:'The canteen', d:'Smells like soup. Only a few things are in here.', fight:['husk', 'hound'], rest:1, bg:'canteen' } ] },
@@ -177,7 +177,7 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     [F, 'Funny. Radiant and I wrote that line. It was supposed to mean something else.'],
     ['warden', 'Then you know the rule. We do not kill what we can keep.{shake}'],
     ['warden', 'I CAN KEEP YOU.{flash}'] ] },
-  { fight:['warden'], floor:5, boss:1, tips:['The Warden locks heroes up. Break his red attack, or let Fuja swallow it.'] },
+  { fight:['warden'], floor:5, boss:1, tips:['The Warden locks entities up. Break his red attack, or let Fuja swallow it.'] },
   { scene:'The way down', bg:'office', cast:[F, R, E, B], lines:[
     'The red eye goes dark. The keys fall out of his coat. There are far more than forty.',
     [R, 'We built forty cells.'],
@@ -275,7 +275,7 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     ['drownedking', 'Because the voice said please. "Please return to your cell." Nobody had ever said please to me before.'],
     'Radiant says nothing. It was his voice.',
     ['drownedking', 'If I could not leave, nobody leaves.{shake}'] ] },
-  { fight:['drownedking'], floor:10, boss:1, tips:['He drags heroes under and tangles them. Fuja and Sna can take those attacks for the others.'] },
+  { fight:['drownedking'], floor:10, boss:1, tips:['He drags entities under and tangles them. Fuja and Sna can take those attacks for the others.'] },
   { scene:'The ladder', bg:'church', cast:[R, F, E, 'snavo'], lines:[
     'The king sinks. The crown stays on the water a little longer than he does.',
     [E, 'He saw the ladder every day. He just never saw himself climbing it. I checked.'],
@@ -294,7 +294,7 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     [R, 'We chose this place because no road could see it. I was proud of that.'],
     [F, 'There was one fence on our plans. I count four.'],
     'Then a light comes on. It moves over the grass, slowly, like a finger over a page, and it stops on one of you.{flash}'] },
-  { fight:['houndpup', 'floodlight', 'houndpup'], floor:11, tips:['The searchlight picks one hero every round. All single attacks go to that hero, but in the light that hero also hits 30% harder.'] },
+  { fight:['houndpup', 'floodlight', 'houndpup'], floor:11, tips:['The searchlight picks one entity every round. All single attacks go to that entity, but in the light that entity also hits 30% harder.'] },
   { floor:11, fork:[
     { n:'The dog run', d:'Long grass. It moves, and there is no wind.', fight:['houndpup', 'hound', 'signalcrow', 'houndpup'], pages:2, bg:'fence' },
     { n:'The guard cabin', d:'A warm window. A radio is playing.', fight:['strayround', 'houndpup'], rest:1, bg:'house' } ] },
@@ -339,7 +339,7 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     ['warden2', 'You killed a Warden. There is always a Warden. It was on my list this morning.'],
     [R, 'Whose list?'],
     ['warden2', 'It has a black seal on it. I do not ask. You should have taught yourselves that.'] ] },
-  { fight:['warden2', 'nullsoldier'], floor:13, boss:1, tips:['He locks heroes up, just like the first one. Break his red attack.'] },
+  { fight:['warden2', 'nullsoldier'], floor:13, boss:1, tips:['He locks entities up, just like the first one. Break his red attack.'] },
   { scene:'Last Checkpoint', bg:'road', cast:['snavo', E, 'sna'], lines:[
     'A road. A real road, with a line in the middle. It goes straight to a building that is all lights and guns.',
     ['sna', 'I take the front.'],
@@ -390,7 +390,7 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     'All along the street, windows open. People wave. They all wave with the left hand.',
     [B, 'The nine have gone quiet. All of them. They only ever did that in the cell.'],
     ['greeter', 'You must be so tired. Sit down! There is tea. There is always tea.'] ] },
-  { fight:['neighbor', 'volunteer', 'neighbor'], floor:16, tips:['Every round there is tea: it heals your whole team a little. But a hero who does not attack gets Comfortable. At 3, he is too comfortable to move!'] },
+  { fight:['neighbor', 'volunteer', 'neighbor'], floor:16, tips:['Every round there is tea: it heals your whole team a little. But an entity who does not attack gets Comfortable. At 3, he is too comfortable to move!'] },
   { floor:16, fork:[
     { n:'The parade', d:'A parade, just for you. It does not stop when you ask.', fight:['wagon', 'counselor', 'neighbor', 'songbird'], pages:2, bg:'welcome' },
     { n:'The tea room', d:'Two people have kept a table for you. For eleven years.', fight:['volunteer', 'nicelamp'], rest:1, bg:'house' } ] },
@@ -416,7 +416,7 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     ['cook', 'Everybody who wanted to stay.'],
     [B, 'The nine are not quiet any more. They are SCREAMING.'],
     [F, 'Good. So am I.'] ] },
-  { fight:['returned', 'cook'], floor:17, boss:1, tips:['DINNER IS SERVED locks a hero up. Break it, or let a tank take it.'] },
+  { fight:['returned', 'cook'], floor:17, boss:1, tips:['DINNER IS SERVED locks an entity up. Break it, or let a tank take it.'] },
   { scene:'The Sleeping House', bg:'sleep', cast:[E, R, 'sna'], lines:[
     'A hall with a hundred beds. In every bed somebody is sleeping, and all of them breathe in at the same time.',
     [R, 'The lamps. Look at the lamps. Same fittings, same hum, same line as the cell block. I would know that hum anywhere.'],
@@ -548,7 +548,7 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     ['accountant', 'Then it goes on the list. The list goes up. There is a black seal on it, and then it is not my problem any more.'],
     [R, 'Who is at the top? Who puts the seal on it?'],
     ['accountant', 'My dear Director. If I knew that, there would be a book about me too.'] ] },
-  { fight:['vanguard', 'accountant'], floor:24, boss:1, tips:['When he counts Interest, his next hit is stronger. FINAL NOTICE locks a hero up.'] },
+  { fight:['vanguard', 'accountant'], floor:24, boss:1, tips:['When he counts Interest, his next hit is stronger. FINAL NOTICE locks an entity up.'] },
   { scene:'The Core', bg:'core', cast:[F, R, E, B], lines:[
     'The deepest room of the building. No guards. No doors behind you. In the middle hangs something made of locks and lamps and speakers, and it is breathing.',
     [B, 'The nine say: it is afraid.'],
@@ -563,7 +563,7 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     ['fal125', 'You do not know what follows you. I was never the thing you should have been afraid of.'],
     [F, 'We do not kill what we can keep. You learned that from us.{shake}'],
     [F, 'It was the wrong rule.'] ] },
-  { fight:['fal125'], floor:25, boss:1, tips:['This is Fal-125 itself. It locks heroes up, again and again. Tanks can take that for the others.'] },
+  { fight:['fal125'], floor:25, boss:1, tips:['This is Fal-125 itself. It locks entities up, again and again. Tanks can take that for the others.'] },
   { scene:'Every lock', bg:'core', cast:[F, R, E, B], lines:[
     'Fal-125 reaches for them one last time, with every lock in the building. And every lock fails.',
     [R, 'I am sorry. We made you to hold a door shut, and then we left you alone with it.'],
@@ -575,6 +575,129 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     [E, 'Now we go outside. The real one. I can see it. It is raining.'],
     'END OF THE FAL-125 SAGA{dark}',
     'And in the dark, under the noise of the rain, a small second signal goes on, asking for help.'] },
+
+  /* ================= WORLD 6: SOMETHING ISN'T RIGHT (the start of the Cult saga). Many lines come from the author's first game. ================= */
+  { scene:'Pleasant Hollow', chapter:"World 6: Something Isn't Right", bg:'hollow', cast:[F, R, E, 'deaconhale'], lines:[
+    'Rain. Mud. Real rain. For two days nobody complains about it. Then you follow the small signal.',
+    'It leads off the map, to a road that was never drawn. There is a sign at the end of it: "WELCOME TO PLEASANT HOLLOW."',
+    'Behind the sign, the rain stops. In a straight line.',
+    ['deaconhale', 'Friends! Come in, come in. We have been expecting you.'],
+    [R, 'Nobody knew that we were coming.'],
+    ['deaconhale', 'You must be so tired of running. Nobody runs here. Stay for supper. Stay for the service. Stay.'],
+    [E, 'Every one of them has already decided that we are staying. I can watch them deciding.'],
+    [F, 'We did this already, Radiant. The nice street. The nice people.'],
+    [R, 'That was us. That was our building. This is not our building.'] ] },
+  { scene:'A trail of sand', bg:'hollow', cast:['serpentine', B, R], lines:[
+    'A trail of fine sand runs along the fence. At the end of it, somebody is asleep, standing up. She is humming. It is the signal.',
+    [B, 'The nine know that song. They will not say from where.'],
+    ['serpentine', '...Hm? Oh. You are real. The last ones were not.'],
+    [R, 'You called for help.'],
+    ['serpentine', 'Did I? I was asleep. I am Serpentine. I walked in here through a dream, and I cannot find the way back out of it.'],
+    'For one second, her outline flickers. Like a bad picture.',
+    [R, 'What was that?'],
+    ['serpentine', 'Nothing. It is nothing.'] ] },
+  { join:'serpentine' },
+  { fight:['parishioner', 'usher', 'singer'], floor:26, tips:['Everybody smiles here. When an enemy SMILES, you cannot see what it plans. Hit it: that hit does 50% more, and the smile breaks.'] },
+  { floor:26, fork:[
+    { n:'The church hall', d:'Folding chairs, a buffet, and far too many people.', fight:['usher', 'singer', 'parishioner', 'singer'], pages:2, bg:'pews' },
+    { n:'The swings', d:'One of them is moving. There is no wind.', fight:['parishioner', 'singer'], rest:1, bg:'hollow' } ] },
+  { scene:'Deacon Hale', bg:'hollow', cast:[F, 'serpentine', 'deaconhale'], lines:[
+    'Seven houses, and all seven are the same house. In front of the church stands the Deacon, with both arms open.',
+    ['deaconhale', 'The community has been looking for people like you.'],
+    [F, 'How? Who told you about us?'],
+    ['deaconhale', 'Nobody ever asks that. That is what I like so much about our guests.'],
+    ['serpentine', 'He asked me the same thing. I think I said yes. I was asleep.'],
+    ['deaconhale', 'Confess now, friends. It goes easier than if I have to ask twice.'] ] },
+  { fight:['parishioner', 'deaconhale'], floor:26, boss:1, tips:['When only the Deacon is left, he smiles every second round. Save a strong move for that round.'] },
+
+  { scene:'The Open House', bg:'openhouse', cast:[F, B, 'snavo'], lines:[
+    'Every window glows. The table is laid for exactly as many as you are. The chairs are still warm.',
+    'There is a name on every plate. Nobody remembers writing them.',
+    [B, 'They have set nine extra places. They asked the nine to join before they asked me.'],
+    [F, 'They keep bringing me food. I keep eating it. I do not like how pleased they are about that.'],
+    ['snavo', 'Look at the photos on the wall. Everybody is smiling, and nobody has a face.'] ] },
+  { fight:['usher', 'singer', 'dreamdoll'], floor:27 },
+  { floor:27, fork:[
+    { n:'The nursery', d:'A hundred dolls, all of them tucked in.', fight:['dreamdoll', 'dreamdoll', 'singer', 'usher'], pages:2, bg:'dorm' },
+    { n:'The back porch', d:'A rocking chair, lemonade, and a view of the other six houses.', fight:['parishioner', 'dreamdoll'], rest:1, bg:'hollow' } ] },
+  { scene:'Sister Marigold', bg:'openhouse', cast:[R, 'sna', 'marigold'], lines:[
+    ['marigold', 'Tea? You have all been here before, of course.'],
+    [R, 'We have never been in this kitchen.'],
+    ['marigold', 'You sat right there, dear. You said the same thing.'],
+    'The clock on the wall has no numbers. Her cup has a shadow. Nothing else in the kitchen has one.',
+    ['sna', 'I am going to stand in front of the door now.'],
+    ['marigold', 'What a good idea. Stay in front of it. Kneel, dears. It is so much kinder than falling.'] ] },
+  { fight:['dreamdoll', 'marigold'], floor:27, boss:1, tips:['STAY FOR DINNER locks one of you up. Break it, or let a tank take it.'] },
+
+  { scene:'The Yellow Halls', bg:'yellow', cast:[R, E, 'serpentine'], lines:[
+    'You walk out of the kitchen, through a door that was not there. The carpet is yellow, and damp, and it hums.',
+    [R, 'I have walked past this same door three times.'],
+    [E, 'I looked ahead. There is a hallway. After that there is a hallway.'],
+    ['serpentine', 'I know this one. This is where the dreams keep the parts they do not need.'],
+    'Serpentine stops in the middle of a step. Static. Then nothing happened.',
+    'Nothing happened.',
+    [E, '...Did somebody else see that?'] ] },
+  { fight:['wanderer', 'mannequin'], floor:28 },
+  { floor:28, fork:[
+    { n:'The empty pool', d:'Tiles, up to the horizon. No water. Somebody is swimming.', fight:['mannequin', 'wanderer', 'watchers', 'wanderer'], pages:2, bg:'pump' },
+    { n:'The waiting room', d:'Your number is next. It has been next for a while.', fight:['wanderer', 'glitchling'], rest:1, bg:'yellow' } ] },
+  { scene:'The Hallwalker', bg:'yellow', cast:[F, E, 'hallwalker'], lines:[
+    'It stands at the far end of the hallway. It is always at the far end.',
+    [F, 'It is not moving.'],
+    [E, 'It is not moving while we LOOK. Do not blink.'],
+    'You blink.{flash}',
+    ['hallwalker', 'I have walked this hall longer than you have been alive. I will walk it after.'],
+    [F, 'Then you can tell us where it ends.'],
+    ['hallwalker', '...Ends?'] ] },
+  { fight:['wanderer', 'hallwalker'], floor:28, boss:1, tips:['BEHIND YOU is one enormous hit. Break it, or give it to somebody who can take it.'] },
+
+  { scene:'The Dream Wing', bg:'dreamwing', cast:[R, F, 'serpentine'], lines:[
+    'The ceiling gets lower. Or you get higher. Pink clouds drift through a hospital corridor, and one of them has an eye.',
+    [R, 'There are stairs that go up into the floor.'],
+    [F, 'I am humming. Why am I humming? I do not know this song.'],
+    'You know the words.',
+    ['serpentine', 'Do not sleep here. Whatever you do. I sleep everywhere, and I would not sleep here.'],
+    'She says it twice, in exactly the same way. The second time, her mouth does not move.' ] },
+  { fight:['dreamdoll', 'watchers', 'glitchling'], floor:29 },
+  { floor:29, fork:[
+    { n:'The eye ward', d:'The walls look at you. They look tired.', fight:['watchers', 'watchers', 'glitchling', 'dreamdoll'], pages:2, bg:'dreamwing' },
+    { n:'The floating bed', d:'It is empty, and warm, and someone wrote "yours" on it.', fight:['dreamdoll', 'glitchling'], rest:1, bg:'sleep' } ] },
+  { scene:'The Dreamer', bg:'dreamwing', cast:[B, 'serpentine', 'thedreamer'], lines:[
+    'The Dreamer sleeps in the middle of the room. The room is dreaming around it.',
+    [B, 'The nine say: whisper.'],
+    ['serpentine', 'Somebody put it to sleep, and somebody keeps it asleep. This is not how you do it. This hurts.'],
+    [B, 'The nine say: you know a lot about this place.'],
+    ['serpentine', 'I know. I do not like it either.'],
+    ['thedreamer', 'Wake up. ...No? Then I suppose we are doing this the hard way.{shake}'] ] },
+  { fight:['glitchling', 'thedreamer'], floor:29, boss:1, tips:['It locks you up in your sleep. Break NIGHTMARE, and keep somebody who can heal awake.'] },
+
+  { scene:'The Congregation', bg:'pews', cast:[F, R, E, B], lines:[
+    'A hall with rows and rows of benches. On every bench they sit, all of them, and all of them look at the same wall.',
+    'The wall is a window, and the window is an eye.',
+    [E, 'I have a lot of eyes. I know when something is looking back.'],
+    [B, 'The nine have gone quiet again. This time they are not asleep. They are hiding.'],
+    'Somebody reads out a list of names. It is a list of you. Then the list starts again, from the same word.',
+    [F, 'We are not staying.'],
+    'The whole hall says it together, very friendly: "Everybody says that."' ] },
+  { fight:['mannequin', 'singer', 'usher'], floor:30 },
+  { scene:'The Shepherd', bg:'pews', cast:[R, 'serpentine', 'shepherd'], lines:[
+    'It stands up from the first row, with an open book, and a face like a kind person.',
+    ['shepherd', 'Every flock strays. I always bring them home.'],
+    [R, 'We are not your flock.'],
+    ['shepherd', 'You think you have arrived somewhere. The Order is not a place. It is an invitation. She understood that.'],
+    ['serpentine', 'I did not. I never... Radiant, I do not remember coming here. I only remember already being here.'],
+    ['shepherd', 'You see? She sleeps so well.{shake}'] ] },
+  { fight:['shepherd'], floor:30, boss:1, tips:['The Shepherd smiles every second round. At half health the sermon starts again, and then it gets worse.'] },
+  { scene:'Still open', bg:'pews', cast:[F, R, E, 'serpentine'], lines:[
+    'The Shepherd comes apart like a bad signal. The book falls on the floor. All the pages are empty.',
+    'The Congregation turns around. All of them, at once. They look at something behind you.{flash}',
+    'There is a line in the air, above the door. Like a crack in a window. It is as tall as the hall.',
+    [R, 'That is not a crack. I mean, it is. I have a notebook with that exact line on page one. It was above a dry lake, and it was as long as my arm.'],
+    [F, 'Still open.'],
+    [E, 'It was behind us the whole time. I looked at everything. I never looked back.'],
+    ['serpentine', 'There is a door in it. I have a key for that door. Why do I have a key for that door?'],
+    'She is standing very still. Her outline does not flicker any more. That is somehow worse.',
+    'And behind the line, somebody has left the light on, and the table is laid, and a banner says: WELCOME HOME.{dark}'] },
   { end:1 }
 ]; })();
 const joinAt = k => STEPS.findIndex(s => s.join === k);
@@ -609,7 +732,12 @@ const CHAPTERS = [
   { w:5, n:'The Recovery Wing', from:'The Recovery Wing', foe:'protozero', bg:'recovery' },
   { w:5, n:'The Broadcast Tower', from:'The Broadcast Tower', foe:'announcer', bg:'tower' },
   { w:5, n:'The Ledger Hall', from:'The Ledger Hall', foe:'accountant', bg:'ledger' },
-  { w:5, n:'The Core', from:'The Core', foe:'fal125', bg:'core' }
+  { w:5, n:'The Core', from:'The Core', foe:'fal125', bg:'core' },
+  { w:6, n:'Pleasant Hollow', from:'Pleasant Hollow', foe:'deaconhale', bg:'hollow' },
+  { w:6, n:'The Open House', from:'The Open House', foe:'marigold', bg:'openhouse' },
+  { w:6, n:'The Yellow Halls', from:'The Yellow Halls', foe:'hallwalker', bg:'yellow' },
+  { w:6, n:'The Dream Wing', from:'The Dream Wing', foe:'thedreamer', bg:'dreamwing' },
+  { w:6, n:'The Congregation', from:'The Congregation', foe:'shepherd', bg:'pews' }
 ];
 CHAPTERS.forEach(c => { c.at = STEPS.findIndex(s => s.scene === c.from); });
 if (typeof module !== 'undefined') module.exports = { STEPS, CHAPTERS, joinAt };

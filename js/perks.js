@@ -3,10 +3,10 @@ if (typeof module !== 'undefined') Object.assign(globalThis, require('./data.js'
 
 const SPECIALS = {
   contract:{ n:'Recruitment contract', d:'Somebody signs up for the rest of this world, as an extra FIFTH fighter. You choose who.' },
-  fusion:  { n:'Fusion', d:'Two heroes become one, for the rest of this world. One gives the head, the other gives the colours. Every move is both of their moves in one.' },
+  fusion:  { n:'Fusion', d:'Two entities become one, for the rest of this world. One gives the head, the other gives the colours. Every move is both of their moves in one.' },
   pet:     { n:'Containment cage', d:'"We do not kill what we can keep." Keep one enemy from the last fight. It fights for you after every round, for the rest of this world.' },
-  over:    { n:'Overtime badge', d:'One hero may move TWICE every round, for the rest of this world.' },
-  type:    { n:'Other blood', d:'Give one hero a different type, for the rest of this world.' },
+  over:    { n:'Overtime badge', d:'One entity may move TWICE every round, for the rest of this world.' },
+  type:    { n:'Other blood', d:'Give one entity a different type, for the rest of this world.' },
   battery: { n:'Stolen reactor cell', d:'Every fight starts with a full Breach bar, for the rest of this world.' },
   curse:   { n:'Page with a black seal', d:'Everybody hits 40% harder. But every enemy hits 20% harder too. For the rest of this world.' }
 };

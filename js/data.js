@@ -151,10 +151,36 @@ const HEROES = {
     meter:'Size', max:6,
     how:'Grows every time you hit him, remembers every hit, and gives all of it back.',
     passive:'Every hit on him gives 1 Size. Each Size makes him take 6% less damage. He saves up the damage for Digital Death.',
-    moves:['cpulse', 'widening', 'ddeath'], ult:'exception' }
+    moves:['cpulse', 'widening', 'ddeath'], ult:'exception' },
+  /* ---- World 6 ---- */
+  serpentine: { type:'Cosmic', name:'Serpentine', id:'0022', role:'Healer', title:'Drop of Sand', color:'#e0d4a8', hp:112, atk:11, size:.96,
+    meter:'Sand', max:5,
+    how:'She sleeps, and her tongue grows, and she wakes up in a better dream. The longer she saves, the more she heals.',
+    passive:'Finds 1 Sand at the end of every round. Waking Dream uses all of it.',
+    moves:['hfang', 'nap', 'wdream'], ult:'dropsand' },
+  toon: { type:'Human', name:'Toon', id:'0126', role:'Damage', title:'Toon Force', color:'#a090d8', hp:100, atk:15, size:.98,
+    meter:null, max:0,
+    how:'He can do anything a cartoon can do. His four gags always come in the same order, so you can plan them.',
+    passive:'A cartoon never dies the first time: once per fight he is only flat, and pops back up.',
+    moves:['mallet', 'anvil', 'gag'], ult:'cartoon' },
+  limit: { type:'Hybrid', name:'Limit', id:'0127', role:'Tank', title:'Genetic Limit', color:'#e0485a', hp:155, atk:12, size:1.02,
+    meter:'Limits', max:5,
+    how:'He pushes a friend past the limit. It hurts a little. He always says sorry.',
+    passive:'Every push gives 1 Limit. Each Limit makes him hit 6% harder and take 5% less damage.',
+    moves:['rslam', 'pushl', 'mixg'], ult:'nolimits' },
+  gloom: { type:'Human', name:'Gloom', id:'0117', role:'Damage', title:'Nevidian Psycho', color:'#d890c8', hp:100, atk:16, size:1,
+    meter:null, max:0,
+    how:'An experimental soldier. Too fast, too strong, and only calm next to Ano or Lycion.',
+    passive:'Alone he picks a different enemy 1 time out of 4. With Ano or Lycion standing next to him he listens, and hits 15% harder.',
+    moves:['qstrike', 'hblow', 'leap'], ult:'program' },
+  lycion: { type:'Demon', name:'Lycion', id:'0119', role:'Tank', title:'RAGE', color:'#ff5a9a', hp:148, atk:12, size:1,
+    meter:'Rage', max:6,
+    how:'The mask does not hide the rage. It holds it in. Every hit fills it, and then the mask comes off.',
+    passive:'Every hit on Lycion gives 1 Rage. Without the mask Lycion hits 50% harder and bites back at every attacker, and loses 2 Rage per round. At 0 the mask goes back on.',
+    moves:['lcover', 'maul', 'maskoff'], ult:'ragefull' }
 };
 /* from the front of the team to the back */
-const ORDER = ['fuja', 'sna', 'stitchheart', 'vor', 'glitch', 'dollion', 'goodbye', 'weepingangel', 'caspic', 'redwalker', 'snavo', 'bearer', 'wugang', 'chaser', 'tulu', 'renku', 'gutter', 'demure', 'claire', 'cloak', 'marrowline', 'soundemon', 'radiant', 'copyright', 'ano', 'sevalio', 'punchline', 'hush', 'lovesick', 'eyianix'], START = ['fuja', 'bearer', 'radiant', 'eyianix'];
+const ORDER = ['fuja', 'limit', 'lycion', 'sna', 'stitchheart', 'vor', 'glitch', 'dollion', 'goodbye', 'weepingangel', 'caspic', 'redwalker', 'snavo', 'bearer', 'wugang', 'chaser', 'tulu', 'renku', 'gutter', 'demure', 'claire', 'cloak', 'marrowline', 'gloom', 'toon', 'soundemon', 'radiant', 'copyright', 'ano', 'sevalio', 'punchline', 'hush', 'lovesick', 'serpentine', 'eyianix'], START = ['fuja', 'bearer', 'radiant', 'eyianix'];
 
 /* target: enemy, ally, self, all */
 const MOVES = {
@@ -261,6 +287,26 @@ const MOVES = {
   everything:{ n:'Everything Comes Out', a:'throw', ult:1, target:'all', d:'Six weapons at once, and his Weapons are full.' },
   fullbarrel:{ n:'Full Barrel', a:'wave', ult:1, target:'all', d:'The biggest shot he has. Double on a Red X. His Powder is full afterwards.' },
   exception:{ n:'Fatal Exception', a:'wave', ult:1, target:'all', d:'Everything he saved, and a lot more, to every enemy.' },
+  hfang:    { n:'Hooked Fang', a:'hit', target:'enemy', d:'A fang from the worst nightmare. Marks the enemy, and gives 1 Sand.' },
+  nap:      { n:'A Little Nap', a:'glow', target:'self', cd:2, d:'She sleeps for a moment: +3 Sand, and she heals 20%.' },
+  wdream:   { n:'Waking Dream', a:'glow', target:'ally', d:'Heals a friend 12%, and 8% more for every Sand. Removes everything bad. Uses all Sand.' },
+  dropsand: { n:'Drop of Sand', a:'glow', ult:1, target:'all', d:'The whole dream shifts. Everybody heals 35%, every enemy gets Weak, and her Sand is full.' },
+  mallet:   { n:'Giant Mallet', a:'hit', target:'enemy', d:'Bonk. The enemy sees stars and gets Weak.' },
+  anvil:    { n:'Anvil Drop', a:'throw', target:'enemy', cd:2, d:'An anvil from very high up. Strong hit, and the enemy is Marked.' },
+  gag:      { n:'Toon Gag', a:'throw', target:'enemy', d:'Banana: everybody Weak. Bomb: hits everybody. Painted tunnel: the enemy loses its turn. Accordion: one very strong hit. Then again.' },
+  cartoon:  { n:'The Whole Cartoon', a:'wave', ult:1, target:'all', d:'All four gags at once, on every enemy.' },
+  rslam:    { n:'Raw Slam', a:'hit', target:'enemy', d:'Hits, and all single attacks go to him this round.' },
+  pushl:    { n:'Push the Limit', a:'glow', target:'ally', d:'The next move of a friend hits 60% harder. It costs that friend 6% health. +1 Limit.' },
+  mixg:     { n:'Mix Genes', a:'glow', target:'ally', cd:2, d:'He and a friend become a bit of each other: both heal 16% and get 14 armor.' },
+  nolimits: { n:'No Limits', a:'wave', ult:1, target:'all', d:'Hits every enemy. Then every friend is pushed, for free, and his Limits are full.' },
+  qstrike:  { n:'Quick Strike', a:'hit', target:'enemy', d:'Two hits, faster than you can see.' },
+  hblow:    { n:'Head Blow', a:'hit', target:'enemy', cd:2, d:'One heavy hit to the head. A normal enemy left below 25% health falls at once.' },
+  leap:     { n:'Leap', a:'glow', target:'self', cd:3, d:'He jumps so high that nothing can hit him this round. Next round he lands on the most hurt enemy.' },
+  program:  { n:'The Full Program', a:'hit', ult:1, target:'all', d:'Eight blows. Nobody told him to stop at seven.' },
+  lcover:   { n:'Cover', a:'glow', target:'self', d:'All single attacks go to Lycion this round, and do 25% less. Each one gives Rage.' },
+  maul:     { n:'Maul', a:'hit', target:'enemy', d:'Claws, and +1 Rage. Without the mask it also drinks health.' },
+  maskoff:  { n:'Mask Off', a:'wave', target:'all', need:3, d:'Needs 3 Rage. The mask comes off: hits every enemy, and Lycion stays like that until the Rage is gone.' },
+  ragefull: { n:'RAGE', a:'wave', ult:1, target:'all', d:'Everything it was holding in. Huge damage to every enemy, Rage is full, and the mask is off.' },
   moon:     { n:'Blood Moon', a:'wave', ult:1, target:'all', d:'Every enemy bleeds, and his Blood is full.' },
   twohearts:{ n:'Heart of the Room', a:'glow', ult:1, target:'all', d:'Everybody shares one heart: all friends heal 30%, and every Heartbeat wakes up.' },
   totalcancel:{ n:'Total Cancel', a:'wave', ult:1, target:'all', d:'Every enemy loses its turn (bosses do half damage). Everything bad on your team is gone, and his Disks are full.' },
@@ -282,7 +328,7 @@ const MOVES = {
 };
 
 /* What the little signs on a fighter mean */
-/* the shared attack of two heroes with a bond. Once in every fight, it takes the turn of both. */
+/* the shared attack of two entities with a bond. Once in every fight, it takes the turn of both. */
 MOVES.bond = { n:'Together', target:'enemy', d:'Both hit one enemy, using both turns. A Tank gives both armor, a Healer heals everybody, Damage hits harder.' };
 
 const SIGNS = {
@@ -302,8 +348,8 @@ const SIGNS = {
   blur:  ['Weak', 'Its next attack does half damage.'],
   taken: ['Taken over', 'Attacks its own side this round.'],
   sin:   ['Sin', 'Wugang hits harder for every Sin.'],
-  dare:  ['Here!', 'Single attacks all go to this hero this round.'],
-  lit:   ['In the light', 'Single attacks all go to this hero. In return this hero hits 30% harder.'],
+  dare:  ['Here!', 'Single attacks all go to this entity this round.'],
+  lit:   ['In the light', 'Single attacks all go to this entity. In return this entity hits 30% harder.'],
   still: ['Safe', 'Nothing can hurt this friend this round.'],
   tie:   ['Tied', 'Stitchheart takes half of the damage.'],
   veil:  ['Under her wings', 'Weeping Angel takes the next hit.'],
@@ -311,7 +357,10 @@ const SIGNS = {
   xmark: ['Red X', 'City Block hits it twice as hard.'],
   forgot:['Confused', 'Its attack goes to Goodbye.'],
   prime: ['Energy', 'Explodes with Kinetic Blast. Grows every round.'],
-  comfy: ['Comfortable', 'Attack somebody to wake up. At 3, this hero is too comfortable to move.'],
+  comfy: ['Comfortable', 'Attack somebody to wake up. At 3, this entity is too comfortable to move.'],
+  smile: ['Smiling', 'You cannot see what it plans. Your next hit on it does +50% and breaks the smile. If nobody hits it, it hits 30% harder.'],
+  push:  ['Pushed', 'The next move hits 60% harder.'],
+  mask:  ['No mask', 'Hits 50% harder and bites back. Loses 2 Rage every round.'],
   grip:  ['Held', 'Can only hit Sna this round, for half damage.']
 };
 
@@ -415,7 +464,26 @@ const FOES = {
   fal125:{ type:'Virtual', name:'FAL-125', boss:1, hp:980, atk:11.5, size:1.6,
     moves:[{ n:'Please return', hit:1.3, put:'lock', fx:'zap' }, { n:'Lockdown', hit:.6, who:'all', put:'tangle', fx:'zap' }, { n:'Sends help', call:'restrainer' }, { n:'KEEP YOU SAFE', charge:.09, hit:1.15, who:'all', fx:'burst' }],
     half:{ say:'FAL-125: "I only wanted to keep you from them. You do not know what follows you."',
-      moves:[{ n:'EVERY LOCK AT ONCE', charge:.09, hit:1.25, who:'all', fx:'burst' }, { n:'Stay', hit:1.15, who:'two', put:'tangle', fx:'zap' }, { n:'Stay', hit:1.6, put:'lock', fx:'zap' }, { n:'I am sorry', heal:.2 }] } }
+      moves:[{ n:'EVERY LOCK AT ONCE', charge:.09, hit:1.25, who:'all', fx:'burst' }, { n:'Stay', hit:1.15, who:'two', put:'tangle', fx:'zap' }, { n:'Stay', hit:1.6, put:'lock', fx:'zap' }, { n:'I am sorry', heal:.2 }] } },
+
+  /* ---- World 6: Something Isn't Right. Everyone is so friendly here. ---- */
+  parishioner:{ type:'Human', name:'Friendly Parishioner', hp:80, atk:10, size:.94, moves:[{ n:'A warm pamphlet', hit:1.1, fx:'claw' }, { n:'A second pamphlet', hit:1.2, fx:'claw' }, { n:'You look wonderful', heal:.18 }] },
+  usher:{ type:'Human', name:'Smiling Usher', hp:112, atk:11, size:1, moves:[{ n:'Right this way', hit:1.2, fx:'bash' }, { n:'Shows you your seat', squad:'guard' }] },
+  singer:{ type:'Angel', name:'Choir Singer', hp:66, atk:9, size:.9, moves:[{ n:'One long note', hit:.5, who:'all', fx:'sound' }, { n:'Hums', hit:1, put:'mark', fx:'sound' }] },
+  mannequin:{ type:'Anomaly', name:'Congregant Mannequin', hp:112, atk:13, size:1.02, moves:[{ n:'Stands perfectly still', wait:1 }, { n:'BEHIND YOU', charge:.22, hit:1.9, fx:'bash' }] },
+  wanderer:{ type:'Anomaly', name:'Hallway Wanderer', hp:92, atk:12, size:1.06, moves:[{ n:'Follows you', hit:1.05, put:'mark', fx:'eye' }, { n:'Stands very close', hit:1.3, fx:'claw' }] },
+  watchers:{ type:'Cosmic', name:'Watcher Cluster', hp:76, atk:10, size:.92, float:1, moves:[{ n:'Stares', hit:1.15, fx:'eye' }, { n:'Everybody looks at you', hit:.45, who:'all', put:'mark', fx:'eye' }] },
+  dreamdoll:{ type:'Hybrid', name:'Dream Doll', hp:94, atk:11, size:.94, moves:[{ n:'Tucks you in', hit:1.1, put:'tangle', fx:'claw' }, { n:'LULLABY', charge:.2, hit:.9, put:'lock', fx:'spore' }] },
+  glitchling:{ type:'Virtual', name:'Glitchling', hp:86, atk:12, size:.9, moves:[{ n:'Skips a frame', hit:1.35, fx:'zap' }, { n:'Lands twice', hit:.8, who:'two', fx:'zap' }, { n:'Rewinds', heal:.25 }] },
+
+  deaconhale:{ type:'Human', name:'Deacon Hale', boss:1, hp:570, atk:10.5, size:1.36, moves:[{ n:'Firm handshake', hit:1.25, put:'tangle', fx:'claw' }, { n:'THE SERMON', charge:.1, hit:1, who:'all', fx:'sound' }, { n:'Will not let go', hit:1.35, fx:'claw' }, { n:'Welcome, friends!', call:'parishioner' }] },
+  marigold:{ type:'Human', name:'Sister Marigold', boss:1, hp:700, atk:11, size:1.34, moves:[{ n:'Pours the tea', hit:.45, who:'all', put:'mark', fx:'spore' }, { n:'Say cheese!', hit:.75, who:'all', fx:'burst' }, { n:'STAY FOR DINNER', charge:.1, hit:1.75, put:'lock', fx:'bash' }, { n:'You look better already', heal:.22 }] },
+  hallwalker:{ type:'Anomaly', name:'The Hallwalker', boss:1, hp:700, atk:11.5, size:1.46, moves:[{ n:'The hallway gets longer', hit:.5, who:'all', put:'tangle', fx:'eye' }, { n:'BEHIND YOU', charge:.1, hit:1.9, fx:'bash' }, { n:'Stops, and waits', self:'mirror' }] },
+  thedreamer:{ type:'Cosmic', name:'The Dreamer', boss:1, hp:740, atk:11, size:1.42, moves:[{ n:'Wakes up wrong', hit:1.3, drain:.5, fx:'claw' }, { n:'You fall asleep', hit:.7, put:'lock', fx:'spore' }, { n:'NIGHTMARE', charge:.1, hit:1.15, who:'all', put:'mark', fx:'eye' }] },
+  shepherd:{ type:'Angel', name:'The Shepherd', boss:1, hp:1000, atk:11.5, size:1.56,
+    moves:[{ n:'Everyone is welcome', hit:.5, who:'all', put:'mark', fx:'sound' }, { n:'Join us', hit:1.2, put:'lock', fx:'spore' }, { n:'Calls the flock', call:'watchers' }, { n:'EMBRACE', charge:.09, hit:1.8, fx:'bash' }],
+    half:{ say:'The Shepherd: "Amen. Amen. A men. A m e n. The sermon starts again from a better place."',
+      moves:[{ n:'THE WHOLE FLOCK SINGS', charge:.09, hit:1.25, who:'all', fx:'sound' }, { n:'Two arms, and two more', hit:1.1, who:'two', put:'tangle', fx:'claw' }, { n:'Skips, and begins again', heal:.2 }, { n:'I always bring them home', hit:1.5, put:'lock', fx:'bash' }] } }
 };
 
 /* PAGES FROM THE NOTEBOOK: pick 1 of 3 after a fight. who = whose move it changes (null = everyone) */
@@ -472,11 +540,16 @@ const PAGES = {
   gt1:{ who:'gutter', n:'Full pockets', d:'He starts every fight with 3 Weapons.' }, gt2:{ who:'gutter', n:'Sharp things only', d:'Take Out hits 30% harder.' },
   ml1:{ who:'marrowline', n:'Dry powder', d:'He starts every fight with 2 more Powder.' }, ml2:{ who:'marrowline', n:'Shrapnel', d:'City Block hits 30% harder.' },
   gl1:{ who:'glitch', n:'Corrupted save', d:'Digital Death gives back 40% more.' }, gl2:{ who:'glitch', n:'Already big', d:'He starts every fight with 3 Size.' },
+  sp1:{ who:'serpentine', n:'Deep sleeper', d:'She starts every fight with 3 Sand.' }, sp2:{ who:'serpentine', n:'Shared dream', d:'Waking Dream heals everybody else for 6% too.' },
+  tn1:{ who:'toon', n:'Bigger mallet', d:'Giant Mallet and Anvil Drop hit 25% harder.' }, tn2:{ who:'toon', n:'Rubber bones', d:'When he pops back up, he has 70% health instead of 30%.' },
+  lm1:{ who:'limit', n:'Gentle hands', d:'His push does not cost health any more.' }, lm2:{ who:'limit', n:'Good genes', d:'Mix Genes heals 26% instead of 16%.' },
+  gm1:{ who:'gloom', n:'A photo of his friends', d:'He is always calm.' }, gm2:{ who:'gloom', n:'Higher', d:'Leap lands 60% harder.' },
+  ly1:{ who:'lycion', n:'Loose straps', d:'Mask Off needs only 1 Rage.' }, ly2:{ who:'lycion', n:'Longer teeth', d:'Bites back twice as hard.' },
   z1:{ who:null, again:1, n:'Extra rations', d:'Everybody gets 6 more health. You can find this page again and again.' },
   z2:{ who:null, again:1, n:'Practice', d:'Everybody hits 4% harder. You can find this page again and again.' },
   z3:{ who:null, again:1, n:'Clean bandages', d:'All healing is 6% stronger. You can find this page again and again.' },
   t1:{ who:null, n:'Canteen food', d:'Everyone gets 15% more health.' },
-  t2:{ who:null, n:'Directors first', d:'The first hero to act each round hits 30% harder.' },
+  t2:{ who:null, n:'Directors first', d:'The first entity to act each round hits 30% harder.' },
   t3:{ who:null, n:'Loose wires', d:'The Breach bar fills 40% faster.' },
   t4:{ who:null, n:'A quiet hour', d:'You heal 50% between fights instead of 30%.' }
 };
@@ -486,23 +559,24 @@ const TYPES = [
   ['Angel', '#ffe9a0', 'Holy light burns the damned.'], ['Demon', '#e0485a', 'Demons prey on people.'], ['Human', '#e8b48a', 'People hunt, cage and tame beasts.'],
   ['Animalistic', '#c98a54', 'Instinct tears apart unstable flesh.'], ['Hybrid', '#d06ad0', 'Living flesh grows through metal and chokes it.'], ['Machine', '#9fb4cc', 'Hardware pulls the plug on software.'],
   ['Virtual', '#5adcc0', 'Code can glitch and copy the impossible.'], ['Anomaly', '#9adf5a', 'It breaks the laws that even stars obey.'], ['Cosmic', '#8a9aff', 'The void swallows the light of heaven.'] ];
-const SWAP = {};   /* a hero whose type was changed for this world (special reward) */
+const SWAP = {};   /* an entity whose type was changed for this world (special reward) */
 const typesOf = k => SWAP[k] ? [SWAP[k]] : (HEROES[k] || {}).types || [(HEROES[k] || FOES[k] || {}).type], typeOf = k => typesOf(k)[0], typeColor = t => (TYPES.find(x => x[0] === t) || [])[1];
 const beats = (a, b) => { const i = TYPES.findIndex(t => t[0] === a); return i >= 0 && TYPES[(i + 1) % TYPES.length][0] === b; };
 /* somebody with two types always uses the better one */
 const typeHit = (a, b) => Math.max(...typesOf(a).map(x => Math.min(...typesOf(b).map(y => beats(x, y) ? 1.3 : beats(y, x) ? .8 : 1))));
 
 const DIFF = { easy:{ n:'Easy', dmg:.55 }, normal:{ n:'Normal', dmg:1 }, hard:{ n:'Hard', dmg:1.5 } };
-const FLOOR_NAMES = ['Breakout', 'Cell Block', 'Laboratory', 'Ventilation', 'Reactor Core', "Warden's Office", 'Storm Drain', 'Second Cell Block', 'Pump Station', 'Spore Garden', 'Drowned Cathedral', 'The Fence', 'Dead Forest', 'The Empty Village', 'Last Checkpoint', 'The Gate', 'Welcome Street', 'The Dining Hall', 'The Sleeping House', 'The Garden', 'The Last Door', 'The Alarm Hall', 'The Recovery Wing', 'The Broadcast Tower', 'The Ledger Hall', 'The Core'];
-const FLOOR_BG = ['cell', 'cell', 'lab', 'vent', 'reactor', 'office', 'drain', 'block', 'pump', 'spore', 'church', 'fence', 'forest', 'village', 'road', 'gate', 'welcome', 'dining', 'sleep', 'garden', 'stairs', 'alarm', 'recovery', 'tower', 'ledger', 'core'];
+const FLOOR_NAMES = ['Breakout', 'Cell Block', 'Laboratory', 'Ventilation', 'Reactor Core', "Warden's Office", 'Storm Drain', 'Second Cell Block', 'Pump Station', 'Spore Garden', 'Drowned Cathedral', 'The Fence', 'Dead Forest', 'The Empty Village', 'Last Checkpoint', 'The Gate', 'Welcome Street', 'The Dining Hall', 'The Sleeping House', 'The Garden', 'The Last Door', 'The Alarm Hall', 'The Recovery Wing', 'The Broadcast Tower', 'The Ledger Hall', 'The Core', 'Pleasant Hollow', 'The Open House', 'The Yellow Halls', 'The Dream Wing', 'The Congregation'];
+const FLOOR_BG = ['cell', 'cell', 'lab', 'vent', 'reactor', 'office', 'drain', 'block', 'pump', 'spore', 'church', 'fence', 'forest', 'village', 'road', 'gate', 'welcome', 'dining', 'sleep', 'garden', 'stairs', 'alarm', 'recovery', 'tower', 'ledger', 'core', 'hollow', 'openhouse', 'yellow', 'dreamwing', 'pews'];
 const ORDERS = 21;   /* World 5 (floors 21 to 25): Fal-125 gives one order in every fight. Each one is good for you AND bad for you. */
 const DIRECTIVES = {
   line:{ n:'Stand in line', d:'Everybody hits 30% harder. You and them.' }, form:{ n:'Fill in the form', d:'All healing is halved. Your team hits 30% harder.' },
-  power:{ n:'Save power', d:'The Breach bar fills twice as fast. Enemies hit 15% harder.' }, calm:{ n:'Remain calm', d:'All single attacks go to the hero with the most health.' }, first:{ n:'First come, first served', d:'The first hero each round hits 60% harder, the last one 30% softer.' } };
-const LIGHT = 11;   /* World 3 (floors 11 to 15): a searchlight picks one hero every round */
+  power:{ n:'Save power', d:'The Breach bar fills twice as fast. Enemies hit 15% harder.' }, calm:{ n:'Remain calm', d:'All single attacks go to the entity with the most health.' }, first:{ n:'First come, first served', d:'The first entity each round hits 60% harder, the last one 30% softer.' } };
+const LIGHT = 11;   /* World 3 (floors 11 to 15): a searchlight picks one entity every round */
 const HAVEN = 16;   /* World 4 (floors 16 to 20): tea heals everybody, but who does not attack gets Comfortable */
+const SMILE = 26;   /* World 6 (floors 26 to 30): every round one enemy smiles, and hides what it plans */
 const WET = 6;   /* from this floor on, the water rises every 3rd round */
-const FLOOR_HP = [.72, 1.15, 1.45, 1.75, 2.1, 2.4, 2.4, 2.5, 2.65, 2.8, 2.95, 3.05, 3.15, 3.25, 3.35, 3.45, 3.55, 3.65, 3.75, 3.85, 3.95, 4.05, 4.15, 4.25, 4.35, 4.45];    /* how much health normal enemies have on each floor (bosses have their own number) */
-const FLOOR_ATK = [.85, 1.9, 2.5, 2.7, 3, 3.1, 3.2, 3.3, 3.4, 3.55, 3.7, 3.75, 3.85, 3.95, 4.05, 4.15, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5, 5.1];   /* how hard enemies hit on each floor */
+const FLOOR_HP = [.72, 1.15, 1.45, 1.75, 2.1, 2.4, 2.4, 2.5, 2.65, 2.8, 2.95, 3.05, 3.15, 3.25, 3.35, 3.45, 3.55, 3.65, 3.75, 3.85, 3.95, 4.05, 4.15, 4.25, 4.35, 4.45, 4.5, 4.6, 4.7, 4.8, 4.9];    /* how much health normal enemies have on each floor (bosses have their own number) */
+const FLOOR_ATK = [.85, 1.9, 2.5, 2.7, 3, 3.1, 3.2, 3.3, 3.4, 3.55, 3.7, 3.75, 3.85, 3.95, 4.05, 4.15, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5, 5.1, 5.35, 5.45, 5.6, 5.7, 5.85];   /* how hard enemies hit on each floor */
 const BOSS_HP = 1.35, BOSS_ATK = 1.2;
-if (typeof module !== 'undefined') module.exports = { TYPES, SWAP, typesOf, typeOf, beats, typeHit, HEROES, ORDER, START, WET, LIGHT, HAVEN, ORDERS, DIRECTIVES, MOVES, SIGNS, FOES, PAGES, DIFF, FLOOR_NAMES, FLOOR_BG, FLOOR_HP, FLOOR_ATK, BOSS_HP, BOSS_ATK };
+if (typeof module !== 'undefined') module.exports = { TYPES, SWAP, typesOf, typeOf, beats, typeHit, HEROES, ORDER, START, WET, LIGHT, HAVEN, ORDERS, SMILE, DIRECTIVES, MOVES, SIGNS, FOES, PAGES, DIFF, FLOOR_NAMES, FLOOR_BG, FLOOR_HP, FLOOR_ATK, BOSS_HP, BOSS_ATK };

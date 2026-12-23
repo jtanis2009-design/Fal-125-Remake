@@ -1,6 +1,20 @@
 FAL-125 REMAKE: WHAT CHANGED
 The newest version is at the top.
 
+VERSION R12 (SOMETHING ISN'T RIGHT)
+- HEROES ARE CALLED ENTITIES NOW, everywhere in the game.
+- SPECIAL PAIRS are only the ones from your Relationship Web. The five pairs that Claude made up are gone. In the game now: Fuja + Radiant, Snavo + Sna, Gutter + Marrowline, Gutter + Demure, Marrowline + Demure, and with the new entities: Toon + Limit, Gloom + Lycion, Ano + Gloom, Ano + Lycion.
+- WORLD 6, SOMETHING ISN'T RIGHT, the start of the Cult saga: Pleasant Hollow, The Open House, The Yellow Halls, The Dream Wing and The Congregation. The places, the enemies, the five bosses and many lines come from your first game. 8 new enemies, 5 bosses (Deacon Hale, Sister Marigold, The Hallwalker, The Dreamer, The Shepherd), 5 painted places, 2 songs.
+  THE SMILE: every round one enemy smiles, and you cannot see what it plans. Hit it: that hit does 50% more, and the smile breaks.
+- FIVE NEW ENTITIES, 35 now: SERPENTINE (joins in the story, saves sand for one big heal, and starts to flicker from the Yellow Halls on), TOON (four gags, always in the same order, and he only falls the second time), LIMIT (pushes a friend past the limit), GLOOM (very strong, but he only listens next to Ano or Lycion) and LYCION (every hit fills the Rage, and then the mask comes off).
+- Boss Rush has World 6, and the book has everybody in it.
+
+MADE UP BY CLAUDE IN R12, NOT CANON YET (change anything)
+- How Toon, Limit, Gloom and Lycion got to Pleasant Hollow. What the new pairs say, and the names of their attacks.
+- That the second signal is Serpentine, humming in her sleep. The patient file "S" (stage 1, 2, 3), the seven nights, "row three", and the eyelid around the town.
+- "She" for Serpentine is from your first game. The book story of all World 6 enemies.
+- The pictures of World 6's enemies are temporary drawings.
+
 VERSION R11 (BONDS, BOSS RUSH AND THE BOOK)
 - BONDS are back, but simpler than in the old game: no levels. Two heroes who win 8 fights together, both still standing, become friends. Once in every fight, two friends can use both of their turns for one big attack (the pink button next to the big move). A Tank gives both armor, a Healer heals everybody, Damage hits harder.
   TEN SPECIAL PAIRS need only 4 wins, and have their own attack and their own talk. You see all bonds in the file of a hero.
@@ -167,7 +181,8 @@ MADE UP BY CLAUDE, NOT CANON YET (change anything)
 
 STILL MISSING
 - Attack and knocked-out pictures for Fuja. A real sprite for the Warden.
-- Worlds 6 to 10.
+- Worlds 7 to 10.
+- Sprites for World 6: Friendly Parishioner, Smiling Usher, Choir Singer, Congregant Mannequin, Hallway Wanderer, Watcher Cluster, Dream Doll, Glitchling, Deacon Hale, Sister Marigold, The Hallwalker, The Dreamer, The Shepherd.
 - Sprites for World 5: Retrieval Agent, Tracker Drone, Alarm Siren, Handler, Restraint Unit, Vanguard Guard, The Culled, Recovery Chief, Prototype Zero, The Announcer, The Accountant, FAL-125. Attack and knocked-out pictures for Gutter.
 - Sprites for World 4: Friendly Neighbor, Volunteer, Camp Counselor, Songbird, Welcome Wagon, Returned Subject, Nice Lamp, The Greeter, The Cook, Sister Goodnight, The Gardener, The Host.
 - Sprites for World 3: Loose Hound, Signal Crow, Stray Round, Floodlight Sentry, Fence Wraith, Null Soldier, Razorwire Husk, Checkpoint Turret, Bramblewalker, Houndmaster, Sharded Man, What Wears the Warden, The Last Checkpoint, Gatekeeper.

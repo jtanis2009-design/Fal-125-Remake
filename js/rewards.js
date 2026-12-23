@@ -2,7 +2,7 @@
 const perk = () => S.perk || {}, worldOf = n => CHAPTERS[chapterOf(n)].w || 1, WORLDS = Object.fromEntries(WORLD_NAMES.map((n, i) => [i + 1, n]));
 const lastOfWorld = f => { const n = STEPS.findIndex(s => s.boss && s.floor === f); return worldOf(n) !== worldOf(Math.min(STEPS.length - 1, n + (STEPS[n + 1]?.join ? 3 : 2))) || STEPS.slice(n).every(s => !s.boss || s.floor === f); };
 
-/* S.perk is the only place that knows what you have. This puts it into the game: the fused hero, his colours, the changed type. */
+/* S.perk is the only place that knows what you have. This puts it into the game: the fused entity, his colours, the changed type. */
 function setPerk(p) {
   dropFusions(); for (const k in SWAP) delete SWAP[k]; S.perk = p || {}; if (p?.fusion) { const [a, b] = p.fusion; if (makeFusion(a, b, p.name)) paintFusion(a, b); else delete p.fusion; } if (p?.type) SWAP[p.type.hero] = p.type.to;
 }

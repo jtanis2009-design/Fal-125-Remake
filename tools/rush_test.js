@@ -4,13 +4,14 @@ const D = require('../js/data.js'), { Battle } = require('../js/engine.js'), { S
 const N = +process.argv[2] || 40, diff = process.argv[3] || 'normal', bonds = process.argv[5] !== '0', B = STEPS.filter(s => s.boss && s.floor), PAGES = 6, REST = .6, HP = 5;
 const mix = l => l.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
 const one = r => mix(D.ORDER.filter(k => D.HEROES[k].role === r))[0], team = () => { const t = [one('Tank'), one('Damage'), one('Healer')]; return t.concat(mix(D.ORDER.filter(k => !t.includes(k)))[0]); };
+const FROM = +process.argv[6] || 0;   /* start with this world (1 to 6), 0 = everything */
 (async () => {
   /* every pair of heroes attacks together once */
   let pairs = 0; for (const a of D.ORDER) for (const b of D.ORDER) if (a !== b) {
     const run = { pages:[], hp:{}, bonus:{}, breach:0, diff:'normal', bonds:[pairOf(a, b)] }, f = new Battle({ party:[a, b, ...D.ORDER.filter(k => k !== a && k !== b).slice(0, 2)], foes:['brute', 'husk'], floor:3, run }); await f.start(); const h = f.heroes[0]; if (h.acted || f.heroes[1].acted) continue;
     const hp = f.foes.reduce((n, x) => n + x.hp, 0); if (f.canUse(h, 'bond') || !await f.act(h, 'bond', f.foes[0])) throw Error('no bond attack: ' + a + ' ' + b); if (f.foes.reduce((n, x) => n + x.hp, 0) >= hp) throw Error('no damage: ' + a + ' ' + b); if (!f.canUse(f.heroes[2], 'bond') || !f.canUse(h, 'bond')) throw Error('twice: ' + a + b); pairs++; }
   console.log(pairs + ' pairs attacked together.');
-  for (const [n, l] of [...[0, 1, 2, 3, 4].map(i => ['World ' + (i + 1), B.slice(i * 5, i * 5 + 5)]), ['Every boss', B]]) {
+  for (const [n, l] of [...[...Array(B.length / 5).keys()].map(i => ['World ' + (i + 1), B.slice(i * 5, i * 5 + 5)]), ['Every boss', B]]) { if (FROM && !(n === 'World ' + FROM)) continue;
     let sum = 0, all = 0, rounds = 0; const stop = {};
     for (let i = 0; i < N; i++) {
       const t = team(), run = { pages:[], hp:{}, bonus:{}, breach:0, diff, bonds:bonds ? t.flatMap((a, i) => t.slice(i + 1).map(b => pairOf(a, b))) : [] }, may = () => mix(Object.keys(D.PAGES).filter(p => !D.PAGES[p].again && !run.pages.includes(p) && (!D.PAGES[p].who || t.includes(D.PAGES[p].who)))); run.pages = may().slice(0, PAGES + l[0].floor - 1);

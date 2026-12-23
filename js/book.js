@@ -1,8 +1,8 @@
-/* FAL125 REMAKE: the words of THE BOOK (a story for every hero and enemy) and of the BONDS. Only text in here: change anything you like.
+/* FAL125 REMAKE: the words of THE BOOK (a story for every entity and enemy) and of the BONDS. Only text in here: change anything you like.
    What is canon and what was made up is written in docs/CHANGELOG.txt, version R11. */
 
 const STORY = {
-  /* ---- heroes ---- */
+  /* ---- entities ---- */
   fuja:'One of the two founders of Fal-125. When the tenth demon got out, he stepped in front of Radiant, and it went into him instead. Now there is a real black hole in his stomach. He locked his own cell door from the inside. He could have walked out on any day.',
   radiant:'The other founder. He tried for days to bring Fuja back, and when nothing worked he used the reactor. It burned his flesh away and left the radiation inside him. The voice in all the speakers is his. He recorded it in the first year, and he thought it sounded kind.',
   eyianix:'Nobody saw him arrive. He walked into his cell on his own, grinning. He sees through every eye that floats around him, all the time, and he also sees a little bit of what comes next. He only tells you when it is funny.',
@@ -32,6 +32,11 @@ const STORY = {
   lovesick:'The angel is dead. The small red thing behind it is not. It is a very weak parasite, and nobody knows how it took over an angel. The healing light really works.',
   sevalio:'A medic who works with his own blood and very sharp blades. The worse it looks, the happier he gets.',
   ano:'An engineer who can bend metal any way he likes. He was allowed to walk everywhere in the building, because he is so peaceful. If he bends too much, his brain stops for a moment. When he is in the room, even dangerous people calm down.',
+  serpentine:'Every time she sleeps, her tongue grows a little, and she wakes up in a different pocket of the world. The dreams on this side are peaceful. The ones on the other side do not like to let visitors go. Since Pleasant Hollow, her outline flickers sometimes. She says it is nothing.',
+  toon:'He can do anything a cartoon can do. He draws a door on a wall and walks through it. The guard behind him runs into the wall. Nobody has ever seen him hurt, only flat. He and Limit are best friends. They won The Frozen Hunt together.',
+  limit:'His skin is invisible, so you only see what is under it. It does not hurt. He can push a body to its limit, and mix two of them. The guards he tried it on were very strong afterwards, and in tears. He said sorry to each of them. Best friend of Toon.',
+  gloom:'An experimental soldier from a program with a black line through its name. One blow to the head is enough. He needs to be watched day and night, except when Lycion or Ano is in the room. Then he is calm, and nobody knows why. The three of them won Survivalist together.',
+  lycion:'A white mask with a pink X. Under it is a mouth, and a lot of teeth, and everybody who saw it describes it differently. The mask does not hide the rage. It holds it in. Lycion shares a cell with Gloom, and they keep each other calm. Ano is allowed to put the mask back on.',
   copyright:'You cannot take a picture of him. The picture would have a copy of him in it, and that copy would have a picture. There are at least three of him, and they do not agree on who came first. He always asks before he copies you.',
 
   /* ---- World 1 ---- */
@@ -107,32 +112,47 @@ const STORY = {
   protozero:'Somebody tried to make Fuja and Radiant again, on purpose, in one body. They never finished it. It is hungry, and it is too bright, and it does not know why.',
   announcer:'It took the voice of Radiant and made it "better". It can make him say anything now. Every word sounds real.',
   accountant:'Everything has a price, and he wrote it all down: every meal, every lamp, every night. He does not know who is at the top. If he did, there would be a book about him, too.',
-  fal125:'It is made of locks and lamps and speakers, and it is breathing. Fuja and Radiant told it one thing: hold the door shut. Nobody ever told it that it could stop. It was counting you, to see if you were all right.'
+  fal125:'It is made of locks and lamps and speakers, and it is breathing. Fuja and Radiant told it one thing: hold the door shut. Nobody ever told it that it could stop. It was counting you, to see if you were all right.',
+  /* ---- World 6 ---- */
+  parishioner:'So happy that you came! The pamphlet is still warm. It has a picture of you on it, sitting in the third row.',
+  usher:'He knows where you are going to sit. He has always known. Right this way.',
+  singer:'One long note, and you forget what you were doing. The hymn board says 0 0 0, and they sing it anyway.',
+  mannequin:'It does not move. You are sure of that. You are also sure that it was next to the window a minute ago.',
+  wanderer:'He took a wrong turn a long time ago. He only wants to walk behind somebody who knows the way. Please do not tell him that you do not.',
+  watchers:'All the eyes that the walls did not need. They are small and tired, and they were here first.',
+  dreamdoll:'It tucks you in. Then it tucks you in again. It knows the lullaby, and now you know it, too.',
+  glitchling:'A mistake in the picture that learned to walk. It was not here before Serpentine started to flicker.',
+  deaconhale:'"We have been expecting you." He says that to everybody, and it is always true. He shakes your hand, and he does not let go.',
+  marigold:'Her table is laid for exactly as many as you are. The cups are the only things in her house that have a shadow. In the family photos, nobody has a face. Only smiles.',
+  hallwalker:'It stands at the far end of every hallway. It is always at the far end. It is a little closer when you blink.',
+  thedreamer:'Somebody put it to sleep, and the room began to dream around it. If it wakes up, the dream is over, and nothing in here will remember you.',
+  shepherd:'It has a book, and a face like a kind person. "Every flock strays," it says. "I always bring them home." It was listening to you the whole way here. It was listening before you saw the sign.'
 };
 
 /* ---------- bonds ---------- */
-const BOND_AT = 8, BOND_SOON = 4;   /* so many fights must two heroes win together, both still standing. Special pairs need fewer. */
+const BOND_AT = 8, BOND_SOON = 4;   /* so many fights must two entities win together, both still standing. Special pairs need fewer. */
 const pairOf = (a, b) => [a, b].sort().join('|');
-/* special pairs: the name of their attack, and what they say when they become friends. canon:1 = they know each other in the story archive */
+/* special pairs: the name of their attack, and what they say when they become friends.
+   ONLY pairs that are in the RELATIONSHIP WEB of the author's Story Archive (rule from the author, December 2026). Do not invent new ones. */
 const DUOS = {
-  'fuja|radiant':{ n:'Directors First', canon:1, say:[['fuja', 'You came to my door every morning.'], ['radiant', 'You never answered.'], ['fuja', 'I was standing right behind it.']] },
-  'sna|snavo':{ n:'Five Snakes', canon:1, say:[['snavo', 'One of mine died once. I looked for it for a long time.'], ['sna', 'I know. It still likes you.'], ['snavo', 'Can I say hello to it?']] },
-  'gutter|marrowline':{ n:'Hot Touch', canon:1, say:[['gutter', 'Same as last time? I open the door, you shoot through it?'], ['marrowline', '*points at himself, then at the door, and nods very fast*']] },
-  'demure|gutter':{ n:'Winter Storage', canon:1, say:[['demure', 'You kept some of my snow. After the game.'], ['gutter', 'I keep everything. Do you want it back?'], ['demure', 'No. Now it has a place.']] },
-  'demure|marrowline':{ n:'Dry Summer', canon:1, say:[['demure', 'I make it summer. The grass gets dry. Then you.'], ['marrowline', '*his fuse starts to burn, all by itself*']] },
-  'bearer|eyianix':{ n:'Two Loud Doors', say:[['eyianix', 'All those years next to your cell. I heard every word the nine said.'], ['bearer', 'The nine say: you laughed at the wrong places.'], ['eyianix', 'I laughed early. I knew how it ended.']] },
-  'fuja|sna':{ n:'I Have You', say:[['fuja', 'If I get too hungry, hold me.'], ['sna', 'I held a gate for a week. I can hold you.']] },
-  'redwalker|soundemon':{ n:'Last Two Standing', say:[['soundemon', 'You won one too. I can hear it in the way you sit. Your back is always to the wall.'], ['redwalker', 'After mine I did not trust anybody. Then you lot came along.']] },
-  'sevalio|stitchheart':{ n:'Good Stitches', say:[['sevalio', 'Who made these stitches? They are beautiful.'], ['stitchheart', '*holds out its tail, and the heart beats faster*'], ['sevalio', 'Oh. You did them yourself.']] },
-  'hush|soundemon':{ n:'Duet', say:[['hush', 'Click. You are still there. That is nice.'], ['soundemon', 'That click is a perfect A. Do it again, and I will build something on it.']] }
+  'fuja|radiant':{ n:'Directors First', say:[['fuja', 'You came to my door every morning.'], ['radiant', 'You never answered.'], ['fuja', 'I was standing right behind it.']] },
+  'sna|snavo':{ n:'Five Snakes', say:[['snavo', 'One of mine died once. I looked for it for a long time.'], ['sna', 'I know. It still likes you.'], ['snavo', 'Can I say hello to it?']] },
+  'gutter|marrowline':{ n:'Hot Touch', say:[['gutter', 'Same as last time? I open the door, you shoot through it?'], ['marrowline', '*points at himself, then at the door, and nods very fast*']] },
+  'demure|gutter':{ n:'Winter Storage', say:[['demure', 'You kept some of my snow. After the game.'], ['gutter', 'I keep everything. Do you want it back?'], ['demure', 'No. Now it has a place.']] },
+  'demure|marrowline':{ n:'Dry Summer', say:[['demure', 'I make it summer. The grass gets dry. Then you.'], ['marrowline', '*his fuse starts to burn, all by itself*']] },
+  'limit|toon':{ n:'The Frozen Hunt', say:[['toon', 'Do you remember the ice? You carried me. I was flat.'], ['limit', 'You fold very easily. I kept you in my belt.'], ['toon', 'Best day of my life.']] },
+  'gloom|lycion':{ n:'One Cell', say:[['gloom', 'Too loud here. Too many.'], ['lycion', '*sits down next to him, and says nothing, for a long time*'], ['gloom', 'Better.']] },
+  'ano|gloom':{ n:'Easy, Now', say:[['ano', 'Breathe. Unclench the left hand. Now the other left hand.'], ['gloom', 'You talk like it is easy.'], ['ano', 'It is not. That is why I say it slowly.']] },
+  'ano|lycion':{ n:'Mask On, Mask Off', say:[['ano', 'I made the buckle of your mask a little stronger. Only if you want.'], ['lycion', '*turns around, so that he can reach it*']] }
 };
-/* what a hero says when a friend and this hero become a pair */
+/* what an entity says when a friend and this entity become a pair */
 const PALS = {
   fuja:'Stay behind me. I mean that in a nice way.', radiant:'I wrote your name in the notebook. On a good page.', eyianix:'I saw this coming. I just did not think I would like it.', bearer:'The nine took a vote. It was nine to zero. They like you.',
   snavo:'The snakes want to sit on your side.', sna:'You are on the right side of me now.', vor:'I do not want your blood any more. That is new.', redwalker:'I would let you stand behind my back. I do not say that to people.', caspic:'I can switch off a lot of things. I will leave this one on.',
   stitchheart:'*ties its tail around your wrist, very softly*', goodbye:'You remembered me. Nobody ever does that.', weepingangel:'You may look away. I will not hurt you.', dollion:'I made a doll of you. It sits on the good shelf.', glitch:'y-y-you do not make me angry. w-w-weird.',
   wugang:'I looked for your sins. I stopped counting. They do not matter.', chaser:'You are almost as fast as me. ALMOST.', tulu:'If I get stuck in a wire, you are the one who may pull.', renku:'I will cut a door for you, whenever you want one.', gutter:'I have a room for things I want to keep. You are in there. Only your name, relax.',
   marrowline:'*pats you on the head, which hurts a bit*', demure:'It feels like spring when you are here. Real spring.', claire:'You came to get me out. I squeaked. That was a thank you.', cloak:'One day I will shake your hand. I promise. I am practising with stones.', soundemon:'Your footsteps are in tune. Do not change them.',
+  serpentine:'I dreamed about you. It was one of the good ones.', toon:'If you ever fall off a cliff: do not look down. Works for me.', limit:'You are strong already. I will only help a little. Sorry in advance.', gloom:'You are quiet inside. I like that.', lycion:'*gives you one end of the red sleeve to hold*',
   punchline:'You laugh at my jokes before I say them! I like that.', hush:'I know the sound of your heart now. I can find you anywhere.', lovesick:'We like you! Both of us. The dead one, too.', sevalio:'Try not to get hurt. But if you do, I call first.', ano:'I made you a small bird. It is made of handcuffs.', copyright:'I will never copy you. There should be only one.'
 };
 if (typeof module !== 'undefined') module.exports = { STORY, BOND_AT, BOND_SOON, pairOf, DUOS, PALS };
