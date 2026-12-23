@@ -396,6 +396,7 @@ const Things = (() => {
 /* the little pictures for the signs on a fighter (12 x 12) */
 const Icons = (() => {
   const w = '#fff', d = '#0b080e', T = {
+    sword:[[9, 0, 3, 3, w], [7, 2, 3, 3, w], [5, 4, 3, 3, w], [3, 6, 3, 3, w], [1, 5, 2, 2, w], [5, 9, 2, 2, w], [2, 7, 3, 3, '#ffd23c'], [0, 9, 3, 3, w]], heart:[[1, 2, 4, 5, w], [7, 2, 4, 5, w], [5, 3, 2, 5, w], [2, 7, 8, 1, w], [3, 8, 6, 1, w], [4, 9, 4, 1, w], [5, 10, 2, 1, w], [2, 3, 2, 2, '#ffb0c0']],
     mark:[[5, 0, 2, 4, w], [5, 8, 2, 4, w], [0, 5, 4, 2, w], [8, 5, 4, 2, w], [5, 5, 2, 2, '#ffd23c']], eye:[[1, 4, 10, 4, w], [3, 3, 6, 6, w], [4, 3, 4, 6, '#0b4a54'], [5, 5, 2, 2, w]], rad:[[5, 5, 2, 2, w], [1, 1, 4, 3, w], [7, 1, 4, 3, w], [4, 8, 4, 3, w]],
     tangle:[[1, 1, 2, 2, w], [3, 3, 2, 2, w], [5, 5, 2, 2, w], [7, 7, 2, 2, w], [9, 9, 2, 2, w], [9, 1, 2, 2, w], [7, 3, 2, 2, w], [3, 7, 2, 2, w], [1, 9, 2, 2, w]], brace:[[2, 1, 8, 6, w], [3, 7, 6, 2, w], [5, 9, 2, 2, w], [6, 1, 4, 6, '#8aa4cc'], [6, 7, 3, 2, '#8aa4cc']], guard:[[1, 1, 10, 6, w], [2, 7, 8, 2, w], [4, 9, 4, 2, w], [5, 2, 2, 7, d]],
     pull:[[2, 1, 8, 2, w], [1, 3, 2, 6, w], [9, 3, 2, 4, w], [3, 9, 6, 2, w], [5, 4, 3, 2, w], [5, 6, 2, 2, w]], mirror:[[5, 0, 2, 12, w], [3, 2, 6, 8, w], [1, 4, 10, 4, w], [4, 3, 3, 3, '#5d7f95']], rage:[[5, 0, 2, 3, w], [3, 3, 6, 3, w], [2, 5, 8, 5, w], [3, 10, 6, 1, w], [5, 6, 2, 4, '#ff8a3a']],
@@ -424,7 +425,7 @@ const Fx = (() => {
   const line = (c, a, b, w, col) => { c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'butt'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); };
   const eye = (c, x, y, s, open, col = '#fff') => { c.fillStyle = '#0a0a12'; c.beginPath(); c.ellipse(x, y, s + 1.5, s * .6 * open + 1.5, 0, 0, 7); c.fill(); if (open < .15) return; c.fillStyle = col; c.beginPath(); c.ellipse(x, y, s, s * .6 * open, 0, 0, 7); c.fill(); c.fillStyle = '#0a0a12'; c.fillRect(x - s * .22, y - s * .5 * open, Math.max(1, s * .44), s * open); };
   return {
-    P, wait, at, burst, suck, set calm(v) { calm = v; }, set rate(v) { rate = v; },
+    P, wait, at, burst, suck, shape, set calm(v) { calm = v; }, set rate(v) { rate = v; },
     on(el) { cv = el; c = cv.getContext('2d'); size(); new ResizeObserver(size).observe(cv); requestAnimationFrame(loop); },
     slash(p, col, n = 3) { const R = p.h * .55; return shape(230, (c, k) => { for (let i = 0; i < n; i++) { const o = (i - (n - 1) / 2) * 7, a = Math.min(1, k * 1.8), z = Math.max(0, k * 1.8 - .8); line(c, { x:p.x - R + 2 * R * z + o, y:p.y - R + 2 * R * z - o }, { x:p.x - R + 2 * R * a + o, y:p.y - R + 2 * R * a - o }, 4 * (1 - k) + 1, i % 2 ? '#fff' : col); } }); },
     beam(a, b, col, w, ms = 380) { return shape(ms, (c, k) => { const z = (k < .15 ? k / .15 : 1 - (k - .15) / .85) * w, j = Math.random() * 1.5; line(c, a, b, z * 1.8 + 2 + j, col); line(c, a, b, z + 1, '#e9ffe9'); c.fillStyle = col; c.beginPath(); c.arc(b.x, b.y, z * 1.5 + 2, 0, 7); c.fill(); }); },
