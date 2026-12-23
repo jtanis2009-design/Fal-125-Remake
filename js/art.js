@@ -73,6 +73,20 @@ const Rooms = (() => {
       for (let k = 0; k < 4; k++) { const x = 6 + k * 96; r(x, 10, 86, 140, '#1c130f'); for (let s = 0; s < 5; s++) { const y = 14 + s * 27; r(x + 3, y, 80, 24, '#0c080a'); let u = x + 4; while (u < x + 78) { const w = 3 + q() * 5, h = 14 + q() * 8; r(u, y + 24 - h, w, h, ['#d9c08e', '#b7862e', '#8a5a3a', '#6d3a3a', '#c9a86a'][q() * 5 | 0]); if (q() > .7) r(u + 1, y + 26 - h, w - 2, 3, '#a3202f'); u += w + 1; } r(x + 3, y + 24, 80, 3, '#5b3a28'); } }
       r(150, 128, 84, 5, '#7a5238'); r(156, 133, 5, 17, '#3d2519'); r(223, 133, 5, 17, '#3d2519'); r(170, 124, 26, 4, '#e9dcc0'); r(174, 121, 22, 3, '#fff3d6'); floor('#4a3a44', '#150f18', 'rgba(8,4,10,.45)');
     },
+    closet() {
+      fade(0, 0, W, G, ['#0e0b10', '#241b22', '#362a2c']); wear(61, 0, G, ['#1a1318', '#4a3a3a']); for (let x = 0; x < W; x += 26) r(x, 0, 2, G, '#17110f'); r(0, 96, 120, 4, '#5b4030'); r(264, 80, 120, 4, '#5b4030');
+      const q = seed(14); for (let i = 0; i < 9; i++) { const h = 8 + q() * 18; r(4 + i * 13, 96 - h, 10, h, ['#7a5a3a', '#4a5a4a', '#8a3a3a', '#c9b48c'][i % 4]); r(268 + i * 13, 80 - h, 10, h, ['#c9b48c', '#5a4a6a', '#7a5a3a', '#3a5a6a'][i % 4]); }
+      r(168, 40, 48, 60, '#e9dcc0'); r(170, 42, 44, 56, '#d9c08e'); for (let i = 0; i < 4; i++) { r(176 + i * 9, 68, 5, 5, '#17110f'); r(178 + i * 9, 73, 1, 12, '#17110f'); r(175 + i * 9, 77, 7, 1, '#17110f'); } floor('#4a3a34', '#120d0c', 'rgba(8,4,3,.5)');
+    },
+    dorm() {
+      fade(0, 0, W, G, ['#1a1c28', '#2f3346', '#474c60']); wear(23, 0, G, ['#262a3a', '#5c6278']); r(0, 92, W, 3, '#6b7088'); r(0, 95, W, 55, 'rgba(0,0,0,.18)');
+      for (const x of [14, 270]) { for (const y of [58, 108]) { r(x, y, 100, 9, '#8a90a8'); r(x, y - 8, 100, 9, '#c9cbd6'); r(x + 4, y - 13, 24, 8, '#f0eee6'); r(x + 34, y - 9, 66, 10, '#5a6a8a'); } r(x, 34, 4, 116, '#3a3f52'); r(x + 96, 34, 4, 116, '#3a3f52'); }
+      for (let i = 0; i < 4; i++) { const x = 146 + i * 24; r(x, 46, 22, 104, '#58607a'); r(x, 46, 2, 104, '#8a93ae'); for (let k = 0; k < 3; k++) r(x + 6, 54 + k * 4, 11, 1, '#262a3a'); r(x + 16, 98, 3, 8, '#d9b04a'); } r(150, 20, 84, 14, '#e9dcc0'); num('LIGHTS OUT: 9', 154, 30, '#a3202f'); floor('#4c5066', '#14151e', 'rgba(8,8,16,.45)');
+    },
+    boiler() {
+      fade(0, 0, W, G, ['#160c0a', '#33180f', '#542816']); wear(71, 0, G, ['#240f0a', '#7a3c1e']); for (const x of [70, 314]) { r(x - 44, 30, 88, 120, '#3a2a28'); r(x - 44, 30, 8, 120, '#7a5a50'); ctx.fillStyle = '#3a2a28'; ctx.beginPath(); ctx.arc(x, 30, 44, Math.PI, 0); ctx.fill(); r(x - 24, 92, 48, 34, '#120806'); r(x - 28, 88, 56, 4, '#8a6a5c'); r(x - 28, 126, 56, 4, '#8a6a5c'); for (let i = 0; i < 6; i++) r(x - 38 + i * 15, 44, 3, 3, '#a8887a'); ctx.fillStyle = '#e9dcc0'; ctx.beginPath(); ctx.arc(x, 66, 10, 0, 7); ctx.fill(); r(x, 60, 1, 7, '#a3202f'); }
+      for (const y of [12, 26]) { r(0, y, W, 8, '#6b3a28'); r(0, y, W, 2, '#b06a48'); for (let x = 20; x < W; x += 54) r(x, y - 2, 6, 12, '#8a4e34'); } r(160, 34, 8, 116, '#6b3a28'); r(216, 34, 8, 116, '#6b3a28'); floor('#5a3222', '#160a07', 'rgba(12,4,2,.5)');
+    },
     drain() {
       fade(0, 0, W, G, ['#0c1517', '#1b2f2f', '#2c4a42']); for (let y = 0; y < G; y += 11) for (let x = (y / 11 % 2) * -14; x < W; x += 28) { r(x, y, 27, 10, 'rgba(150,200,170,.06)'); r(x, y, 27, 1, 'rgba(190,230,200,.09)'); } wear(31, 0, G, ['#14231f', '#3f6a58', '#24443a']);
       ctx.fillStyle = '#4c5f57'; ctx.beginPath(); ctx.arc(192, 92, 66, 0, 7); ctx.fill(); ctx.fillStyle = '#6f877b'; ctx.beginPath(); ctx.arc(190, 90, 63, 0, 7); ctx.fill(); ctx.fillStyle = '#3a4c45'; ctx.beginPath(); ctx.arc(192, 92, 58, 0, 7); ctx.fill(); ctx.fillStyle = '#050a0a'; ctx.beginPath(); ctx.arc(194, 94, 52, 0, 7); ctx.fill();
@@ -115,6 +129,9 @@ const Rooms = (() => {
   /* moving lights, drawn over the painted room every few frames */
   const drip = (t, xs, c) => xs.forEach((x, i) => { const k = (t * .7 + i * .37) % 1; r(x, 10 + k * k * 134, 1, 4, c); if (k > .9) r(x - 3, 146, 7, 1, c); }), ripple = (t, y0, c) => { for (let i = 0; i < 16; i++) r((i * 61 + t * 14) % (W + 40) - 20, y0 + (i * 23) % (H - y0), 10 + i % 5 * 5, 1, c); };
   const live = {
+    closet(t) { const s = Math.sin(t * 1.3) * 5; r(192 + s, 0, 1, 20, '#0a0708'); r(190 + s, 20, 5, 6, '#ffe9a8'); glow(192 + s, 26, 110, '#ffcf7a', .5); },
+    dorm(t) { glow(192, 10, 130, '#b8c8ff', Math.sin(t * 17) > .96 ? .08 : .3); },
+    boiler(t) { for (const x of [70, 314]) { for (let i = 0; i < 12; i++) { const h = 8 + 9 * Math.abs(Math.sin(t * 6 + i * 1.7 + x)); r(x - 22 + i * 3.7, 126 - h, 4, h, i % 3 ? '#ff8a3a' : '#ffd25a'); } glow(x, 110, 80, '#ff7a2a', .45 + .1 * Math.sin(t * 7 + x)); } for (let i = 0; i < 3; i++) { const k = (t * .5 + i * .33) % 1; r(120 + i * 70 + k * 8, 34 - k * 26, 3 + k * 5, 3 + k * 4, 'rgba(255,240,230,.18)'); } },
     canteen(t) { glow(192, 40, 120, '#ffc070', Math.sin(t * 11) > .95 ? .1 : .4); for (let i = 0; i < 4; i++) { const k = (t * .3 + i * .25) % 1; r(130 + i * 34 + Math.sin(t * 2 + i) * 3, 46 - k * 20, 2, 3, 'rgba(255,255,255,.35)'); } },
     archive(t) { glow(192, 112, 90, '#ffd98a', .42 + .05 * Math.sin(t * 5)); for (let i = 0; i < 16; i++) r((i * 53 + t * 5) % W, (i * 37 + t * 3) % G, 1, 1, 'rgba(255,240,200,.5)'); },
     drain(t) { r(160, 100, 68, 46, 'rgba(60,150,130,.35)'); for (let i = 0; i < 12; i++) r(162 + i * 5.5, 104 + (t * 46 + i * 13) % 42, 2, 9, 'rgba(190,240,225,.45)'); glow(40, 40, 60, '#ffd27a', .4); glow(334, 40, 60, '#ffd27a', .34 + .06 * Math.sin(t * 9)); drip(t, [110, 262, 300], '#a8e0d0'); ripple(t, 168, 'rgba(180,240,220,.35)'); },
@@ -139,6 +156,21 @@ const Rooms = (() => {
   }
   function thumb(name) { const k = document.createElement('canvas'); k.width = W; k.height = H; const old = ctx; ctx = k.getContext('2d'); paint[name](); live[name](1); ctx = old; return k.toDataURL(); }
   return { thumb, on(cv, name) { if (cv) { cv.width = W; cv.height = H; run.cv = cv; } run.name = name; run.last = 0; }, start() { requestAnimationFrame(draw); }, run };
+})();
+
+/* small pixel things that stand in the rooms you walk through. Each one is a list of boxes: x, y, width, height, colour (on 24 x 24) */
+const Things = (() => {
+  const T = {
+    note:[[5, 5, 14, 17, '#17110f'], [6, 6, 12, 15, '#f4e8c8'], [8, 9, 8, 1, '#8a7a5a'], [8, 12, 8, 1, '#8a7a5a'], [8, 15, 5, 1, '#8a7a5a'], [10, 3, 4, 4, '#a3202f']],
+    key:[[3, 9, 18, 11, '#17110f'], [4, 10, 16, 9, '#ffd25a'], [4, 12, 16, 2, '#a3202f'], [6, 15, 4, 3, '#fff'], [12, 16, 6, 1, '#7a5a1a']],
+    lever:[[4, 15, 16, 8, '#17110f'], [5, 16, 14, 6, '#6f7a90'], [6, 5, 4, 12, '#17110f'], [7, 6, 2, 11, '#c9cbd6'], [5, 2, 6, 6, '#17110f'], [6, 3, 4, 4, '#e0364a']], lever_used:[[4, 15, 16, 8, '#17110f'], [5, 16, 14, 6, '#6f7a90'], [14, 5, 4, 12, '#17110f'], [15, 6, 2, 11, '#c9cbd6'], [13, 2, 6, 6, '#17110f'], [14, 3, 4, 4, '#5dff74']],
+    locker:[[3, 5, 18, 18, '#17110f'], [4, 6, 16, 16, '#a86a34'], [4, 6, 16, 3, '#d99a54'], [4, 12, 16, 2, '#6b3f1e'], [10, 11, 4, 5, '#ffd25a']], locker_used:[[3, 9, 18, 14, '#17110f'], [4, 14, 16, 8, '#8a5528'], [4, 10, 16, 4, '#2a170c'], [2, 3, 20, 7, '#17110f'], [3, 4, 18, 5, '#c08444']],
+    bed:[[1, 11, 22, 12, '#17110f'], [2, 15, 20, 5, '#7a8ab0'], [2, 12, 7, 5, '#f4f0e6'], [2, 20, 2, 3, '#5b4030'], [20, 20, 2, 3, '#5b4030'], [9, 14, 13, 2, '#a8b8dc']],
+    pot:[[3, 9, 18, 13, '#17110f'], [4, 11, 16, 10, '#7d8a94'], [4, 11, 3, 10, '#b8c4cc'], [3, 9, 18, 3, '#4a545c'], [6, 9, 12, 2, '#e0a040'], [8, 3, 1, 4, '#fff8'], [12, 1, 1, 5, '#fff8'], [16, 4, 1, 3, '#fff8']],
+    tree:[[10, 12, 4, 11, '#5b4030'], [4, 3, 16, 11, '#1c4a2c'], [5, 4, 14, 9, '#3f9a52'], [7, 6, 3, 3, '#e0364a'], [14, 5, 3, 3, '#e0364a'], [12, 10, 3, 3, '#e0364a']],
+    crack:[[11, 1, 2, 5, '#ffe9a8'], [9, 5, 3, 5, '#ffe9a8'], [11, 9, 3, 6, '#ffe9a8'], [9, 14, 3, 5, '#ffe9a8'], [11, 18, 2, 5, '#ffe9a8'], [7, 9, 3, 1, '#ffcf7a'], [13, 13, 4, 1, '#ffcf7a']]
+  }, made = {};
+  return k => made[k] = made[k] || (() => { const c = document.createElement('canvas'); c.width = c.height = 24; const x = c.getContext('2d'); for (const [a, b, w, h, f] of T[k] || T.note) { x.fillStyle = f; x.fillRect(a, b, w, h); } return c.toDataURL(); })();
 })();
 
 const Fx = (() => {

@@ -1,6 +1,22 @@
 FAL-125 REMAKE: WHAT CHANGED
 The newest version is at the top.
 
+VERSION R4 (WALK THROUGH THE BUILDING, FREEPLAY, AND TYPES)
+- WALK: every floor of World 1 and World 2 is now a place you walk through. 10 floors, 62 rooms. Tap where you want to go, or use the arrow keys.
+  The door to the boss is locked. Find the key, switch or valve in the other rooms.
+  Enemies stand in the way and you see them before you fight. Every floor has one hard fight you may skip, with something good behind it.
+  There are notes to read, people to talk to, beds and soup to rest, and lockers that make everybody stronger for good.
+  Every floor has ONE HIDDEN ROOM. Look for a crack of light in a wall. The selection screen shows which ones you found.
+  Your heroes talk to each other when they walk into a new room. Different teams say different things.
+  A little map in the corner shows where you have been.
+- FREEPLAY (on the title screen): your playtest mode. All heroes, any enemies, any place, any strength, with or without pages, heroes who cannot fall, a Breach bar that is always full. Or go to any floor directly. "Win this fight now" is in the menu. It never changes your own game.
+- TYPES: every hero and every enemy has a type now. They are the nine types and the circle of your first game: Angel > Demon > Human > Animalistic > Hybrid > Machine > Virtual > Anomaly > Cosmic > Angel. 30% more damage one way, 20% less the other way. In a fight a green arrow means "your hero is strong against this one". The whole list is in the menu.
+- Three new painted rooms: dorm, boiler room, hidden room.
+
+MADE UP BY CLAUDE IN R4, NOT CANON YET (change anything)
+- Every note, every page from the notebook, the people you meet, and what the heroes say while walking.
+- The Wardens who all have the same face, the first Warden's letter, and the Black Seal giving the Warden a list every morning. The neat black "Good." on the last page.
+
 VERSION R3 (THE SEWERS, YOUR OWN TEAM, AND TWO WAYS)
 - CHOOSE YOUR TEAM: there are now 6 heroes and 4 can go. Choose them on the selection screen, or after you lose.
   SNAVO joins at the end of World 1: he leaves snakes on enemies, and they bite along whenever a friend hits.

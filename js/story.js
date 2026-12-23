@@ -1,5 +1,6 @@
 /* FAL125 REMAKE: the whole story in order. Each step is a scene, a fight, a join (a new hero) or a
-   fork (two ways: pages = how many notebook pages you win, rest = everybody heals almost completely afterwards).
+   fork (the two extra fights of a floor: 0 = the hard one, 1 = the easy one with rest = everybody heals almost completely).
+   From floor 1 on, the fights before the boss are not played in a row: you find them by walking through the floor (js/maps.js).
    scene lines:  'Narration'   or   ['Who', 'What they say', face]     tags inside a line: {flash} {shake} {dark}
    cast = who stands on the screen, left to right. fuja_h and radiant_h are the human ones. */
 const NAMES = { fuja:'Fuja', fuja_h:'Fuja', radiant:'Radiant', radiant_h:'Radiant', eyianix:'Eyianix', bearer:'Bearer', colonel:'The Colonel', intercom:'Intercom', warden:'The Warden',
@@ -111,7 +112,7 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     [F, 'Stay behind me. I take the front.'],
     [E, 'That camera just blinked at me. It already knows what we are going to do. So do I.'],
     [B, 'The nine can hear other doors opening. We are not the only ones out.'] ] },
-  { fight:['husk', 'drone', 'husk'], floor:1 },
+  { fight:['husk', 'drone', 'husk'], floor:1, tips:['Look at the type under each enemy. A green arrow means your chosen hero is strong against it: 30% more damage. Demons beat Humans.'] },
   { floor:1, fork:[
     { n:'The guard post', d:'More guards. They have not slept.', fight:['hound', 'riot', 'spotter', 'drone'], pages:2, bg:'cell' },
     { n:'The canteen', d:'Smells like soup. Only a few things are in here.', fight:['husk', 'hound'], rest:1, bg:'canteen' } ] },

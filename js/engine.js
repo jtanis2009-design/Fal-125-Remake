@@ -15,7 +15,7 @@ class Battle {
     const sn = this.hero('snavo'); if (sn) sn.meter = 4; if (this.has('n3') && this.hero('sna')) for (const h of this.heroes) h.s.armor = 15; this.spare = this.has('t8');
     this.foes = foes.map(k => this.makeFoe(k));
     if (sn && this.has('s3')) for (let i = 0; i < 2; i++) this.latch(this.foes[i % this.foes.length]);
-    this.breach = Math.min(100, (run.breach || 0) + (this.has('t7') ? 25 : 0)); this.first = true; this.bit = new Set();
+    this.breach = Math.min(100, (run.breach || 0) + (this.has('t7') ? 25 : 0)); if (run.full) this.breach = 100; this.first = true; this.bit = new Set();
   }
   static maxHp(k, run) { return Math.round(HEROES[k].hp * (run.pages.includes('t1') ? 1.15 : 1)) + (run.bonus[k] || 0); }
   v(what, info) { return this.view(what, info || {}, this); }
@@ -81,7 +81,7 @@ class Battle {
     if (m.ult) { this.breach = 0; await this.v('ult', { u:h, k }); } else this.fill(5);
     await this.v('move', { u:h, k, t, tangled });
     await this['m_' + k](h, t);
-    this.boost = 1; await this.v('moved', { u:h, k });
+    if (this.run.full) this.breach = 100; this.boost = 1; await this.v('moved', { u:h, k });
     await this.checkEnd();
     if (!this.over && this.aliveH().every(x => x.acted)) await this.endTurn();
     return true;
@@ -160,15 +160,16 @@ class Battle {
       const e = this.hero('eyianix'); if (this.has('e2') && e && e.up && a.up) { this.boost = 1; await this.hit(e, a, .8, { fx:'eye', quick:1 }); }
       return 0;
     }
+    const ty = o.fx?.startsWith('demon') ? typeHit('bearer', t.key) : typeHit(a.key, t.key); d *= ty;
     const marked = !!t.s.mark; if (marked) { d *= 1.5; if (--t.s.mark <= 0) delete t.s.mark; }
     if (t.s.guard) d *= .5; if (t.s.brace) { d *= .5; delete t.s.brace; } if (o.swallow) d *= .5;
     d = Math.max(1, Math.round(d)); let block = 0;
     if (t.s.armor) { block = Math.min(t.s.armor, d); d -= block; t.s.armor -= block; if (t.s.armor <= 0) delete t.s.armor; }
-    const real = Math.min(d, t.hp); t.hp -= real;
+    const real = Math.min(d, t.hp - (t.side === 'hero' && this.run.god ? 1 : 0)); t.hp -= real;
     if (t.side === 'hero') this.fill(3);
     let broke = false;
     if (t.plan && t.plan.need && !t.plan.broken && a.side === 'hero') { t.plan.got += d; broke = t.plan.got >= t.plan.need; if (broke) t.plan.broken = true; }
-    await this.v('hit', { a, t, d, block, marked, broke, ...o });
+    await this.v('hit', { a, t, d, ty, block, marked, broke, ...o });
     if (broke && t.hp > 0) await this.v('broke', { u:t });
     if (block && this.has('n2') && a.side === 'foe' && a.up) await this.lose(a, block * .5, 'mirror');
     if (t.s.mirror && a.side === 'hero' && !o.flat && !o.fx?.startsWith('demon')) { const back = Math.max(1, Math.round(d * .3)); await this.lose(a, Math.min(back, a.hp - 1), 'mirror'); }
@@ -180,7 +181,7 @@ class Battle {
     }
     return real + (a.side === 'foe' ? block : 0);
   }
-  async lose(u, d, why) { if (!u.up || d < 1) return; d = Math.min(Math.round(d), u.hp); u.hp -= d; await this.v('lose', { u, d, why }); if (u.hp <= 0) await this.fall(u); else await this.halfway(u); }
+  async lose(u, d, why) { if (!u.up || d < 1) return; d = Math.min(Math.round(d), u.hp - (u.side === 'hero' && this.run.god ? 1 : 0)); u.hp -= d; await this.v('lose', { u, d, why }); if (u.hp <= 0) await this.fall(u); else await this.halfway(u); }
   async halfway(u) {
     const h = u.side === 'foe' && FOES[u.key].half; if (!h || u.second || u.hp > u.max / 2) return;
     u.second = true; u.moves = h.moves; u.step = 0; u.plan = { m:{ n:'Losing his temper', wait:1 }, need:0, hold:1 };
