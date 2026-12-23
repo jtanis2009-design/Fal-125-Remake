@@ -4,7 +4,7 @@
    scene lines:  'Narration'   or   ['Who', 'What they say', face]     tags inside a line: {flash} {shake} {dark}
    cast = who stands on the screen, left to right. fuja_h and radiant_h are the human ones. */
 const NAMES = { fuja:'Fuja', fuja_h:'Fuja', radiant:'Radiant', radiant_h:'Radiant', eyianix:'Eyianix', bearer:'Bearer', colonel:'The Colonel', intercom:'Intercom', warden:'The Warden',
-  kennel:'Kennel Master', matron:'Mirror Matron', choir:'Static Choir', foreman:'Reactor Foreman', snavo:'Snavo', stranger:'???', sna:'Sna', ratking:'The Rat King', sludgemother:'Sludge Mother', eelqueen:'Voltaic Queen', mothermold:'Mother Mold', drownedking:'The Drowned King', houndmaster:'The Houndmaster', sharded:'The Sharded Man', warden2:'What Wears the Warden', foreman2:'The Last Checkpoint', gatekeeper:'The Gatekeeper', guard:'Guard' };
+  kennel:'Kennel Master', matron:'Mirror Matron', choir:'Static Choir', foreman:'Reactor Foreman', snavo:'Snavo', stranger:'???', sna:'Sna', ratking:'The Rat King', sludgemother:'Sludge Mother', eelqueen:'Voltaic Queen', mothermold:'Mother Mold', drownedking:'The Drowned King', houndmaster:'The Houndmaster', sharded:'The Sharded Man', warden2:'What Wears the Warden', foreman2:'The Last Checkpoint', gatekeeper:'The Gatekeeper', greeter:'The Greeter', cook:'The Cook', nightnurse:'Sister Goodnight', gardener:'The Gardener', thehost:'The Host', neighbor:'Friendly Neighbor', guard:'Guard' };
 
 const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bearer', Fh = 'fuja_h', Rh = 'radiant_h'; return [
   /* ================= PROLOGUE ================= */
@@ -380,9 +380,107 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     [R, 'Fuja. The lamps. Listen to the lamps. I know that hum.'],
     [F, 'One night, Radiant. One bed. Then we worry about the lamps.'],
     'One after the other, you walk through. Behind you, the stars go out. All at the same time. Like a lamp.{dark}'] },
+
+  /* ================= WORLD 4: THE SAFE HAVEN ================= */
+  { scene:'Welcome Street', chapter:'World 4: The Safe Haven', bg:'welcome', cast:[F, B, 'greeter'], lines:[
+    'A sign over the street: "Survivors welcome. Rest here. Nothing in this place wants to hurt you."',
+    ['greeter', 'Oh, you made it! We heard you were coming. Everyone has heard.'],
+    [F, 'Who told you?'],
+    ['greeter', 'Everyone!'],
+    'All along the street, windows open. People wave. They all wave with the left hand.',
+    [B, 'The nine have gone quiet. All of them. They only ever did that in the cell.'],
+    ['greeter', 'You must be so tired. Sit down! There is tea. There is always tea.'] ] },
+  { fight:['neighbor', 'volunteer', 'neighbor'], floor:16, tips:['Every round there is tea: it heals your whole team a little. But a hero who does not attack gets Comfortable. At 3, he is too comfortable to move!'] },
+  { floor:16, fork:[
+    { n:'The parade', d:'A parade, just for you. It does not stop when you ask.', fight:['wagon', 'counselor', 'neighbor', 'songbird'], pages:2, bg:'welcome' },
+    { n:'The tea room', d:'Two people have kept a table for you. For eleven years.', fight:['volunteer', 'nicelamp'], rest:1, bg:'house' } ] },
+  { scene:'The Greeter', bg:'welcome', cast:[E, 'sna', 'greeter'], lines:[
+    ['greeter', 'You want to see the other side of the street? But everything you need is on THIS side.'],
+    ['sna', 'Step away from the door.'],
+    ['greeter', 'What door?'],
+    [E, 'I looked ahead to see him get angry. He never does. Not once. Not even at the end.'] ] },
+  { fight:['neighbor', 'greeter'], floor:16, boss:1, tips:['He keeps calling neighbors. Do not wait too long.'] },
+  { scene:'The Dining Hall', bg:'dining', cast:[F, R, 'snavo'], lines:[
+    'One table, so long that you cannot see the end of it. A hundred people are eating. All the forks go up at the same time.',
+    ['snavo', 'They put out five plates before we walked in.'],
+    [F, 'It smells so good, Radiant.'],
+    [R, 'I know. That is what worries me.'],
+    [F, 'I have been hungry since the day I changed. I am not hungry here. Not at all. What did they do to the air?'] ] },
+  { fight:['neighbor', 'songbird', 'returned'], floor:17 },
+  { floor:17, fork:[
+    { n:'The big kitchen', d:'Pots as big as cars. Something knocks inside one of them.', fight:['returned', 'counselor', 'wagon'], pages:2, bg:'dining' },
+    { n:'The pantry', d:'A thousand jars. Every jar has a name on it.', fight:['neighbor', 'nicelamp'], rest:1, bg:'archive' } ] },
+  { scene:'The Cook', bg:'dining', cast:[F, B, 'cook'], lines:[
+    ['cook', 'You did not finish your plate.'],
+    [F, 'What is in it?'],
+    ['cook', 'Everybody who wanted to stay.'],
+    [B, 'The nine are not quiet any more. They are SCREAMING.'],
+    [F, 'Good. So am I.'] ] },
+  { fight:['returned', 'cook'], floor:17, boss:1, tips:['DINNER IS SERVED locks a hero up. Break it, or let a tank take it.'] },
+  { scene:'The Sleeping House', bg:'sleep', cast:[E, R, 'sna'], lines:[
+    'A hall with a hundred beds. In every bed somebody is sleeping, and all of them breathe in at the same time.',
+    [R, 'The lamps. Look at the lamps. Same fittings, same hum, same line as the cell block. I would know that hum anywhere.'],
+    ['sna', 'I will say what everyone is thinking. This is not a safe place.'],
+    [E, 'I closed all of my eyes for one second. When I opened them, somebody had put a blanket on me.'] ] },
+  { fight:['nicelamp', 'returned', 'volunteer'], floor:18 },
+  { floor:18, fork:[
+    { n:'The hall of beds', d:'Do not wake them. Do not wake them. Do not wake them.', fight:['returned', 'nicelamp', 'returned', 'songbird'], pages:2, bg:'sleep' },
+    { n:'The linen room', d:'Soft, white and quiet. Maybe a bit too soft.', fight:['volunteer', 'songbird'], rest:1, bg:'dorm' } ] },
+  { scene:'Sister Goodnight', bg:'sleep', cast:[R, F, 'nightnurse'], lines:[
+    ['nightnurse', 'Shhh. It is past nine. What are you doing out of bed, Radiant?'],
+    [R, 'How do you know my name?'],
+    ['nightnurse', 'It is on your bed, dear. It has been on your bed since before you came.'],
+    [F, '"Lights out: nine." That was our rule. In the dormitory. Downstairs.'],
+    [R, 'I know, Fuja. I am trying not to know it.'] ] },
+  { fight:['nicelamp', 'nightnurse'], floor:18, boss:1, tips:['She makes your whole team sleepy. Keep everybody attacking.'] },
+  { scene:'The Garden', bg:'garden', cast:[E, F, 'snavo'], lines:[
+    'Behind the houses is a garden. The roses are perfect. The bees are perfect. The sun does not move.',
+    ['snavo', 'I put a snake in the grass. It came back. It says there is a floor under it.'],
+    [E, 'I can see past everything here now. There is a wall behind the hills. There is a sky painted on the wall.'],
+    [F, 'Do not tell Radiant.'],
+    [E, 'He is standing right behind you.'] ] },
+  { fight:['songbird', 'counselor', 'songbird'], floor:19 },
+  { floor:19, fork:[
+    { n:'The flower maze', d:'The hedges are cut in the shape of people. Very exact.', fight:['counselor', 'returned', 'wagon', 'songbird'], pages:2, bg:'garden' },
+    { n:'The shed', d:'Shovels in every size. All of them are clean, except one.', fight:['returned', 'volunteer'], rest:1, bg:'boiler' } ] },
+  { scene:'The Gardener', bg:'garden', cast:[R, 'sna', 'gardener'], lines:[
+    ['gardener', 'People want to leave, sometimes. So I plant them. Then they calm down.'],
+    ['sna', 'How many?'],
+    ['gardener', 'Look how green it is.'],
+    [R, 'You are not even a monster. You are just doing your job.'],
+    ['gardener', 'Thank you! Nobody ever says that.'] ] },
+  { fight:['songbird', 'gardener'], floor:19, boss:1, tips:['When his roses are up, whoever hits him gets hurt. That is a good round to heal, but do not get too comfortable.'] },
+  { scene:'The Last Door', bg:'stairs', cast:[F, R, 'thehost'], lines:[
+    'At the end of the garden stands a door. Just a door. It is the first one in this place that is closed.',
+    ['thehost', 'You are not happy. I can fix that. What do you need? A bigger bed? A different sky?'],
+    [R, 'I need to know what that hum is.'],
+    ['thehost', 'It is a lullaby.'],
+    [R, 'It is a generator. It is MY generator.'],
+    ['thehost', 'Then you should feel right at home.'] ] },
+  { fight:['returned', 'counselor', 'nicelamp'], floor:20 },
+  { scene:'The Host', bg:'stairs', cast:[F, B, 'thehost'], lines:[
+    ['thehost', 'We gave you a street. We gave you soup. We gave you a sun. Do you know how much a sun costs?'],
+    [B, 'The nine want to know who "we" is.'],
+    'The Host smiles. For a moment there is something behind the smile: a small red light, and a speaker.',
+    ['thehost', 'Fal-125 would like to keep you safe.{shake}'],
+    [F, 'There it is.'] ] },
+  { fight:['thehost'], floor:20, boss:1, tips:['At half health he stops being nice. Save a big move for that moment.'] },
+  { scene:'The stairs', bg:'stairs', cast:[F, R, E, B], lines:[
+    'The sun goes out. Then the street. Then the garden, one flower at a time. Only the door is left, and behind it: stairs, going down.',
+    ['thehost', 'Go on. Take the stairs. They will help you rest.'],
+    [B, 'The stairs go down. Everything always goes down.'],
+    [F, 'I know these stairs. I approved these stairs.'],
+    'He puts his hand on the wall. Under the wallpaper there is a yellow line.',
+    [F, 'We never left the building, Radiant. It let us run in a circle.'],
+    [R, 'Then we stop running.'],
+    'Somewhere far below, a calm voice comes on. A recording. It is almost happy.',
+    ['intercom', 'Welcome home, subjects. You have been away for eleven days.{dark}'] ] },
   { end:1 }
 ]; })();
 const joinAt = k => STEPS.findIndex(s => s.join === k);
+/* THE TEN MAIN WORLDS (the author's list). A world without chapters is shown as "not built yet". */
+const WORLD_NAMES = ['Containment Facility', 'Sewer Network', 'Beyond the Facility', 'The Safe Haven', 'Freedom at a Price', "Something Isn't Right", 'The Cult', 'The Climax', 'The Mushroom World', 'The Void'];
+
 /* THE SELECTION SCREEN: one card for each part of the game. from = the scene it starts with. foe = who waits at the end. */
 const CHAPTERS = [
   { n:'Prologue', from:'The crack', d:'How it started. Only story, no fights.', bg:'lake' },
@@ -401,7 +499,12 @@ const CHAPTERS = [
   { w:3, n:'Dead Forest', from:'Dead Forest', foe:'sharded', bg:'forest' },
   { w:3, n:'The Empty Village', from:'The Empty Village', foe:'warden2', bg:'village' },
   { w:3, n:'Last Checkpoint', from:'Last Checkpoint', foe:'foreman2', bg:'road' },
-  { w:3, n:'The Gate', from:'The Gate', foe:'gatekeeper', bg:'gate' }
+  { w:3, n:'The Gate', from:'The Gate', foe:'gatekeeper', bg:'gate' },
+  { w:4, n:'Welcome Street', from:'Welcome Street', foe:'greeter', bg:'welcome' },
+  { w:4, n:'The Dining Hall', from:'The Dining Hall', foe:'cook', bg:'dining' },
+  { w:4, n:'The Sleeping House', from:'The Sleeping House', foe:'nightnurse', bg:'sleep' },
+  { w:4, n:'The Garden', from:'The Garden', foe:'gardener', bg:'garden' },
+  { w:4, n:'The Last Door', from:'The Last Door', foe:'thehost', bg:'stairs' }
 ];
 CHAPTERS.forEach(c => { c.at = STEPS.findIndex(s => s.scene === c.from); });
 if (typeof module !== 'undefined') module.exports = { STEPS, CHAPTERS, joinAt };

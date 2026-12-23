@@ -1,6 +1,20 @@
 FAL-125 REMAKE: WHAT CHANGED
 The newest version is at the top.
 
+VERSION R7 (THE SAFE HAVEN, AND THE LIST OF ALL TEN WORLDS)
+- THE TEN WORLDS are on the selection screen now, like in your first game: 1 Containment Facility, 2 Sewer Network, 3 Beyond the Facility, 4 The Safe Haven, 5 Freedom at a Price, 6 Something Isn't Right, 7 The Cult, 8 The Climax, 9 The Mushroom World, 10 The Void. Worlds 5 to 10 are not built yet.
+- WORLD 4, THE SAFE HAVEN: 5 floors to walk through (Welcome Street, The Dining Hall, The Sleeping House, The Garden, The Last Door), 7 new enemies, 5 bosses, 5 painted places, 2 new songs. Everybody is so nice.
+  HOSPITALITY (from your lore): every round there is tea, which heals your team. But a hero who does not attack gets Comfortable, and at 3 he is too comfortable to move.
+- FOUR NEW HEROES, 22 now. SEVALIO heals with his own blood. CLAIRE squeaks louder every time she is hit. CLOAK turns enemies into bombs that grow every round. RENKU cuts through shields and mirrors.
+- THE TEAM PAGE shows Tank, Damage and Healer under each other, with how many you have. Tap a name to fold it.
+
+- REPAIRED: heroes you meet no longer stand in a white box.
+
+MADE UP BY CLAUDE IN R7, NOT CANON YET (change anything)
+- The Cook, Sister Goodnight and The Gardener. The Host as a television. (The Greeter, The Host, the neighbors, volunteers, counselors, songbirds and the wagon are from your first game.)
+- "Test 125": others came to the Haven before you, and all of them stayed. The Haven is in Sublevel 4.
+- How the four new heroes are found. All pictures of the enemies are temporary drawings.
+
 VERSION R6 (FUSION, CONTRACTS AND A NEW TEAM PAGE)
 - SPECIAL REWARDS. You choose 1 of 3 after a hard fight and after a floor boss. They only last until the end of the world you are in:
   RECRUITMENT CONTRACT: somebody joins as a FIFTH fighter. Even heroes you have not met yet.
@@ -96,5 +110,6 @@ MADE UP BY CLAUDE, NOT CANON YET (change anything)
 
 STILL MISSING
 - Attack and knocked-out pictures for Fuja. A real sprite for the Warden.
-- World 4 (The Safe Haven).
+- Worlds 5 to 10.
+- Sprites for World 4: Friendly Neighbor, Volunteer, Camp Counselor, Songbird, Welcome Wagon, Returned Subject, Nice Lamp, The Greeter, The Cook, Sister Goodnight, The Gardener, The Host.
 - Sprites for World 3: Loose Hound, Signal Crow, Stray Round, Floodlight Sentry, Fence Wraith, Null Soldier, Razorwire Husk, Checkpoint Turret, Bramblewalker, Houndmaster, Sharded Man, What Wears the Warden, The Last Checkpoint, Gatekeeper.

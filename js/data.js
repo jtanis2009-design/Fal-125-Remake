@@ -91,10 +91,30 @@ const HEROES = {
     meter:null, max:0,
     how:'Blind, gentle, and very friendly. Please do not hurt them.',
     passive:'Below 35% health they stop listening: they cannot heal any more, but Shriek hits three times as hard.',
-    moves:['click', 'still', 'shriek'], ult:'fullecho' }
+    moves:['click', 'still', 'shriek'], ult:'fullecho' },
+  sevalio: { type:'Human', name:'Sevalio', id:'0014', role:'Healer', title:'Patchwork Medic', color:'#5a8aff', hp:110, atk:12, size:.96,
+    meter:null, max:0,
+    how:'Stitches friends back together with his own blood. The worse it looks, the better he works.',
+    passive:'His healing is 40% stronger on friends below 40% health.',
+    moves:['kunai', 'transfuse', 'snare'], ult:'surgery' },
+  claire: { type:'Anomaly', name:'Claire', id:'0061', role:'Damage', title:'Not Here to Be Loved', color:'#ffd21e', hp:115, atk:13, size:.95,
+    meter:'Squeak', max:5,
+    how:'Nobody ever came to get her out of the closet. Hit her, and she only squeaks louder.',
+    passive:'Every move and every hit on her gives 1 Squeak.',
+    moves:['apple', 'closet', 'loved'], ult:'duck' },
+  cloak: { type:'Anomaly', name:'Cloak', id:'0021', role:'Damage', title:'Kinetic Blast', color:'#e05aff', hp:100, atk:13, size:.95,
+    meter:null, max:0,
+    how:'Everything he touches becomes a bomb. The longer it waits, the bigger it gets.',
+    passive:'Energy on an enemy grows by 1 at the end of every round, up to 9.',
+    moves:['touch', 'palm', 'kblast'], ult:'release' },
+  renku: { type:'Demon', name:'Renku', id:'0011', role:'Damage', title:'Void Slash', color:'#ff3a3a', hp:95, atk:15, size:.9,
+    meter:null, max:0,
+    how:'His blades cut through air, and through people like butter. Nothing can block them.',
+    passive:'Shields and mirrors do not stop him. His hits count double for breaking a red attack.',
+    moves:['vslash', 'aircut', 'sever'], ult:'collapse' }
 };
 /* from the front of the team to the back */
-const ORDER = ['fuja', 'sna', 'stitchheart', 'vor', 'caspic', 'redwalker', 'snavo', 'bearer', 'wugang', 'chaser', 'tulu', 'demure', 'soundemon', 'radiant', 'punchline', 'hush', 'lovesick', 'eyianix'], START = ['fuja', 'bearer', 'radiant', 'eyianix'];
+const ORDER = ['fuja', 'sna', 'stitchheart', 'vor', 'caspic', 'redwalker', 'snavo', 'bearer', 'wugang', 'chaser', 'tulu', 'renku', 'demure', 'claire', 'cloak', 'soundemon', 'radiant', 'sevalio', 'punchline', 'hush', 'lovesick', 'eyianix'], START = ['fuja', 'bearer', 'radiant', 'eyianix'];
 
 /* target: enemy, ally, self, all */
 const MOVES = {
@@ -153,6 +173,22 @@ const MOVES = {
   click:  { n:'Click', a:'sound', target:'ally', cd:0, d:'Finds a friend in the dark and heals them for 28%.' },
   still:  { n:'Hold Still', a:'glow', target:'ally', cd:3, d:'Nothing can hurt this friend for the rest of the round.' },
   shriek: { n:'Shriek', a:'sound', target:'all', cd:2, d:'Hurts every enemy. Terrible when they are not listening.' },
+  kunai:  { n:'Kunai Slice', a:'hit', target:'enemy', cd:0, d:'A quick cut.' },
+  transfuse:{ n:'Transfusion Stitch', a:'glow', target:'ally', cd:0, d:'Heals a friend for 32%. Costs 8% of his own health.' },
+  snare:  { n:'Thread Snare', a:'bolt', target:'enemy', cd:3, d:'Ties up an enemy: its next attack does half damage, and it is marked.' },
+  apple:  { n:"The Razor's Apple", a:'hit', target:'enemy', cd:0, d:'Offers an apple. It hurts, and the enemy is marked.' },
+  closet: { n:'Closet', a:'hit', target:'enemy', cd:3, d:'Drags an enemy into the dark. It loses its turn. A boss does half damage instead.' },
+  loved:  { n:"We're Not Here to Be Loved", a:'wave', target:'all', cd:0, need:3, d:'Spends ALL Squeak and hits every enemy. More Squeak, more damage.' },
+  touch:  { n:'Charged Touch', a:'hit', target:'enemy', cd:0, d:'Touches an enemy and leaves 2 Energy in it.' },
+  palm:   { n:'Grinding Palm', a:'wave', target:'all', cd:2, d:'Touches every enemy and leaves 1 Energy in each.' },
+  kblast: { n:'Kinetic Blast', a:'wave', target:'all', cd:0, prime:1, d:'All Energy on every enemy explodes.' },
+  vslash: { n:'Void Slash', a:'hit', target:'enemy', cd:0, d:'Cuts through an enemy, and half as hard through the one next to it.' },
+  aircut: { n:'Air Cutter', a:'wave', target:'all', cd:2, d:'Cuts the air itself. Hits every enemy.' },
+  sever:  { n:'Dimension Sever', a:'hit', target:'enemy', cd:3, d:'Cuts a line in space. A huge hit, and the enemy is marked.' },
+  surgery:  { n:'Emergency Surgery', a:'glow', ult:1, target:'all', d:'Everybody below 75% health is healed up to 75%, and everything bad is gone.' },
+  duck:     { n:'Nobody Came', a:'wave', ult:1, target:'all', d:'The loudest squeak in the world. Big damage to everybody, and her Squeak is full.' },
+  release:  { n:'Absolute Kinetic Release', a:'wave', ult:1, target:'all', d:'Puts 4 Energy in every enemy, and then sets all of it off.' },
+  collapse: { n:'Reality Collapse', a:'wave', ult:1, target:'all', d:'Cuts everything at once. Nothing can block it.' },
   moon:     { n:'Blood Moon', a:'wave', ult:1, target:'all', d:'Every enemy bleeds, and his Blood is full.' },
   twohearts:{ n:'Heart of the Room', a:'glow', ult:1, target:'all', d:'Everybody shares one heart: all friends heal 30%, and every Heartbeat wakes up.' },
   totalcancel:{ n:'Total Cancel', a:'wave', ult:1, target:'all', d:'Every enemy loses its turn (bosses do half damage). Everything bad on your team is gone, and his Disks are full.' },
@@ -195,6 +231,8 @@ const SIGNS = {
   lit:   ['In the light', 'Single attacks all go to this hero. In return this hero hits 30% harder.'],
   still: ['Safe', 'Nothing can hurt this friend this round.'],
   tie:   ['Tied', 'Stitchheart takes half of the damage.'],
+  prime: ['Energy', 'Explodes with Kinetic Blast. Grows every round.'],
+  comfy: ['Comfortable', 'Attack somebody to wake up. At 3, this hero is too comfortable to move.'],
   grip:  ['Held', 'Can only hit Sna this round, for half damage.']
 };
 
@@ -262,7 +300,25 @@ const FOES = {
   gatekeeper:{ type:'Demon', name:'The Gatekeeper', boss:1, hp:780, atk:11.5, size:1.46,
     moves:[{ n:'Slam', hit:1.35, fx:'bash' }, { n:'Swing the gate', hit:.65, who:'all', fx:'bash' }, { n:'Almost free', self:'rage' }],
     half:{ say:'The Gatekeeper: "Nobody ever ASKED what is behind it. Why does nobody ever ask?"',
-      moves:[{ n:'OPEN THE GATE', charge:.1, hit:1.2, who:'all', fx:'burst' }, { n:'Last call', call:'fencewraith' }, { n:'Two keys', hit:1.05, who:'two', put:'tangle', fx:'bash' }, { n:'Swing the gate', hit:.7, who:'all', fx:'bash' }] } }
+      moves:[{ n:'OPEN THE GATE', charge:.1, hit:1.2, who:'all', fx:'burst' }, { n:'Last call', call:'fencewraith' }, { n:'Two keys', hit:1.05, who:'two', put:'tangle', fx:'bash' }, { n:'Swing the gate', hit:.7, who:'all', fx:'bash' }] } },
+
+  /* ---- World 4: the Safe Haven. All of it is kind. That is the point. ---- */
+  neighbor:{ type:'Human', name:'Friendly Neighbor', hp:78, atk:10, size:.94, moves:[{ n:'Waves hello', hit:1, fx:'bash' }, { n:'Casserole', hit:.45, who:'all', put:'spore', fx:'burst' }] },
+  volunteer:{ type:'Human', name:'Volunteer', hp:70, atk:10, size:.92, moves:[{ n:'Just sign here', hit:.7, put:'tangle', fx:'eye' }, { n:'Helps you stay', hit:1.2, fx:'claw' }] },
+  counselor:{ type:'Human', name:'Camp Counselor', hp:104, atk:11, size:1.04, moves:[{ n:'High five', hit:1.25, fx:'bash' }, { n:'GROUP HUG', charge:.2, hit:.9, who:'all', fx:'bash' }] },
+  songbird:{ type:'Animalistic', name:'Songbird', hp:48, atk:9, size:.74, float:1, moves:[{ n:'The same song', squad:'rage' }, { n:'Peck', hit:1.15, fx:'claw' }] },
+  wagon:{ type:'Machine', name:'Welcome Wagon', hp:112, atk:11, size:.92, moves:[{ n:'Sorry! Sorry!', hit:1.2, fx:'bash' }, { n:'Free pie', heal:.25 }] },
+  returned:{ type:'Hybrid', name:'Returned Subject', hp:84, atk:11, size:.92, moves:[{ n:'Come home', hit:1, put:'tangle', fx:'claw' }, { n:'Holds on', hit:.8, drain:1, fx:'claw' }] },
+  nicelamp:{ type:'Machine', name:'Nice Lamp', hp:56, atk:8, size:.96, moves:[{ n:'Warm light', hit:.35, who:'all', put:'mark', fx:'eye' }, { n:'Hum', hit:1.1, fx:'zap' }] },
+
+  greeter:{ type:'Human', name:'The Greeter', boss:1, hp:490, atk:9.5, size:1.3, moves:[{ n:'Shakes your hand', hit:1.3, put:'tangle', fx:'claw' }, { n:'Another neighbor!', call:'neighbor' }, { n:'WELCOME WELCOME WELCOME', charge:.1, hit:1.1, who:'all', fx:'burst' }] },
+  cook:{ type:'Human', name:'The Cook', boss:1, hp:600, atk:11, size:1.34, moves:[{ n:'Tastes you', hit:1.25, drain:.6, fx:'claw' }, { n:'Second helping', hit:.4, who:'all', put:'spore', fx:'burst' }, { n:'DINNER IS SERVED', charge:.1, hit:1.7, put:'lock', fx:'bash' }] },
+  nightnurse:{ type:'Angel', name:'Sister Goodnight', boss:1, hp:600, atk:10.5, size:1.34, moves:[{ n:'Tucks you in', hit:1.1, put:'tangle', fx:'claw' }, { n:'Lullaby', hit:.5, who:'all', put:'mark', fx:'spore' }, { n:'LIGHTS OUT', charge:.1, hit:1.15, who:'all', fx:'spore' }, { n:'A little nap', heal:.3 }] },
+  gardener:{ type:'Hybrid', name:'The Gardener', boss:1, hp:640, atk:11, size:1.38, moves:[{ n:'Prunes', hit:1.3, fx:'claw' }, { n:'Plants somebody', call:'returned' }, { n:'Bee-friendly roses', self:'mirror' }, { n:'HARVEST', charge:.1, hit:1.1, who:'all', fx:'claw' }] },
+  thehost:{ type:'Virtual', name:'The Host', boss:1, hp:840, atk:11, size:1.46,
+    moves:[{ n:"You're home", hit:1.3, put:'tangle', fx:'claw' }, { n:'Stay a while', hit:.55, who:'all', put:'mark', fx:'spore' }, { n:'Calls the family', call:'neighbor' }],
+    half:{ say:'The Host: "Please return to your table. Please return. Please return to your cell."',
+      moves:[{ n:'NOBODY LEAVES', charge:.1, hit:1.2, who:'all', fx:'burst' }, { n:'Two warm hands', hit:1.05, who:'two', fx:'claw' }, { n:"You're home", hit:1.5, put:'lock', fx:'bash' }, { n:'Stay a while', hit:.6, who:'all', put:'mark', fx:'spore' }] } }
 };
 
 /* PAGES FROM THE NOTEBOOK: pick 1 of 3 after a fight. who = whose move it changes (null = everyone) */
@@ -307,6 +363,10 @@ const PAGES = {
   p1:{ who:'punchline', n:'One more!', d:'Tell a Joke makes two funny things happen.' }, p2:{ who:'punchline', n:'Belly laugh', d:'His healing always rolls high.' },
   l1:{ who:'lovesick', n:'Growing family', d:'Takeover is ready 1 round sooner, and the taken enemy hits twice as hard.' }, l2:{ who:'lovesick', n:'Bright light', d:'Healing Light also heals the most hurt other friend for half.' },
   q1:{ who:'hush', n:'Good listener', d:'Click also gives 12 armor.' }, q2:{ who:'hush', n:'Soft steps', d:'They only stop listening below 15% health, but Shriek is always 50% stronger.' },
+  sv1:{ who:'sevalio', n:'Blood bank', d:'Transfusion Stitch costs him nothing.' }, sv2:{ who:'sevalio', n:'Spare thread', d:'Thread Snare also hits the enemy next to it.' },
+  cl1:{ who:'claire', n:'Loud duck', d:'She starts every fight with 3 Squeak.' }, cl2:{ who:'claire', n:'Bigger closet', d:'Closet is ready every 2nd round.' },
+  ck1:{ who:'cloak', n:'Static hands', d:'Every enemy starts with 2 Energy.' }, ck2:{ who:'cloak', n:'Chain reaction', d:'Energy explodes 30% harder.' },
+  rk1:{ who:'renku', n:'Sharper than air', d:'Void Slash cuts the second enemy just as hard.' }, rk2:{ who:'renku', n:'Finish it', d:'He hits 40% harder on enemies below half health.' },
   z1:{ who:null, again:1, n:'Extra rations', d:'Everybody gets 6 more health. You can find this page again and again.' },
   z2:{ who:null, again:1, n:'Practice', d:'Everybody hits 4% harder. You can find this page again and again.' },
   z3:{ who:null, again:1, n:'Clean bandages', d:'All healing is 6% stronger. You can find this page again and again.' },
@@ -328,11 +388,12 @@ const beats = (a, b) => { const i = TYPES.findIndex(t => t[0] === a); return i >
 const typeHit = (a, b) => Math.max(...typesOf(a).map(x => Math.min(...typesOf(b).map(y => beats(x, y) ? 1.3 : beats(y, x) ? .8 : 1))));
 
 const DIFF = { easy:{ n:'Easy', dmg:.55 }, normal:{ n:'Normal', dmg:1 }, hard:{ n:'Hard', dmg:1.5 } };
-const FLOOR_NAMES = ['Breakout', 'Cell Block', 'Laboratory', 'Ventilation', 'Reactor Core', "Warden's Office", 'Storm Drain', 'Second Cell Block', 'Pump Station', 'Spore Garden', 'Drowned Cathedral', 'The Fence', 'Dead Forest', 'The Empty Village', 'Last Checkpoint', 'The Gate'];
-const FLOOR_BG = ['cell', 'cell', 'lab', 'vent', 'reactor', 'office', 'drain', 'block', 'pump', 'spore', 'church', 'fence', 'forest', 'village', 'road', 'gate'];
-const LIGHT = 11;   /* from this floor on, a searchlight picks one hero every round */
+const FLOOR_NAMES = ['Breakout', 'Cell Block', 'Laboratory', 'Ventilation', 'Reactor Core', "Warden's Office", 'Storm Drain', 'Second Cell Block', 'Pump Station', 'Spore Garden', 'Drowned Cathedral', 'The Fence', 'Dead Forest', 'The Empty Village', 'Last Checkpoint', 'The Gate', 'Welcome Street', 'The Dining Hall', 'The Sleeping House', 'The Garden', 'The Last Door'];
+const FLOOR_BG = ['cell', 'cell', 'lab', 'vent', 'reactor', 'office', 'drain', 'block', 'pump', 'spore', 'church', 'fence', 'forest', 'village', 'road', 'gate', 'welcome', 'dining', 'sleep', 'garden', 'stairs'];
+const LIGHT = 11;   /* World 3 (floors 11 to 15): a searchlight picks one hero every round */
+const HAVEN = 16;   /* World 4 (floors 16 to 20): tea heals everybody, but who does not attack gets Comfortable */
 const WET = 6;   /* from this floor on, the water rises every 3rd round */
-const FLOOR_HP = [.72, 1.15, 1.45, 1.75, 2.1, 2.4, 2.4, 2.5, 2.65, 2.8, 2.95, 3.05, 3.15, 3.25, 3.35, 3.45];    /* how much health normal enemies have on each floor (bosses have their own number) */
-const FLOOR_ATK = [.85, 1.9, 2.5, 2.7, 3, 3.1, 3.2, 3.3, 3.4, 3.55, 3.7, 3.75, 3.85, 3.95, 4.05, 4.15];   /* how hard enemies hit on each floor */
+const FLOOR_HP = [.72, 1.15, 1.45, 1.75, 2.1, 2.4, 2.4, 2.5, 2.65, 2.8, 2.95, 3.05, 3.15, 3.25, 3.35, 3.45, 3.55, 3.65, 3.75, 3.85, 3.95];    /* how much health normal enemies have on each floor (bosses have their own number) */
+const FLOOR_ATK = [.85, 1.9, 2.5, 2.7, 3, 3.1, 3.2, 3.3, 3.4, 3.55, 3.7, 3.75, 3.85, 3.95, 4.05, 4.15, 4.2, 4.3, 4.4, 4.5, 4.6];   /* how hard enemies hit on each floor */
 const BOSS_HP = 1.35, BOSS_ATK = 1.2;
-if (typeof module !== 'undefined') module.exports = { TYPES, SWAP, typesOf, typeOf, beats, typeHit, HEROES, ORDER, START, WET, LIGHT, MOVES, SIGNS, FOES, PAGES, DIFF, FLOOR_NAMES, FLOOR_BG, FLOOR_HP, FLOOR_ATK, BOSS_HP, BOSS_ATK };
+if (typeof module !== 'undefined') module.exports = { TYPES, SWAP, typesOf, typeOf, beats, typeHit, HEROES, ORDER, START, WET, LIGHT, HAVEN, MOVES, SIGNS, FOES, PAGES, DIFF, FLOOR_NAMES, FLOOR_BG, FLOOR_HP, FLOOR_ATK, BOSS_HP, BOSS_ATK };
