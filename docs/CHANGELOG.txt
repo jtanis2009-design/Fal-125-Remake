@@ -1,6 +1,14 @@
 FAL-125 REMAKE: WHAT CHANGED
 The newest version is at the top.
 
+VERSION R8 (LESS WALKING, MORE FIGHTING)
+- EVERY FLOOR IS SHORTER: the way to the boss is 2 rooms now, not 5 or 6. No more keys, switches and locked doors.
+- MORE FIGHTS: there is always a second fight on the way, so every floor has at least 3 fights. With the side doors there are 4 or 5.
+- Enemies stand close to where you walk in, and walking into them starts the fight at once. Everybody walks 50% faster.
+- Side doors say what is behind them: "Rest" or "Hard fight". You may skip both. The hidden room is always behind the hard fight.
+- All new heroes, notes, people and hidden rooms are still there. New heroes always stand in the second room, on your way.
+- Your heroes talk after the fight now, not while enemies wait.
+
 VERSION R7 (THE SAFE HAVEN, AND THE LIST OF ALL TEN WORLDS)
 - THE TEN WORLDS are on the selection screen now, like in your first game: 1 Containment Facility, 2 Sewer Network, 3 Beyond the Facility, 4 The Safe Haven, 5 Freedom at a Price, 6 Something Isn't Right, 7 The Cult, 8 The Climax, 9 The Mushroom World, 10 The Void. Worlds 5 to 10 are not built yet.
 - WORLD 4, THE SAFE HAVEN: 5 floors to walk through (Welcome Street, The Dining Hall, The Sleeping House, The Garden, The Last Door), 7 new enemies, 5 bosses, 5 painted places, 2 new songs. Everybody is so nice.

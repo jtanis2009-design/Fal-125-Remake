@@ -12,11 +12,11 @@ for (const f in MAPS) {
   }
   for (let again = true; again;) { again = false; for (const id of [...seen]) { const r = m.rooms[id];
     for (const [i, t] of (r.things || []).entries()) if ((['key', 'lever'].includes(t.k) || t.key) && !have.has(id + i)) { have.add(id + i); again = true; }
-    for (const d of r.doors) { if (d.need && have.size < d.need) continue; if (d.to === 'boss') { boss = boss || have.size; } else if (!seen.has(d.to)) { seen.add(d.to); again = true; } } } if (++n > 99) break; }
-  const rec = Object.values(m.rooms).flatMap(r => (r.things || []).filter(t => t.k === 'recruit').map(t => [t.hero, r])); for (const [h, r] of rec) { met.push(h); if (!HEROES[h]) no(`floor ${f}: unknown hero ${h}`); if (r.foe && !r.foe.main) no(`floor ${f}: ${h} is behind a fight you may skip`); }
+    for (const d of r.doors) { if (d.need && have.size < d.need) continue; if (d.to === 'boss') { boss = true; } else if (!seen.has(d.to)) { seen.add(d.to); again = true; } } } if (++n > 99) break; }
+  const rec = Object.values(m.rooms).flatMap(r => (r.things || []).filter(t => t.k === 'recruit').map(t => [t.hero, r])); for (const [h, r] of rec) { met.push(h); if (!HEROES[h]) no(`floor ${f}: unknown hero ${h}`); if (r.foe && !r.foe.main && !r.foe.must) no(`floor ${f}: ${h} is behind a fight you may skip`); }
   if (!boss) no(`floor ${f}: the boss cannot be reached`); if (seen.size !== Object.keys(m.rooms).length) no(`floor ${f}: some rooms cannot be reached`);
   if (!Object.values(m.rooms).some(r => r.foe?.main)) no(`floor ${f}: no first fight`);
-  console.log(`floor ${f} ${FLOOR_NAMES[f]}: ${seen.size} rooms, ${have.size} keys`);
+  { const way = Object.values(m.rooms).filter(r => r.foe?.main || r.foe?.must).length; if (way !== 2 || Object.keys(m.rooms).length > 5) no(`floor ${f}: keep it short: 2 fights on the way, 5 rooms at most`); console.log(`floor ${f} ${FLOOR_NAMES[f]}: ${Object.values(m.rooms).filter(r => r.foe).length + 1} fights`); }
 }
 for (const h of ORDER) { const n = met.filter(x => x === h).length + START.includes(h) + STEPS.some(s => s.join === h); if (n !== 1) no(`${h} can be met ${n} times`); }
 console.log(bad ? bad + ' problems' : 'All maps are fine.'); process.exit(bad ? 1 : 0);

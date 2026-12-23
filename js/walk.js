@@ -7,23 +7,24 @@ const Walk = (() => {
   const dims = () => { const w = $('#walk').clientWidth, h = $('#walk').clientHeight, W = Math.max(w, h * 16 / 9), u = Math.min(h * .33, W * .165, w * .42); return { w, h, W, u }; };
 
   function enter(st) {
-    const f = st.floor; M = MAPS[f]; if (!P() || P().f !== f) S.map = { f, room:M.start, x:.14, done:[], got:[], seen:[], open:[], keys:0 };
+    const f = st.floor; M = MAPS[f]; if (P() && P().f === f && P().v !== 8) S.map = { f, v:8, room:'a', x:.3, done:P().done.length ? ['a'] : [], got:[], seen:[], open:[], said:[], keys:0 };   /* a walk from before the short floors (R8) */
+    if (!P() || P().f !== f) S.map = { f, v:8, room:M.start, x:.14, done:[], got:[], seen:[], open:[], said:[], keys:0 };
     if (st.fork && !P().done.length) P().done.push(Object.keys(M.rooms).find(k => M.rooms[k].foe?.main));   /* a save from before the maps: the first fight was already won */
     B = null; app.classList.remove('dark', 'foeTurn'); mode('walk'); Rooms.on(null, 'cell'); Sound.music(f >= HAVEN ? 'haven' : f >= LIGHT ? 'night' : f >= WET ? 'sewer' : 'deep'); $('#where').textContent = FLOOR_NAMES[f]; $('#dots').innerHTML = ''; bar();
-    show_(P().room, P().x); if (!S.walked) { S.walked = 1; save(); hint('Tap where you want to go, or use the arrow keys. Tap things to look at them.', 7000); }
+    show_(P().room, P().x); if (!S.walked) { S.walked = 1; save(); hint('Tap where you want to go, or use the arrow keys. Walk into enemies to fight them.', 6000); }
   }
   function go(to, from) { const r = M.rooms[to], d = r.doors.find(q => q.to === from), px = !d ? .12 : d.side === 'L' ? .1 : d.side === 'R' ? .9 : d.x; Sound.play('page'); if (!calm && !quick()) $('#walk').animate([{ opacity:0 }, { opacity:1 }], { duration:260 }); show_(to, px); }
   function show_(k, px) {
     id = k; room = M.rooms[k]; x = px; goal = want = null; dir = px > .5 ? -1 : 1; P().room = k; const fresh = !P().seen.includes(k); if (fresh) P().seen.push(k); Rooms.on(null, room.bg); build(); save(); mini(); live = true; frame(0, 1); el('#rname').textContent = room.n;
     if (room.secret && fresh) { S.secrets = [...new Set([...(S.secrets || []), P().f])]; save(); }
-    talkNo++; if (fresh && room.say) talk(room.say.filter(l => souls().includes(l[0])), talkNo);
+    talkNo++; if (room.say && !P().said.includes(k) && (!room.foe || done(k))) P().said.push(k), talk(room.say.filter(l => souls().includes(l[0])), talkNo);
   }
   /* everything in the room you can use: x, what the button says, what it does */
   function build() {
     items = []; const box = el('#stuff'); box.innerHTML = '';
     const add = (o, html, cls, bottom, z) => { const e = document.createElement('button'); e.className = 'thing ' + cls; e.innerHTML = html; e.style.left = o.x * 100 + '%'; e.style.bottom = bottom + '%'; e.style.zIndex = z; e.tabIndex = -1; e.dataset.i = items.length; o.el = e; items.push(o); box.append(e); };
     for (const d of room.doors) {
-      const key = id + '>' + d.to, boss = d.to === 'boss', name = boss ? 'The way to the boss' : P().seen.includes(d.to) ? M.rooms[d.to].n : '?', shut = d.need && P().keys < d.need, hid = d.hide && !P().open.includes(key);
+      const key = id + '>' + d.to, boss = d.to === 'boss', to = M.rooms[d.to], name = boss ? 'Boss' : P().seen.includes(d.to) || d.side === 'L' ? to.n : to.secret ? 'Hidden room' : to.foe && fightOf(to.foe).hard ? 'Hard fight' : d.side === 'D' ? 'Rest' : 'Go on', shut = d.need && P().keys < d.need, hid = d.hide && !P().open.includes(key);
       const o = { x:d.side === 'L' ? .03 : d.side === 'R' ? .97 : d.x, d, kind:'door', shut, boss, fresh:!boss && !P().seen.includes(d.to) };
       if (hid) { o.kind = 'crack'; o.x = d.side === 'D' ? d.x : .9; o.fresh = true; o.label = 'Look at the wall'; o.run = () => { P().open.push(key); Sound.play('broke'); hint('The wall moves. A hidden room!'); rebuild(); save(); }; add(o, `<img src="${Things('crack')}" alt="A crack in the wall">`, 'crack', 40, 2); continue; }
       o.label = shut ? 'Locked' : boss ? 'Go to the boss' : d.side === 'D' ? 'Go in' : 'Go on';
@@ -45,8 +46,8 @@ const Walk = (() => {
       add(o, t.k === 'person' ? `<img class="who" src="${pic(t.sprite)}" alt="Somebody">` : `<img src="${Things(used && ['lever', 'locker'].includes(t.k) ? t.k + '_used' : t.k)}" alt="${o.label}">`, t.k + (used ? ' used' : ''), t.k === 'person' ? 17 : 25, 4);
     });
     if (room.foe && !done(id)) { const f = fightOf(room.foe), o = { x:room.foe.x, kind:'foe', fresh:true, label:'Fight', block:1 };
-      o.run = () => sheet(`<h2>${room.n}</h2><p>${f.hard ? '<b class="hard">A hard fight.</b> You do not have to win this one to go on.' : f.rest ? '<b class="calmw">An easy fight.</b> Everybody rests a little afterwards.' : 'They stand in the way.'}</p><div class="enemies">${f.fight.map(k => `<div><img src="${pic(k)}" alt=""><b>${FOES[k].name}</b>${chip(FOES[k].type)}</div>`).join('')}</div><button class="btn main" id="ok">Fight</button>${roster().length > 4 ? '<button class="btn alt" id="swap">Change the team</button>' : ''}<button class="btn alt" id="no">Not yet</button>`,
-        { ok:() => { P().x = x; save(); live = false; startFight({ ...f, floor:P().f, map:id, bg:room.bg }); }, no:() => {}, swap:() => teamSheet('Change the team', '', () => { bar(); build(); o.run(); }) });
+      /* walking into them starts the fight at once: no extra screen (the author wants the fights to come first) */
+      o.run = () => { P().x = room.foe.x; save(); live = false; if (!calm && !quick()) flash('#fff', .8); Sound.play('ult'); startFight({ ...f, floor:P().f, map:id, bg:room.bg }); };
       add(o, `<span class="lbl red">${f.hard ? 'Hard fight' : f.rest ? 'Easy fight' : 'Fight'}</span><span class="mob">${f.fight.map((k, i) => `<img src="${pic(k)}" alt="${FOES[k].name}" style="height:${FOES[k].size * 92}%;animation-delay:${-i * .7}s">`).join('')}</span>`, 'foes', 12, 6); }
     team().forEach((k, i) => { const e = document.createElement('div'); e.className = 'wk'; e.dataset.k = k; e.style.zIndex = 12 - i; e.innerHTML = `<img src="${pic(k)}" alt="${HEROES[k].name}" style="height:${HEROES[k].size * 100}%">`; box.append(e); });
   }
@@ -64,13 +65,13 @@ const Walk = (() => {
 
   const nearest = () => items.filter(o => Math.abs(o.x - x) < (o.block ? .13 : .06)).sort((a, b) => (b.block || 0) - (a.block || 0) || Math.abs(a.x - x) - Math.abs(b.x - x))[0];
   function use(o) { if (o) { goal = want = null; o.run(); } }
-  function step(dx) { const foe = items.find(o => o.block); let nx = Math.max(.03, Math.min(.97, x + dx)); if (foe) { const side = x <= foe.x ? -1 : 1, lim = foe.x + side * .115; if (side < 0 ? nx > lim : nx < lim) { nx = lim; if (want === foe) { x = nx; use(foe); return; } goal = null; } } x = nx; }
+  function step(dx) { const foe = items.find(o => o.block); let nx = Math.max(.03, Math.min(.97, x + dx)); if (foe) { const side = x <= foe.x ? -1 : 1, lim = foe.x + side * .115; if (side < 0 ? nx > lim : nx < lim) { x = lim; use(foe); return; } } x = nx; }
   function frame(ms, still) {
     if (!still) { requestAnimationFrame(frame); if (!live || app.dataset.mode !== 'walk') { last = ms; return; } }
     const g = dims(), dt = Math.min(.05, (ms - last) / 1000 || 0); if (!still) last = ms; const busyNow = $('#sheet').classList.contains('on'); let mv = 0;
     if (!still && !busyNow) {
       const k = (held.r ? 1 : 0) - (held.l ? 1 : 0); if (k) { goal = want = null; mv = k; } else if (goal != null) mv = Math.abs(goal - x) < .008 ? 0 : Math.sign(goal - x);
-      if (mv) { dir = mv; const v = g.u * 2.4 / g.W * dt * mv; step(goal != null && Math.abs(goal - x) < Math.abs(v) ? goal - x : v); if (app.dataset.mode !== 'walk') return; }
+      if (mv) { dir = mv; const v = g.u * 3.7 / g.W * dt * mv; step(goal != null && Math.abs(goal - x) < Math.abs(v) ? goal - x : v); if (app.dataset.mode !== 'walk') return; }
       if (goal != null && Math.abs(goal - x) < .009) { const w = want; goal = want = null; if (w) return use(w); }
       if (k && (x <= .031 || x >= .969)) { const o = items.find(o => o.kind === 'door' && o.d.side === (x < .5 ? 'L' : 'R')); if (o && !o.shut && !o.boss) return use(o); }
     }
@@ -88,7 +89,7 @@ const Walk = (() => {
   let act = null;
   function start() {
     requestAnimationFrame(frame); const w = $('#walk'); el('#act').onclick = e => { e.stopPropagation(); Sound.wake(); use(act); };
-    w.onpointerdown = e => { if (e.target.closest('#act')) return; e.preventDefault(); document.activeElement?.blur(); Sound.wake(); const g = el('#world').getBoundingClientRect(), t = e.target.closest('.thing'); want = t ? items[+t.dataset.i] : null; goal = want ? want.x : Math.max(.04, Math.min(.96, (e.clientX - g.left) / g.width)); const foe = items.find(o => o.block); if (want && foe && want !== foe && (x < foe.x) !== (want.x < foe.x)) { want = foe; goal = foe.x; hint('They are in the way.'); } if (want && Math.abs(goal - x) < .01) { const q = want; use(q); } };
+    w.onpointerdown = e => { if (e.target.closest('#act')) return; e.preventDefault(); document.activeElement?.blur(); Sound.wake(); const g = el('#world').getBoundingClientRect(), t = e.target.closest('.thing'); want = t ? items[+t.dataset.i] : null; goal = want ? want.x : Math.max(.04, Math.min(.96, (e.clientX - g.left) / g.width)); const foe = items.find(o => o.block); if (want && foe && want !== foe && (x < foe.x) !== (want.x < foe.x)) { want = foe; goal = foe.x;  } if (want && Math.abs(goal - x) < .01) { const q = want; use(q); } };
     const K = { ArrowLeft:'l', a:'l', A:'l', ArrowRight:'r', d:'r', D:'r' };
     addEventListener('keydown', e => { if (app.dataset.mode !== 'walk') return; if ($('#sheet').classList.contains('on')) return; if (K[e.key]) { held[K[e.key]] = 1; e.preventDefault(); } if (['ArrowUp', 'w', 'e', ' ', 'Enter'].includes(e.key) && !e.repeat && document.activeElement?.tagName !== 'BUTTON') { e.preventDefault(); use(act); } if (e.key === 'Escape') menu(); });
     addEventListener('keyup', e => { if (K[e.key]) held[K[e.key]] = 0; }); addEventListener('blur', () => { held.l = held.r = 0; }); addEventListener('resize', () => { if (app.dataset.mode === 'walk') frame(0, 1); });
