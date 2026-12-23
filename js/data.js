@@ -208,13 +208,50 @@ const HEROES = {
     meter:null, max:0,
     how:'Whatever he paints, comes true. He paints wounds shut, and he paints attacks away.',
     passive:'His paint never runs out: Paint Over is always ready, and removes everything bad.',
-    moves:['paintover', 'paintwall', 'pdream'], ult:'masterpiece' }
+    moves:['paintover', 'paintwall', 'pdream'], ult:'masterpiece' },
+  /* World 8 */
+  envival: { type:'Hybrid', name:'Envival', id:'0054', role:'Tank', title:'Borrowed Body', color:'#e08a3a', hp:150, atk:15, size:1.06,
+    meter:'Parts', max:5,
+    how:'Whenever anybody falls, friend or enemy, he takes a part and grows.',
+    passive:'Each Part makes him hit 6% harder and take 5% less damage. Taking one heals him 10%.',
+    moves:['bclaws', 'wmantle', 'takeit'], ult:'alltheirs' },
+  devic: { type:'Hybrid', name:'Abomination Devic', short:'Devic', id:'0025', role:'Tank', title:'Forced Fusion', color:'#9a5ad0', hp:156, atk:14, size:1.06,
+    meter:'Fusion', max:5,
+    how:'Sews enemies together. What hurts one of them, hurts all of them.',
+    passive:'Every hit on him gives 1 Fusion, and each Fusion gives him 3 armor at the start of a round.',
+    moves:['fclaw', 'weld', 'sewup'], ult:'abomination' },
+  clownx2: { type:'Human', name:'Clown.x2', id:'0092', role:'Damage', title:'The Understudy', color:'#d8404a', hp:100, atk:21, size:.96,
+    meter:null, max:0,
+    how:'Splits in two. While his double is there, he does every attack twice.',
+    passive:'The first attack on him in every round hits the double instead, as long as he has one.',
+    moves:['clawmark', 'duplicate', 'finale'], ult:'curtain' },
+  smileywires: { type:'Virtual', name:'Smiley.wires', short:'Smiley.w', id:'0067', role:'Damage', title:'Power Outage', color:'#f04a5a', hp:98, atk:20, size:.94,
+    meter:'Load', max:5,
+    how:'Every move loads him up. Then he overloads, and takes the enemies down with him.',
+    passive:'Every move gives 1 Load. Hacked enemies hit 30% weaker, and he hits them 25% harder.',
+    moves:['packet', 'hack', 'overload'], ult:'fatal' },
+  seam: { type:'Virtual', name:'Seam', id:'0049', role:'Healer', title:'Missing Texture', color:'#ff3ad0', hp:104, atk:13, size:.94,
+    meter:'Missing', max:5,
+    how:'The more of her is missing, the better she repairs others.',
+    passive:'Every move costs her a piece: +1 Missing. Each one makes her healing 7% stronger.',
+    moves:['checker', 'rerender', 'reload'], ult:'loadall' },
+  ghost: { type:'Virtual', name:'Ghost', id:'0072', role:'Healer', title:'Save File', color:'#8ae05a', hp:100, atk:13, size:.92,
+    meter:'Tapes', max:5,
+    how:'Saves a friend. If that friend falls, the save is loaded and they stand up again.',
+    passive:'Every move records a Tape. With 2 Tapes a friend can move one more time.',
+    moves:['deadair', 'savefile', 'rewind'], ult:'lastsave' },
+  blackbird: { type:'Animalistic', name:'Blackbird', id:'0113', role:'Healer', title:'The Moss', color:'#5aa04a', hp:110, atk:14, size:1,
+    meter:null, max:0,
+    how:'Its moss heals everybody, again and again. It just wants friends.',
+    passive:'Its healing is 6% stronger for every friend still standing. When a copy falls, it is sad, and everybody heals 5%.',
+    moves:['mosswhip', 'mossin', 'mossspray'], ult:'everyone' }
 };
 /* from the front of the team to the back */
-const ORDER = ['fuja', 'limit', 'lycion', 'eyeofsin', 'xainbow', 'sna', 'stitchheart', 'vor', 'glitch', 'dollion', 'flick', 'goodbye', 'weepingangel', 'caspic', 'redwalker', 'snavo', 'bearer', 'wugang', 'chaser', 'tulu', 'renku', 'gutter', 'demure', 'claire', 'cloak', 'marrowline', 'gloom', 'toon', 'ronin', 'soundemon', 'radiant', 'copyright', 'ano', 'sevalio', 'punchline', 'hush', 'lovesick', 'painter', 'rainbowripper', 'serpentine', 'eyianix'], START = ['fuja', 'bearer', 'radiant', 'eyianix'];
+const ORDER = ['fuja', 'limit', 'lycion', 'eyeofsin', 'xainbow', 'sna', 'stitchheart', 'vor', 'glitch', 'dollion', 'flick', 'envival', 'devic', 'goodbye', 'weepingangel', 'caspic', 'redwalker', 'snavo', 'bearer', 'wugang', 'chaser', 'tulu', 'renku', 'gutter', 'demure', 'claire', 'cloak', 'marrowline', 'gloom', 'toon', 'ronin', 'clownx2', 'smileywires', 'soundemon', 'radiant', 'copyright', 'ano', 'sevalio', 'punchline', 'hush', 'lovesick', 'painter', 'rainbowripper', 'seam', 'ghost', 'blackbird', 'serpentine', 'eyianix'], START = ['fuja', 'bearer', 'radiant', 'eyianix'];
 
 /* target: enemy, ally, self, all */
 const MOVES = {
+  ask:    { n:'That is not them!', target:'ally', cd:0, d:'World 8: point at somebody in your team who is not who they say they are.' },
   gnaw:   { n:'Hungry Gnaw', target:'enemy', cd:0, d:'Bite an enemy. Heals Fuja for 50% of the damage.' },
   horizon:{ n:'Event Horizon', target:'self', cd:2, d:'This round every enemy attack is pulled into Fuja at half damage. Each one fills his Stomach.' },
   devour: { n:'Devour', target:'enemy', cd:2, d:'Eats an enemy below the white line. Gone, and Fuja heals and grows. Otherwise a strong hit.' },
@@ -358,6 +395,34 @@ const MOVES = {
   givec:    { n:'Give Colour', a:'glow', target:'ally', need:1, d:'Uses 1 Colour. Heals a friend 28%.' },
   machine:  { n:'Rainbow Machine', a:'glow', target:'all', need:2, d:'Needs 2 Colours and uses all of them: everybody heals 5%, and 5% more for each.' },
   everycolour:{ n:'Every Colour at Once', a:'glow', ult:1, target:'all', d:'Everybody heals 35%. Every enemy goes grey and gets hit. The machine is full.' },
+bclaws:   { n:'Borrowed Claws', a:'hit', target:'enemy', d:'Claws that used to be someone else\'s. Below half health, he takes a Part: +1.' },
+  wmantle:  { n:'Wing Mantle', a:'glow', target:'self', cd:2, d:'All single attacks go to Envival this round, and do 25% less. Everybody else gets 12 armor.' },
+  takeit:   { n:"Take What's Theirs", a:'hit', target:'enemy', cd:2, d:'Tears something off: a strong hit, heals him 14%, and marks the enemy. +1 Part.' },
+  alltheirs:{ n:'Everything They Had', a:'wave', ult:1, target:'all', d:'Uses all Parts: hits every enemy, harder for each Part, and heals him 30%.' },
+  fclaw:    { n:'Forced Claw', a:'hit', target:'enemy', d:'Hits an enemy and the one next to it. +1 Fusion.' },
+  weld:     { n:'Weld', a:'glow', target:'ally', cd:2, d:'Welds armor onto a friend and himself: 22 each, and 3 more for each Fusion.' },
+  sewup:    { n:'Sew Together', a:'wave', target:'all', cd:3, d:'All enemies are Sewn for 2 rounds: when one is hit, the others feel 40% of it. An enemy alone takes 25% more.' },
+  abomination:{ n:'Abomination', a:'wave', ult:1, target:'all', d:'Forces the whole enemy side into one. Hits everybody, sews them together, and gives your team 20 armor.' },
+  clawmark: { n:'Clawmark', a:'hit', target:'enemy', d:'Rakes an enemy and marks it.' },
+  duplicate:{ n:'Temporary Duplication', a:'hit', target:'enemy', cd:3, d:'A hit, then he splits in two. The double stays for 3 rounds and repeats every attack at 50%.' },
+  finale:   { n:'False Finale', a:'wave', target:'all', cd:2, d:'Takes a bow. Hits every enemy and heals him 8%. Nobody claps, so he claps himself.' },
+  curtain:  { n:'Curtain Call', a:'wave', ult:1, target:'all', d:'Everybody he ever was comes on stage: 9 hits on random enemies.' },
+  packet:   { n:'Packet Burst', a:'bolt', target:'enemy', d:'3 small hits, stronger for each Load.' },
+  hack:     { n:'Hack', a:'bolt', target:'enemy', cd:2, d:'A hit, and the enemy is Hacked for 2 rounds: it hits 30% weaker.' },
+  overload: { n:'Overload', a:'wave', target:'all', cd:1, need:3, d:'Needs 3 Load and uses all of it: hits every enemy, much harder for each Load.' },
+  fatal:    { n:'FATAL ERROR', a:'wave', ult:1, target:'all', d:'System unresponsive. Hits every enemy, hacks all of them, and normal enemies lose their turn.' },
+  checker:  { n:'Checker Lash', a:'hit', target:'enemy', d:'A strip of pink and black hits an enemy. Heals the most hurt friend a little.' },
+  rerender: { n:'Re-Render', a:'glow', target:'ally', cd:1, d:'Draws a friend again: heals 16%, and up to 24% more, the more hurt they are.' },
+  reload:   { n:'Full Reload', a:'glow', target:'all', cd:2, need:2, d:'Needs 2 Missing and uses all of it: everybody heals 7%, and 4% more for each.' },
+  loadall:  { n:'Load Everything', a:'glow', ult:1, target:'all', d:'The whole team loads again: heals 40%, removes everything bad, and all moves are ready.' },
+  deadair:  { n:'Dead Air', a:'bolt', target:'enemy', d:'Plays a channel that is not there. A hit, and the next attack of this enemy does half damage.' },
+  savefile: { n:'Save File', a:'glow', target:'ally', cd:2, d:'Heals a friend 14% and saves them. The next time they would fall, they stand up with 45% health.' },
+  rewind:   { n:'Rewind', a:'glow', target:'ally', cd:1, need:2, d:'Uses 2 Tapes. Heals a friend 10%, and they may move again this round.' },
+  lastsave: { n:'Load the Last Save', a:'glow', ult:1, target:'all', d:'Everybody goes back to at least 65% health. Friends who are down stand up again, too.' },
+  mosswhip: { n:'Moss Whip', a:'hit', target:'enemy', d:'Hits an enemy, and heals the most hurt friend 9%.' },
+  mossin:   { n:'Moss Infection', a:'hit', target:'enemy', cd:2, d:'Moss grows in an enemy for 3 rounds. When it hits a friend, the friend heals 9% and the enemy gets hurt.' },
+  mossspray:{ n:'Moss Spray', a:'glow', target:'all', cd:3, d:'Everybody heals 8% now, and 6% at the end of the next 2 rounds.' },
+  everyone: { n:'Everyone I Ever Was', a:'glow', ult:1, target:'all', d:'All its old selves come back for a moment. Everybody heals 32%, and every enemy gets hit twice.' },
   paintover:{ n:'Paint Over', a:'glow', target:'ally', d:'Paints a wound shut: heals 24%, and removes everything bad.' },
   paintwall:{ n:'Paint a Wall', a:'glow', target:'ally', d:'A painted wall in front of a friend: 30 armor.' },
   pdream:   { n:"Painter's Dream", a:'glow', target:'all', cd:3, d:'The next 2 enemy hits are painted out and never happen. Everybody heals 6%.' },
@@ -418,6 +483,12 @@ const SIGNS = {
   mask:  ['No mask', 'Hits 50% harder and bites back. Loses 2 Rage every round.'],
   fore:  ['Foreseen', 'Its next attack does 35% less, and Eye of Sin hits back.'],
   wheel: ['Goblin drives', 'Hits 40% harder, and Iaido cuts twice.'],
+  sewn:  ['Sewn together', 'Feels 40% of every hit on the others. Alone, it takes 25% more damage.'],
+  hacked:['Hacked', 'Hits 30% weaker. Smiley.wires hits it 25% harder.'],
+  mossy: ['Moss inside', 'When it hits somebody, that one heals and it gets hurt.'],
+  mossed:['Moss', 'Heals 6% at the end of the round.'],
+  saved: ['Saved', 'Stands up again with 45% health instead of falling.'],
+  double:['Double', 'Repeats every attack at 50%, and takes the first attack of every round.'],
   flip:  ['Flipside', 'Whatever hits Flick goes back.'],
   grip:  ['Held', 'Can only hit Sna this round, for half damage.']
 };
@@ -568,8 +639,50 @@ const FOES = {
   openeye:{ type:'Demon', name:'The Open Eye', boss:1, hp:1240, atk:13, size:1.75, wide:1,
     moves:[{ n:'It looks at you', hit:1.3, put:'mark', fx:'eye' }, { n:'A thousand eyes', hit:.65, who:'all', put:'mark', fx:'eye' }, { n:'Hides behind its pictures', self:'mirror' }, { n:'EVERY CHOICE YOU EVER MADE', charge:.09, hit:1.25, who:'all', fx:'burst' }],
     half:{ wait:'It looks at you. Only at you.', say:'All the pictures in its web turn around. You are in every one of them.',
-      moves:[{ n:'THE LOOKING', charge:.09, hit:1.35, who:'all', fx:'eye' }, { n:'Give it a memory', hit:1.1, who:'two', put:'tangle', drain:.3, fx:'eye' }, { n:'Something opens', call:'eyelet' }, { n:'Hangs you in its web', hit:1.5, put:'lock', fx:'bash' }] } }
+      moves:[{ n:'THE LOOKING', charge:.09, hit:1.35, who:'all', fx:'eye' }, { n:'Give it a memory', hit:1.1, who:'two', put:'tangle', drain:.3, fx:'eye' }, { n:'Something opens', call:'eyelet' }, { n:'Hangs you in its web', hit:1.5, put:'lock', fx:'bash' }] } },
+
+  /* ----- WORLD 8: THE CLIMAX ----- The normal enemies are COPIES of your own entities (the author's idea, "The Catalogue of You"): altA to altD, and the bosses altb1 to altb4. Who they are is decided by setAlts() below. */
+  tposer:{ type:'Human', name:'T-Pose Husk', hp:84, atk:10, size:.98, moves:[{ n:'Spins, arms out', hit:.5, who:'all', fx:'bash' }, { n:'Animation not loaded', wait:1 }, { n:'Spins faster', hit:.62, who:'all', fx:'bash' }] },
+  misstex:{ type:'Virtual', name:'Missing Texture', hp:78, atk:10, size:.86, float:1, moves:[{ n:'ERROR', hit:1, put:'mark', fx:'eye' }, { n:'Flashes pink', hit:.45, who:'all', put:'tangle', fx:'burst' }] },
+  loadicon:{ type:'Virtual', name:'Loading Icon', hp:100, atk:11, size:.84, float:1, moves:[{ n:'Loading... 25%', self:'mirror' }, { n:'Loading... 50%', wait:1 }, { n:'Loading... 99%', wait:1 }, { n:'100%', charge:.24, hit:2.3, fx:'burst' }] },
+  stucknpc:{ type:'Human', name:'Dialogue Loop', hp:110, atk:9, size:.92, moves:[{ n:'"Welcome to Fal-125."', hit:.9, fx:'bash' }, { n:'"Welcome to Fal-125."', hit:.9, fx:'bash' }, { n:'"Press A to continue."', hit:.7, put:'lock', fx:'eye' }] },
+  nullptr:{ type:'Demon', name:'Null Pointer', hp:70, atk:12, size:.86, float:1, moves:[{ n:'Points at nothing', wait:1 }, { n:'Points at you', hit:1.9, who:'weak', fx:'claw' }] },
+  savecorrupt:{ type:'Demon', name:'Corrupted Save', hp:92, atk:10, size:.9, moves:[{ n:'Loads an old wound', hit:1.05, put:'rad', fx:'zap' }, { n:'Loads an old friend', heal:.24 }, { n:'Overwrites you', hit:1.2, put:'tangle', fx:'zap' }] },
+  invwall:{ type:'Anomaly', name:'Invisible Wall', hp:150, atk:9, size:1.02, moves:[{ n:'Is suddenly there', squad:'guard' }, { n:'You walk into it', hit:1, put:'tangle', fx:'bash' }] },
+  loadingbar:{ type:'Virtual', name:'The Loading Bar', hp:330, atk:12, size:1.2, wide:1, moves:[{ n:'75%', hit:.6, who:'all', fx:'zap' }, { n:'80%. No, 75%', heal:.12 }, { n:'99%...', wait:1 }, { n:'STILL 99%', charge:.16, hit:2.4, fx:'burst' }] },
+  checkerking:{ type:'Hybrid', name:'The Checkerboard King', hp:350, atk:12, size:1.28, moves:[{ n:'Magenta. Black. Magenta', hit:.6, who:'all', put:'mark', fx:'eye' }, { n:'Texture pack', call:'misstex' }, { n:'ERROR CUBE', charge:.16, hit:2.3, fx:'bash' }] },
+  clipper:{ type:'Anomaly', name:'The Clipper', hp:340, atk:13, size:1.25, moves:[{ n:'Steps through the floor', self:'mirror' }, { n:'Comes up inside you', hit:1.7, put:'tangle', fx:'claw' }, { n:'NO WALLS', charge:.15, hit:1.2, who:'all', fx:'burst' }] },
+  console:{ type:'Machine', name:'The Console', hp:370, atk:12, size:1.24, moves:[{ n:'> give self 999 hp', heal:.2 }, { n:'> kill lowest_hp', hit:1.7, who:'weak', fx:'zap' }, { n:'> spawn bug', call:'nullptr' }, { n:'> DELETE EVERYONE', charge:.15, hit:1.25, who:'all', fx:'zap' }] },
+  altA:{ type:'Cosmic', name:'Fuja?', hp:98, atk:11, size:.96, alt:'fuja', moves:[{ n:'Strike', hit:1, fx:'claw' }] }, altB:{ type:'Demon', name:'Bearer?', hp:98, atk:11, size:.96, alt:'bearer', moves:[{ n:'Strike', hit:1, fx:'claw' }] }, altC:{ type:'Human', name:'Radiant?', hp:98, atk:11, size:.96, alt:'radiant', moves:[{ n:'Strike', hit:1, fx:'claw' }] }, altD:{ type:'Demon', name:'Eyianix?', hp:98, atk:11, size:.96, alt:'eyianix', moves:[{ n:'Strike', hit:1, fx:'claw' }] },
+  altb1:{ type:'Cosmic', name:'Faint copy', boss:1, hp:900, atk:11.5, size:1.5, alt:'fuja', moves:[{ n:'Strike', hit:1, fx:'claw' }] }, altb2:{ type:'Demon', name:'Copy', boss:1, hp:930, atk:11.5, size:1.54, alt:'bearer', moves:[{ n:'Strike', hit:1, fx:'claw' }] }, altb3:{ type:'Human', name:'Close copy', boss:1, hp:960, atk:12, size:1.58, alt:'radiant', moves:[{ n:'Strike', hit:1, fx:'claw' }] }, altb4:{ type:'Demon', name:'Perfect copy', boss:1, hp:1000, atk:12, size:1.62, alt:'eyianix', moves:[{ n:'Strike', hit:1, fx:'claw' }] },
+  amalgam:{ type:'Anomaly', name:'The Amalgam', boss:1, hp:1150, atk:12.5, size:1.95, wide:1,
+    moves:[{ n:'Four-Headed Meltdown', hit:.85, who:'two', put:'mark', fx:'rad' }, { n:'Frozen Goodbye', hit:.6, who:'all', put:'tangle', fx:'eye' }, { n:'Wears your face', borrow:1, hit:1.35, fx:'claw' }, { n:'EVENT HORIZON, DO NOT LOOK AWAY', charge:.09, hit:1.3, who:'all', drain:.15, fx:'burst' }],
+    half:{ wait:'It is counting you. One. Two. Three. Four.', say:'It opens. Inside are all the faces it has ever had. Yours are in front.',
+      moves:[{ n:'Wears your face', borrow:1, hit:1.45, fx:'claw' }, { n:'DIGITAL DEATH TOLL', charge:.09, hit:1.4, who:'all', fx:'zap' }, { n:'Wears your face, too', borrow:1, hit:.75, who:'two', drain:.25, fx:'claw' }, { n:'Somebody climbs out', call:'altA' }] },
+    last:{ hp:.55, say:'Everybody you have ever met is here. Hold on. They hit it for you, every round.',
+      moves:[{ n:'WE ARE YOU', hit:.75, who:'all', fx:'burst' }, { n:'Wears every face', borrow:1, hit:1.5, fx:'claw' }, { n:'DO NOT DELETE US', charge:.12, hit:1.45, who:'all', fx:'burst' }] } }
 };
+
+/* ---------- the copies of World 8 ---------- */
+/* a name that is almost right */
+const wrongName = (n, i) => [`${n}?`, `Not ${n}`, `${n} (2)`, n + n.slice(-1) + n.slice(-1), `${n} again`, n.toLowerCase()][i % 6];
+const wrongMove = (n, i) => i % 3 === 0 ? n.toLowerCase() : i % 3 === 1 ? n + ' ' + n.split(' ').pop() : n.replace(/[aeiou]/, '_');
+/* turns a slot (altA...) into a copy of entity k: its type, its picture, and its own moves, a bit wrong */
+function setAlt(slot, k, i = 0) {
+  const f = FOES[slot], h = HEROES[k], b = f.boss, fx = { Demon:'claw', Machine:'zap', Virtual:'zap', Cosmic:'eye', Angel:'eye', Hybrid:'claw', Animalistic:'claw', Anomaly:'eye' }[h.type] || 'bash', w = (q, j) => wrongMove(MOVES[q].n, i + j), [a, c, d] = h.moves, role = h.role;
+  const big = { n:MOVES[h.ult].n.toUpperCase(), charge:b ? .1 : .3, hit:b ? 1.2 : 1.9, who:b ? 'all' : 'one', fx };
+  const mv = role === 'Tank' ? [{ n:w(a, 0), hit:1.05, fx }, b ? { n:w(c, 1), self:'mirror' } : { n:w(c, 1), squad:'guard' }, { n:w(d, 2), hit:1.25, put:'tangle', fx }] : role === 'Healer' ? [{ n:w(a, 0), hit:.95, put:'mark', fx }, { n:w(c, 1), heal:b ? .16 : .22 }, { n:w(d, 2), hit:.5, who:'all', fx }] : [{ n:w(a, 0), hit:1.15, fx }, { n:w(c, 1), hit:.8, who:'two', fx }, { n:w(d, 2), hit:1.35, put:'mark', fx }];
+  const tier = b ? { altb1:'Faint copy', altb2:'Copy', altb3:'Close copy', altb4:'Perfect copy' }[slot] + ': ' : '';
+  Object.assign(f, { alt:k, type:h.type, name:tier + wrongName(h.short || h.name, slot === 'altb4' ? 0 : i), size:(h.size || .95) * (b ? 1.55 : 1), moves:b ? [...mv, big] : mv, hp:b ? f.hp : role === 'Tank' ? 118 : role === 'Healer' ? 92 : 86 });
+  if (b) f.half = { wait:'It stops pretending', say:`It stops pretending. It never was ${h.name}.`, moves:[{ n:'Your own ' + MOVES[a].n, hit:1.4, fx }, big, { n:'Does it wrong, twice', hit:.85, who:'two', put:'tangle', fx }] };
+}
+/* who is copied: list = the entities you use, the most important ones first */
+const ALT_SLOTS = ['altA', 'altB', 'altC', 'altD', 'altb1', 'altb2', 'altb3', 'altb4'];
+function setAlts(list, floor = 0) {
+  const l = [...new Set(list)].filter(k => HEROES[k] && !HEROES[k].souls), team = l.slice(0, 4), rest = l.slice(4), n = team.length || 1; if (!n) return;
+  /* altA, altB and altD are your team, altC is somebody else you know. The bosses: every one of your four gets a turn. On the last floor: all four. */
+  ALT_SLOTS.forEach((q, i) => setAlt(q, q === 'altC' && rest.length && floor % 5 ? rest[floor * 7 % rest.length] : team[(i < 4 ? i + (floor % 5 ? floor : 0) : i) % n], i + floor));
+}
 
 /* PAGES FROM THE NOTEBOOK: pick 1 of 3 after a fight. who = whose move it changes (null = everyone) */
 const PAGES = {
@@ -636,6 +749,13 @@ const PAGES = {
   ro1:{ who:'ronin', n:'Small print', d:'The goblin drives for 3 rounds instead of 2.' }, ro2:{ who:'ronin', n:'Sharp katana', d:'Iaido hits 25% harder.' },
   rr1:{ who:'rainbowripper', n:'Full tank', d:'The machine starts with 5 Colours.' }, rr2:{ who:'rainbowripper', n:'Vibrant', d:'Give Colour also gives 14 armor.' },
   pt1:{ who:'painter', n:'Bigger brush', d:"Painter's Dream paints out 3 hits instead of 2." }, pt2:{ who:'painter', n:'Second coat', d:'Paint Over heals 32% instead of 24%.' },
+  ev1:{ who:'envival', n:'Still warm', d:'He starts every fight with 2 Parts.' }, ev2:{ who:'envival', n:'It fits perfectly', d:'Taking a Part heals him 18% instead of 10%.' },
+  dv1:{ who:'devic', n:'Thicker thread', d:'Sewn enemies feel 60% instead of 40%.' }, dv2:{ who:'devic', n:'Double weld', d:'Weld gives armor to the whole team.' },
+  cw1:{ who:'clownx2', n:'Better understudy', d:'The double repeats attacks at 75%.' }, cw2:{ who:'clownx2', n:'The show goes on', d:'He starts every fight with his double.' },
+  sw1:{ who:'smileywires', n:'Never offline', d:'He starts every fight with 3 Load.' }, sw2:{ who:'smileywires', n:'Admin rights', d:'Hacked enemies hit 45% weaker.' },
+  se1:{ who:'seam', n:'Barely there', d:'She starts every fight with 2 Missing.' }, se2:{ who:'seam', n:'High resolution', d:'Re-Render also gives 14 armor.' },
+  gh1:{ who:'ghost', n:'Autosave', d:'At the start of every fight, the friend with the least health is saved.' }, gh2:{ who:'ghost', n:'Longer tape', d:'Loaded friends stand up with 80% health.' },
+  bb1:{ who:'blackbird', n:'A window', d:'Moss Spray lasts 2 rounds longer.' }, bb2:{ who:'blackbird', n:'Soft feathers', d:'Moss Whip heals 15% instead of 9%.' },
   t1:{ who:null, n:'Canteen food', d:'Everyone gets 15% more health.' },
   t2:{ who:null, n:'Directors first', d:'The first entity to act each round hits 30% harder.' },
   t3:{ who:null, n:'Loose wires', d:'The Breach bar fills 40% faster.' },
@@ -654,8 +774,8 @@ const beats = (a, b) => { const i = TYPES.findIndex(t => t[0] === a); return i >
 const typeHit = (a, b) => Math.max(...typesOf(a).map(x => Math.min(...typesOf(b).map(y => beats(x, y) ? 1.3 : beats(y, x) ? .8 : 1))));
 
 const DIFF = { easy:{ n:'Easy', dmg:.55 }, normal:{ n:'Normal', dmg:1 }, hard:{ n:'Hard', dmg:1.5 } };
-const FLOOR_NAMES = ['Breakout', 'Cell Block', 'Laboratory', 'Ventilation', 'Reactor Core', "Warden's Office", 'Storm Drain', 'Second Cell Block', 'Pump Station', 'Spore Garden', 'Drowned Cathedral', 'The Fence', 'Dead Forest', 'The Empty Village', 'Last Checkpoint', 'The Gate', 'Welcome Street', 'The Dining Hall', 'The Sleeping House', 'The Garden', 'The Last Door', 'The Alarm Hall', 'The Recovery Wing', 'The Broadcast Tower', 'The Ledger Hall', 'The Core', 'Pleasant Hollow', 'The Open House', 'The Yellow Halls', 'The Dream Wing', 'The Congregation', 'The Welcome Door', 'The Confession Booth', 'The Endless Hallway', 'The Rainbow Room', 'The Dream Circle', 'The Day Without Mirrors', "The Tongue's Road", 'The Candle Vigil', 'The Schism', 'The Seventh Night'];
-const FLOOR_BG = ['cell', 'cell', 'lab', 'vent', 'reactor', 'office', 'drain', 'block', 'pump', 'spore', 'church', 'fence', 'forest', 'village', 'road', 'gate', 'welcome', 'dining', 'sleep', 'garden', 'stairs', 'alarm', 'recovery', 'tower', 'ledger', 'core', 'hollow', 'openhouse', 'yellow', 'dreamwing', 'pews', 'party', 'booth', 'zero', 'rainbow', 'circle', 'tiles', 'tongue', 'vigil', 'schism', 'night'];
+const FLOOR_NAMES = ['Breakout', 'Cell Block', 'Laboratory', 'Ventilation', 'Reactor Core', "Warden's Office", 'Storm Drain', 'Second Cell Block', 'Pump Station', 'Spore Garden', 'Drowned Cathedral', 'The Fence', 'Dead Forest', 'The Empty Village', 'Last Checkpoint', 'The Gate', 'Welcome Street', 'The Dining Hall', 'The Sleeping House', 'The Garden', 'The Last Door', 'The Alarm Hall', 'The Recovery Wing', 'The Broadcast Tower', 'The Ledger Hall', 'The Core', 'Pleasant Hollow', 'The Open House', 'The Yellow Halls', 'The Dream Wing', 'The Congregation', 'The Welcome Door', 'The Confession Booth', 'The Endless Hallway', 'The Rainbow Room', 'The Dream Circle', 'The Day Without Mirrors', "The Tongue's Road", 'The Candle Vigil', 'The Schism', 'The Seventh Night', 'The Loading Screen', 'Missing Textures', 'Out of Bounds', 'The Debug Room', 'The Climax'];
+const FLOOR_BG = ['cell', 'cell', 'lab', 'vent', 'reactor', 'office', 'drain', 'block', 'pump', 'spore', 'church', 'fence', 'forest', 'village', 'road', 'gate', 'welcome', 'dining', 'sleep', 'garden', 'stairs', 'alarm', 'recovery', 'tower', 'ledger', 'core', 'hollow', 'openhouse', 'yellow', 'dreamwing', 'pews', 'party', 'booth', 'zero', 'rainbow', 'circle', 'tiles', 'tongue', 'vigil', 'schism', 'night', 'loading', 'missing', 'bounds', 'debug', 'climax'];
 const ORDERS = 21;   /* World 5 (floors 21 to 25): Fal-125 gives one order in every fight. Each one is good for you AND bad for you. */
 const DIRECTIVES = {
   line:{ n:'Stand in line', d:'Everybody hits 30% harder. You and them.' }, form:{ n:'Fill in the form', d:'All healing is halved. Your team hits 30% harder.' },
@@ -664,7 +784,8 @@ const LIGHT = 11;   /* World 3 (floors 11 to 15): a searchlight picks one entity
 const HAVEN = 16;   /* World 4 (floors 16 to 20): tea heals everybody, but who does not attack gets Comfortable */
 const SMILE = 26;   /* World 6 (floors 26 to 30): every round one enemy smiles, and hides what it plans */
 const STUDY = 31;   /* World 7 (floors 31 to 40): the Order learns. The same move twice in a row is 40% weaker, a new move is 20% stronger */
-const WORLD_END = [5, 10, 15, 20, 25, 30, 40];   /* the last floor of every world */
+const ECHO = 41;   /* World 8 (floors 41 to 45): one of your own team may be a copy. Point at it before it moves. */
+const WORLD_END = [5, 10, 15, 20, 25, 30, 40, 45];   /* the last floor of every world */
 /* TEAM BUILDS: what kind of team you have, and the small bonus for it. A team has ONE build at a time (the player chooses if more than one fits). */
 const BUILDS = {
   classic:{ n:'The Classic', need:'A Tank, a Damage and a Healer.', d:'The Breach bar starts every fight 25% full.', how:'Good against everything. The best start for a new boss.' },
@@ -677,9 +798,9 @@ const BUILDS = {
 /* which builds fit this team. pairs = how many bonds are in it */
 const buildsOf = (t, pairs) => { const n = r => t.filter(k => HEROES[k].role.includes(r)).length, ty = {}; for (const k of t) for (const x of typesOf(k)) ty[x] = (ty[x] || 0) + 1; const ok = { friends:pairs >= 2, kind:Math.max(...Object.values(ty)) >= 3, storm:n('Damage') >= 3, wall:n('Tank') >= 2, hospital:n('Healer') >= 2, classic:n('Tank') && n('Damage') && n('Healer') }; return Object.keys(ok).filter(k => ok[k]); };
 const WET = 6;   /* from this floor on, the water rises every 3rd round */
-const FLOOR_HP = [.72, 1.15, 1.45, 1.75, 2.1, 2.4, 2.4, 2.5, 2.65, 2.8, 2.95, 3.05, 3.15, 3.25, 3.35, 3.45, 3.55, 3.65, 3.75, 3.85, 3.95, 4.05, 4.15, 4.25, 4.35, 4.45, 4.5, 4.6, 4.7, 4.8, 4.9, 4.95, 5, 5.05, 5.1, 5.15, 5.2, 5.25, 5.3, 5.35, 5.4];    /* how much health normal enemies have on each floor (bosses have their own number) */
-const FLOOR_ATK = [.85, 1.9, 2.5, 2.7, 3, 3.1, 3.2, 3.3, 3.4, 3.55, 3.7, 3.75, 3.85, 3.95, 4.05, 4.15, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5, 5.1, 5.35, 5.45, 5.6, 5.7, 5.85, 5.9, 5.95, 6.1, 6.2, 6.3, 6.4, 6.45, 6.55, 6.65, 6.8];   /* how hard enemies hit on each floor */
+const FLOOR_HP = [.72, 1.15, 1.45, 1.75, 2.1, 2.4, 2.4, 2.5, 2.65, 2.8, 2.95, 3.05, 3.15, 3.25, 3.35, 3.45, 3.55, 3.65, 3.75, 3.85, 3.95, 4.05, 4.15, 4.25, 4.35, 4.45, 4.5, 4.6, 4.7, 4.8, 4.9, 4.95, 5, 5.05, 5.1, 5.15, 5.2, 5.25, 5.3, 5.35, 5.4, 5.45, 5.5, 5.55, 5.6, 5.7];    /* how much health normal enemies have on each floor (bosses have their own number) */
+const FLOOR_ATK = [.85, 1.9, 2.5, 2.7, 3, 3.1, 3.2, 3.3, 3.4, 3.55, 3.7, 3.75, 3.85, 3.95, 4.05, 4.15, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5, 5.1, 5.35, 5.45, 5.6, 5.7, 5.85, 5.9, 5.95, 6.1, 6.2, 6.3, 6.4, 6.45, 6.55, 6.65, 6.8, 6.85, 6.9, 7, 7.1, 7.2];   /* how hard enemies hit on each floor */
 /* the enemies grow along with the pages (js/pages.js). Made by tools/tune.js, which plays the whole story again and again until the fights are not too short and not too easy */
-const GROW_HP = /*GH*/[1, 1, 1, 1, 0.98, 0.97, 0.96, 0.94, 0.96, 1.01, 1.11, 1.22, 1.29, 1.32, 1.35, 1.43, 1.56, 1.68, 1.74, 1.78, 1.88, 2.04, 2.16, 2.17, 2.18, 2.32, 2.56, 2.76, 2.85, 2.89, 2.98, 3.18, 3.41, 3.64, 3.87, 4.04, 4.16, 4.22, 4.18, 4.12, 4.05]/*END*/, GROW_ATK = /*GA*/[1, 1, 1, 1, 1.2, 1.33, 1.46, 1.55, 1.56, 1.54, 1.6, 1.74, 1.87, 1.91, 1.96, 2.1, 2.29, 2.43, 2.46, 2.42, 2.38, 2.4, 2.49, 2.5, 2.46, 2.51, 2.68, 2.82, 2.84, 2.84, 2.98, 3.16, 3.23, 3.18, 3.13, 3.15, 3.23, 3.28, 3.25, 3.2, 3.15]/*END*/;
+const GROW_HP = /*GH*/[1, 1, 1, 1, 0.98, 0.97, 0.96, 0.94, 0.96, 1.01, 1.11, 1.22, 1.29, 1.32, 1.35, 1.43, 1.56, 1.68, 1.74, 1.78, 1.88, 2.04, 2.16, 2.17, 2.18, 2.32, 2.56, 2.76, 2.85, 2.89, 2.98, 3.18, 3.41, 3.64, 3.87, 4.04, 4.16, 4.22, 4.18, 4.12, 4.05, 5.6, 6.2, 6.4, 6.7, 6.8]/*END*/, GROW_ATK = /*GA*/[1, 1, 1, 1, 1.2, 1.33, 1.46, 1.55, 1.56, 1.54, 1.6, 1.74, 1.87, 1.91, 1.96, 2.1, 2.29, 2.43, 2.46, 2.42, 2.38, 2.4, 2.49, 2.5, 2.46, 2.51, 2.68, 2.82, 2.84, 2.84, 2.98, 3.16, 3.23, 3.18, 3.13, 3.15, 3.23, 3.28, 3.25, 3.2, 3.15, 4.2, 4.4, 4.3, 4.2, 3.9]/*END*/;
 const BOSS_HP = 1.35, BOSS_ATK = 1.2;
-if (typeof module !== 'undefined') module.exports = { TYPES, SWAP, typesOf, typeOf, beats, typeHit, HEROES, ORDER, START, WET, LIGHT, HAVEN, ORDERS, SMILE, STUDY, WORLD_END, BUILDS, buildsOf, DIRECTIVES, MOVES, SIGNS, FOES, PAGES, DIFF, FLOOR_NAMES, FLOOR_BG, FLOOR_HP, FLOOR_ATK, GROW_HP, GROW_ATK, BOSS_HP, BOSS_ATK };
+if (typeof module !== 'undefined') module.exports = { TYPES, SWAP, typesOf, typeOf, beats, typeHit, HEROES, ORDER, START, WET, LIGHT, HAVEN, ORDERS, SMILE, STUDY, ECHO, wrongMove, setAlts, setAlt, ALT_SLOTS, WORLD_END, BUILDS, buildsOf, DIRECTIVES, MOVES, SIGNS, FOES, PAGES, DIFF, FLOOR_NAMES, FLOOR_BG, FLOOR_HP, FLOOR_ATK, GROW_HP, GROW_ATK, BOSS_HP, BOSS_ATK };

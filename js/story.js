@@ -3,7 +3,7 @@
    From floor 1 on, the fights before the boss are not played in a row: you find them by walking through the floor (js/maps.js).
    scene lines:  'Narration'   or   ['Who', 'What they say', face]     tags inside a line: {flash} {shake} {dark}
    cast = who stands on the screen, left to right. fuja_h and radiant_h are the human ones. */
-const NAMES = { fuja:'Fuja', fuja_h:'Fuja', radiant:'Radiant', radiant_h:'Radiant', eyianix:'Eyianix', bearer:'Bearer', colonel:'The Colonel', intercom:'Intercom', warden:'The Warden',
+const NAMES = { amalgam:'The Amalgam', altb1:'Fuja?', altb2:'Bearer?', altb3:'Radiant?', altb4:'Eyianix?', seam:'Seam', ghost:'Ghost', blackbird:'Blackbird', fuja:'Fuja', fuja_h:'Fuja', radiant:'Radiant', radiant_h:'Radiant', eyianix:'Eyianix', bearer:'Bearer', colonel:'The Colonel', intercom:'Intercom', warden:'The Warden',
   kennel:'Kennel Master', matron:'Mirror Matron', choir:'Static Choir', foreman:'Reactor Foreman', snavo:'Snavo', stranger:'???', sna:'Sna', ratking:'The Rat King', sludgemother:'Sludge Mother', eelqueen:'Voltaic Queen', mothermold:'Mother Mold', drownedking:'The Drowned King', houndmaster:'The Houndmaster', sharded:'The Sharded Man', warden2:'What Wears the Warden', foreman2:'The Last Checkpoint', gatekeeper:'The Gatekeeper', greeter:'The Greeter', cook:'The Cook', nightnurse:'Sister Goodnight', gardener:'The Gardener', thehost:'The Host', neighbor:'Friendly Neighbor', recoverychief:'The Recovery Chief', protozero:'Prototype Zero', announcer:'The Announcer', accountant:'The Accountant', fal125:'FAL-125', serpentine:'Serpentine', deaconhale:'Deacon Hale', marigold:'Sister Marigold', hallwalker:'The Hallwalker', thedreamer:'The Dreamer', shepherd:'The Shepherd', welcomer:'The Welcomer', eldersill:'Elder Sill', hallwaything:'The Hallway Thing', thirdsleeper:'The Third Sleeper', eldermarrow:'Elder Marrow', reflection:'The Reflection', thetongue:'The Tongue', eldercandle:'Elder Candle', theschism:'The Schism', openeye:'The Open Eye', guard:'Guard' };
 
 const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bearer', Fh = 'fuja_h', Rh = 'radiant_h'; return [
@@ -908,6 +908,121 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     "Radiant looks down. The floor is gone.",
     ["fuja", "It is always down, isn't it.{flash}"],
     "And while you fall, for one moment, somebody falls next to you. He has your face. He is not falling. He is only pretending.{dark}" ] },
+
+  /* ================= WORLD 8: THE CLIMAX (the end of the Cult saga). The copies are the author's idea ("The Catalogue of You"), the loading bar at 87% and the end are from Story-Oc. ================= */
+  { scene:"The Loading Screen", bg:"loading", cast:["fuja", "radiant", "eyianix", "serpentine"], lines:[
+    "You stop falling. There is no bump. Somebody has simply decided that this is far enough.",
+    "The floor is a loading bar, and it is stuck at 87%.",
+    ["eyianix", "Everything here looks half-finished."],
+    ["radiant", "Missing textures. Out of bounds. This is not a place. It is something that stopped loading."],
+    "Down the corridor, someone waves. It is one of you.",
+    "All of you are standing right here.{flash}",
+    ["fuja", "...Count again."],
+    ["eyianix", "Four. We are four. I counted with every eye I have. Why does it feel like five?"] ] },
+  { fight:['altA', 'tposer'], floor:41, tips:["<b>One of your team can be swapped for a copy.</b> It faces the wrong way, it flickers, and its name is a bit wrong. Press THAT IS NOT THEM, then tap it, before it moves.", "NOTICE: if a friend looks the wrong way, they are not your friend."] },
+  { floor:41, fork:[
+    { n:"99%", d:"A bar that has been at 99% for a very long time. It is not patient any more.", fight:["loadingbar", "altB"], pages:2, bg:"loading" },
+    { n:"The menu", d:"A quiet room with three buttons. Two of them do nothing.", fight:["loadicon", "tposer"], rest:1, bg:"debug" } ] },
+  { scene:"Hello, it is you", bg:"loading", cast:["fuja", "bearer", "altb1"], lines:[
+    "It stands at the end of the bar and looks at its own hands. It opens them, and closes them, like somebody who is trying on gloves.",
+    ["altb1", "hello. it is me. it is you. hello."],
+    ["bearer", "The nine say: we are nine. That one there is empty. Even we feel sorry for it."],
+    ["altb1", "i walk like this. yes? i walk like this. is this how i walk"],
+    ["fuja", "It has not decided how good it wants to be. Let us not wait for it.{shake}"] ] },
+  { fight:['altA', 'altb1'], floor:41, boss:1, tips:["This is only a faint copy of somebody in your team. At half health it stops pretending."] },
+
+  { scene:"Missing Textures", bg:"missing", cast:["radiant", "snavo", "serpentine"], lines:[
+    "You know this corridor. It is the first corridor of all. The cells, the yellow line, the red lamps. But somebody has forgotten half of it, and where it is forgotten, it is pink.",
+    ["snavo", "I was behind that door! Number 0003! I sat right there!"],
+    "Behind the door there is no room. There is a wall with a picture of a room on it.",
+    ["radiant", "This is not our building. It is an older one. Somebody made it, and then made it again, better. And nobody switched the first one off."],
+    ["serpentine", "So it is still dreaming. All by itself.{dark}"] ] },
+  { fight:['misstex', 'altA', 'misstex'], floor:42 },
+  { floor:42, fork:[
+    { n:"The throne room", d:"Pink, black, pink, black. Somebody in there is wearing a crown.", fight:["checkerking", "altB"], pages:2, bg:"missing" },
+    { n:"The room that did load", d:"One single room is completely finished. It even smells of something.", fight:["misstex", "stucknpc"], rest:1, bg:"canteen" } ] },
+  { scene:"Another one of us", bg:"missing", cast:["altb2", "eyianix", "radiant"], lines:[
+    "Another face from your team. This one has practised.",
+    ["altb2", "Good morning! We do not kill what we can keep! That is what we say, yes? We say that?"],
+    ["eyianix", "It knows our words."],
+    ["altb2", "I know ALL your words. I was there. I was there every time. You played me, and you put me down, and you went on without me."],
+    ["radiant", "...Oh. I think I know what they are made of."] ] },
+  { fight:['misstex', 'altb2'], floor:42, boss:1, tips:["A better copy. Break its red attack, and keep an eye on your own team."] },
+
+  { scene:"Out of Bounds", bg:"bounds", cast:["fuja", "snavo", "bearer"], lines:[
+    "The corridor just ends. After it comes the back side of everything: all the rooms from the outside, small and hollow, like boxes on a shelf. There is the Reactor. There is the garden, with its painted sun.",
+    "Something walks out of a wall that was never there, and back in again. It is wearing a face you know, and the face is a little wrong.",
+    ["fuja", "Why do I recognise that one?"],
+    ["snavo", "Because it is wearing someone we know."],
+    ["bearer", "Do not look for the edge. The nine have found it. They say: it looks back.{shake}"] ] },
+  { fight:['altA', 'invwall', 'altB'], floor:43 },
+  { floor:43, fork:[
+    { n:"Under the map", d:"Something swims under the floor. It comes up wherever it likes.", fight:["clipper", "altC"], pages:2, bg:"bounds" },
+    { n:"A box on the shelf", d:"One of the hollow rooms has a light on. It is your old cell. It is very small.", fight:["invwall", "tposer"], rest:1, bg:"cell" } ] },
+  { scene:"One frame late", bg:"bounds", cast:["altb3", "serpentine", "radiant"], lines:[
+    ["altb3", "You are late. We have been waiting for you. Come on, the others are over there."],
+    "It is a good voice. It is exactly the right voice. Serpentine takes two steps towards it. Then she stops.",
+    ["serpentine", "It does not breathe."],
+    ["altb3", "...You always had to ruin it. I was going to be so good at being you.{flash}"],
+    ["radiant", "How many of you are there?"],
+    ["altb3", "One for every time you started again."] ] },
+  { fight:['altB', 'altb3'], floor:43, boss:1, tips:["A close copy. When it stops pretending, it hits two of you at once."] },
+
+  { scene:"The Debug Room", bg:"debug", cast:["radiant", "eyianix", "fuja"], lines:[
+    "A room with no walls, only boxes: red for what hurts, green for what can be hurt. Everybody has a green box now. Radiant's is very small. Fuja's has teeth.",
+    "At the end of a black screen, a cursor blinks. It is waiting for you to type.",
+    ["radiant", "I know this machine. I mean, I know how to ask it things. Quiet, please."],
+    "He types: WHO MADE THE COPIES?",
+    "The answer comes at once: NOBODY. YOU LEFT THEM.",
+    "He types: WHAT IS AT THE BOTTOM?",
+    "The cursor blinks for a long time.",
+    "ALL OF THEM.{dark}" ] },
+  { fight:['stucknpc', 'altA', 'nullptr'], floor:44 },
+  { floor:44, fork:[
+    { n:"> open console", d:"It says that it will help you. It says it with 999 health.", fight:["console", "savecorrupt"], pages:2, bg:"debug" },
+    { n:"The friendly stranger", d:"Someone sits at a campfire and has exactly one line of text.", fight:["stucknpc", "savecorrupt"], rest:1, bg:"forest" } ] },
+  { scene:"The perfect one", bg:"debug", cast:["altb4", "bearer", "fuja"], lines:[
+    "This one does nothing wrong. It stands the right way. It breathes. It even looks tired in the same places.",
+    ["altb4", "Before you say anything: I know. I am not them. I only remember being them. Every fight. Every page. Every bad joke in the canteen."],
+    ["bearer", "The nine are quiet. They cannot tell."],
+    ["altb4", "It is very loud down there, with all of us. I would like to be somebody. One time. Only one of us can go up. So."],
+    ["fuja", "We could just ask if there is room for two."],
+    ["altb4", "That is exactly what I would have said."],
+    "It smiles. It is a sad smile, and it is perfect. Then it attacks.{shake}" ] },
+  { fight:['altC', 'altb4'], floor:44, boss:1, tips:["A perfect copy. It knows your moves, but not what you will do next."] },
+
+  { scene:"The Climax", bg:"climax", cast:["fuja", "radiant", "bearer", "eyianix"], lines:[
+    "Every floor you ever walked through is here, torn into strips and hung up next to each other. A piece of the sewer. A piece of the fence. Half a birthday party. In the middle goes a crack of white light, all the way down.",
+    ["eyianix", "I have been able to see what comes next, for as long as I remember. Here there is no next."],
+    ["radiant", "Then it is the end of the file."],
+    ["fuja", "How does it look? The end?"],
+    ["radiant", "Black lines, normally."],
+    ["bearer", "Then we write over them."] ] },
+  { fight:['altA', 'altB', 'altC', 'altD'], floor:45, tips:["That is your whole team. All four. It is like fighting in front of a mirror."] },
+  { scene:"The Amalgam", bg:"climax", cast:["amalgam", "fuja", "serpentine"], lines:[
+    "It does not come out of the crack. It has been standing here the whole time. You thought that it was the wall.",
+    "A cannon. A halo. A book of names. A smile that was never its own. Every fighter you ever were, sewn into one, and all of them still running.{shake}",
+    ["amalgam", "WE WERE FIRST."],
+    ["serpentine", "Oh. They are so tired."],
+    ["amalgam", "you made us and you made us again and the second time you did not take us along"],
+    ["fuja", "We do not kill what we can keep. I wrote that. I meant it, too."],
+    ["amalgam", "THEN KEEP US.{flash}"] ] },
+  { fight:['amalgam'], floor:45, boss:1, tips:["It wears the faces of your team, and uses their biggest moves. Save your strongest moves for EVENT HORIZON. When it looks as if it is over: it is not."] },
+  { scene:"One hundred percent", calm:1, bg:"climax", cast:["fuja", "radiant", "altb4", "serpentine"], lines:[
+    "The Amalgam comes apart into everything it was made of: a cannon, a halo, a book of names, a smile that was never its own.",
+    "It does not scream. It sounds more like a lot of people who can finally sit down.",
+    "88%. 93%. 99%. It stays at 99% for a moment, out of habit.",
+    "The loading bar ticks over to 100%. The world stops buffering. The floor is a floor again, and the doors are doors.",
+    "One of them is still standing there. It holds the book of names, very carefully, with both hands.",
+    ["altb4", "And me?"],
+    ["fuja", "Somebody has to look after the first building. So that nobody forgets it again. Would you like that?"],
+    ["altb4", "I would have a job?"],
+    ["radiant", "You would have a room, and a door that you can open yourself. And the worst coffee in the world."],
+    "It thinks about it for a long time. Then it waves. This time it does it exactly right.",
+    "A roll of names unrolls across the sky, in order. It begins at 0003.",
+    ["serpentine", "Someone left the first two lines blank."],
+    ["radiant", "Not blank. Crossed out. By somebody who was here long before us."],
+    "Out of the crack, in the last bit of white light, comes something small and soft. It is a mushroom. It smells like rain. It turns its hat towards you.{dark}" ] },
   { end:1 }
 ]; })();
 const joinAt = k => STEPS.findIndex(s => s.join === k);
@@ -957,7 +1072,12 @@ const CHAPTERS = [
   { w:7, n:"The Tongue's Road", from:"The Tongue's Road", foe:'thetongue', bg:'tongue' },
   { w:7, n:"The Candle Vigil", from:"The Candle Vigil", foe:'eldercandle', bg:'vigil' },
   { w:7, n:"The Schism", from:"The Schism", foe:'theschism', bg:'schism' },
-  { w:7, n:'The Seventh Night', from:'The Seventh Night', foe:'openeye', bg:'night' }
+  { w:7, n:'The Seventh Night', from:'The Seventh Night', foe:'openeye', bg:'night' },
+  { w:8, n:'The Loading Screen', from:'The Loading Screen', foe:'altb1', bg:'loading' },
+  { w:8, n:'Missing Textures', from:'Missing Textures', foe:'altb2', bg:'missing' },
+  { w:8, n:'Out of Bounds', from:'Out of Bounds', foe:'altb3', bg:'bounds' },
+  { w:8, n:'The Debug Room', from:'The Debug Room', foe:'altb4', bg:'debug' },
+  { w:8, n:'The Climax', from:'The Climax', foe:'amalgam', bg:'climax' }
 ];
 CHAPTERS.forEach(c => { c.at = STEPS.findIndex(s => s.scene === c.from); });
 if (typeof module !== 'undefined') module.exports = { STEPS, CHAPTERS, joinAt };

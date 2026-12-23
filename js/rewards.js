@@ -51,7 +51,7 @@ function takeSpecial(k, then) {
   let l, on;
   if (k === 'contract') { l = S.free ? benched() : (S.giftWho || benched().slice(0, 3)); on = l.map(q => [q, card(q, face(q), HEROES[q].name, `${chips(q)} ${HEROES[q].role}. ${HEROES[q].how}`), { contract:q }]); }
   if (k === 'over') { l = team(); on = l.map(q => [q, card(q, face(q), HEROES[q].name, `${chips(q)} ${HEROES[q].role}`), { over:q }]); }
-  if (k === 'pet') { l = S.free ? Object.keys(FOES).filter(q => !FOES[q].boss) : [...new Set(S.last)]; on = l.map(q => [q, card(q, face(q), FOES[q].name, `${chip(FOES[q].type)} ${FOES[q].moves.find(m => m.hit)?.n || 'Hits'}`), { pet:q }]); }
+  if (k === 'pet') { l = S.free ? Object.keys(FOES).filter(q => !FOES[q].boss && !FOES[q].alt) : [...new Set(S.last)]; on = l.map(q => [q, card(q, face(q), FOES[q].name, `${chip(FOES[q].type)} ${FOES[q].moves.find(m => m.hit)?.n || 'Hits'}`), { pet:q }]); }
   if (k === 'type') { l = team(); return sheet(`<h2>${SPECIALS.type.n}</h2><p>Who gets it?</p><div class="pages many">${l.map(q => card(q, face(q), HEROES[q].name, chips(q))).join('')}</div>${back}`, { ...Object.fromEntries(l.map(q => [q, () => sheet(`<h2>${HEROES[q].name}</h2><p>Which type?</p><div class="tlist">${TYPES.map((t, i) => `<button class="btn alt" id="t${i}">${chip(t[0])}<small>beats ${TYPES[(i + 1) % TYPES.length][0]}</small></button>`).join('')}</div>${back}`, { ...Object.fromEntries(TYPES.map((t, i) => ['t' + i, yes({ type:{ hero:q, to:t[0] } })])), back:() => takeSpecial(k, then) }, 1)])), back:() => then(false) }, 1); }
   sheet(`<h2>${SPECIALS[k].n}</h2><p>${SPECIALS[k].d}</p><div class="pages many">${on.map(x => x[1]).join('')}</div>${back}`, { ...Object.fromEntries(on.map(x => [x[0], yes(x[2])])), back:() => then(false) }, 1);
 }

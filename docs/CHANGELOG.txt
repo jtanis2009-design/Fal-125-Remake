@@ -1,6 +1,25 @@
 FAL-125 REMAKE: WHAT CHANGED
 The newest version is at the top.
 
+VERSION R18 (THE CLIMAX)
+- WORLD 8, THE CLIMAX, is here, with five floors from your first game: The Loading Screen, Missing Textures, Out of Bounds, The Debug Room and The Climax. It looks like an old tape. The end of the Cult saga.
+- THE ENEMIES ARE COPIES OF YOUR OWN TEAM, with your own moves, a bit wrong. Their names are a bit wrong, too. Every one of your four gets a turn as a floor boss: a faint copy, a copy, a close copy and a perfect copy.
+- THAT IS NOT THEM! In most fights one of your own four is swapped for a copy. It faces the wrong way, it flickers, and there is one letter too much in its name. Press the purple button and point at it. If you do not notice, it bites your team.
+- THE AMALGAM, the last boss, is made of the real pictures of 19 entities. It fights in three parts, wears the faces of your team, and when it looks as if it is over, it is not. Then everybody you ever met comes to help.
+- The four old bosses (Loading Bar, Checkerboard King, Clipper, Console) wait in the hard fights. Seven broken enemies, too.
+- SEVEN NEW ENTITIES, 48 now:
+  Tanks: ENVIVAL (takes a part of everybody who falls), ABOMINATION DEVIC (sews enemies together: what hurts one, hurts all).
+  Damage: CLOWN.X2 (has a double, so he does everything twice), SMILEY.WIRES (loads up, then overloads).
+  Healers: SEAM (the more of her is missing, the better she heals), GHOST (saves a friend, and loads the save when they fall), BLACKBIRD (moss that keeps healing).
+- The roll of names at the end, in order, beginning at 0003. The first two lines are crossed out.
+
+MADE UP BY CLAUDE IN R18, NOT CANON YET (change anything)
+- What the copies are: everybody who was left behind in the FIRST building, every time that you started again. The first building is a small joke about your first project.
+- The perfect copy stays behind at the end and looks after the first building.
+- The letters E and A on the first two lines (for Elohim and Abaddon), only in a hidden room.
+- How the seven are found and what they say. Some of their moves work differently than in your first game.
+- The pictures of the broken enemies are temporary drawings. The Amalgam is put together from your own sprites.
+
 VERSION R17 (THE NEW LOOK)
 - LIGHT: every room gives its own light to the fighters, the floor and the panels. Shiny floors mirror everybody.
 - AIR: dust, embers, drops, petals, fireflies, snow and beams of light, different in every room.
@@ -239,7 +258,9 @@ MADE UP BY CLAUDE, NOT CANON YET (change anything)
 
 STILL MISSING
 - Attack and knocked-out pictures for Fuja. A real sprite for the Warden.
-- Worlds 8 to 10.
+- Worlds 9 and 10.
+- Attack and knocked-out pictures for Clown.x2, Smiley.wires and Ghost.
+- Sprites for World 8: T-Pose Husk, Missing Texture, Loading Icon, Dialogue Loop, Null Pointer, Corrupted Save, Invisible Wall, The Loading Bar, The Checkerboard King, The Clipper, The Console.
 - Attack and knocked-out pictures for Eye of Sin.
 - Sprites for World 7: Cult Scribe, The Hollowed, Echo Congregant, Eyelet, Glass Moth, Sand Hound, Vigil Kneeler, The Lidless, The Welcomer, Elder Sill, The Hallway Thing, The Third Sleeper, Elder Marrow, The Reflection, The Tongue, Elder Candle, The Schism.
 - Sprites for World 6: Friendly Parishioner, Smiling Usher, Choir Singer, Congregant Mannequin, Hallway Wanderer, Watcher Cluster, Dream Doll, Glitchling, Deacon Hale, Sister Marigold, The Hallwalker, The Dreamer, The Shepherd.
