@@ -1,6 +1,23 @@
 FAL-125 REMAKE: WHAT CHANGED
 The newest version is at the top.
 
+VERSION R3 (THE SEWERS, YOUR OWN TEAM, AND TWO WAYS)
+- CHOOSE YOUR TEAM: there are now 6 heroes and 4 can go. Choose them on the selection screen, or after you lose.
+  SNAVO joins at the end of World 1: he leaves snakes on enemies, and they bite along whenever a friend hits.
+  SNA joins in the sewers: he covers the team in armor, and holds one enemy so tight that it can only hit him.
+- WORLD 2, THE SEWERS: 5 new floors with 5 bosses (Rat King, Sludge Mother, Voltaic Queen, Mother Mold, Drowned King) and 8 new enemies. The maps are new, not copies of the first game.
+  The water rises every 3rd round. A flood washes marks, tangles, spores and radiation off everybody, and makes electric attacks stronger.
+- TWO WAYS: most floors now split. The hard way gives 2 pages, the easy way gives 1 page and rest. World 1 got new rooms for this: the canteen and the archive.
+- EASIER WHERE IT WAS UNFAIR: Static Choir has less health, hits softer, no longer tangles everybody, and THE LAST SONG is easier to break. The Foreman and the Warden are softer too. Easy is really easy now.
+- When a red attack is coming, the game says exactly how much damage breaks it. The alarm starts later (round 10).
+- Every time you lose a fight, the enemies in it hit 10% softer (up to 40%).
+- 12 new notebook pages. Two new songs.
+- Without Eyianix in the team you see what enemies do, but not who they hit.
+
+MADE UP BY CLAUDE IN R3, NOT CANON YET (change anything)
+- The Second Cell Block with cells 0041 and up. Everything the sewer bosses say. Mother Mold growing from a dish Radiant washed. The Voltaic Queen powering the pump. The Drowned King staying because the voice said "please". Sna holding the gate.
+- Snavo's and Sna's new moves (the names are from the first game).
+
 VERSION R2 (THE SELECTION SCREEN AND BEARER'S NEW LOOK)
 - SELECTION SCREEN: Play no longer jumps straight into the story. You first see the whole building and choose where to go: Prologue, Breakout or a floor of World 1. New players can skip the prologue and start with the Breakout.
 - A floor opens when you reach it, and stays open. Who waits at the end is a black shape until you beat them. Going back to an old floor gives you the pages you had when you first walked in.
@@ -27,4 +44,4 @@ MADE UP BY CLAUDE, NOT CANON YET (change anything)
 
 STILL MISSING
 - Attack and knocked-out pictures for Fuja. A real sprite for the Warden.
-- World 2 (the sewers) and Snavo as a fighter.
+- World 3 (beyond the facility).

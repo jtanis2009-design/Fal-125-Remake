@@ -15,15 +15,26 @@ const HEROES = {
   eyianix: { name:'Eyianix', id:'0008', role:'Healer', title:'Eye Spy', color:'#3fdcea', hp:95, atk:11, size:1,
     meter:null, max:0,
     how:'Sees what comes next. His eyes heal a friend and make the next attack on them miss.',
-    passive:'While he stands, you can see what every enemy will do. Once per fight he gets back up when he falls.',
+    passive:'While he stands, you see who every enemy will hit, and how hard. Once per fight he gets back up when he falls.',
     moves:['eyebolt', 'watchful', 'infused'], ult:'thousand' },
   bearer: { name:'Bearer', id:'0005', role:'Damage', title:'Nine Voices', color:'#f2ee3c', hp:105, atk:15, size:1.1,
     meter:'Demons', max:9,
     how:'Wakes the demons inside him one by one, then lets them all out.',
     passive:'Careful: with all nine awake at the end of a round, nobody is steering. They break out and hit anyone, friends too.',
-    moves:['blade', 'stretch', 'legion'], ult:'hands' }
+    moves:['blade', 'stretch', 'legion'], ult:'hands' },
+  snavo: { name:'Snavo', id:'0003', role:'Damage', title:'Four Snakes', color:'#c08bff', hp:95, atk:13, size:.98,
+    meter:'Snakes', max:4,
+    how:'Leaves his snakes on enemies. They bite along whenever a friend hits.',
+    passive:'A snake bites once every time a friend attacks the enemy it hangs on. Below 40% health his snakes go wild and bite twice as hard.',
+    moves:['lash', 'fang', 'swarm'], ult:'feast' },
+  sna: { name:'Sna', id:'0004', role:'Tank', title:'Second Skin', color:'#ff6a4a', hp:140, atk:12, size:1,
+    meter:null, max:0,
+    how:'Covers the whole team in living armor, and holds one enemy so tight that it can only hit him.',
+    passive:'Armor stops damage before health does. At the end of a round, a quarter of his own armor turns into health.',
+    moves:['claws', 'constrict', 'skin'], ult:'shell' }
 };
-const ORDER = ['fuja', 'radiant', 'eyianix', 'bearer'];
+/* from the front of the team to the back */
+const ORDER = ['fuja', 'sna', 'snavo', 'bearer', 'radiant', 'eyianix'], START = ['fuja', 'bearer', 'radiant', 'eyianix'];
 
 /* target: enemy, ally, self, all */
 const MOVES = {
@@ -39,6 +50,14 @@ const MOVES = {
   blade:  { n:'Blade Arm', target:'enemy', cd:0, d:'A strong cut. Wakes 1 demon, or 2 if the enemy was marked.' },
   stretch:{ n:'Stretch Arm', target:'enemy', cd:2, d:'Hits an enemy and the one next to it. Wakes 2 demons.' },
   legion: { n:'Legion Unleashed', target:'all', cd:0, need:3, d:'Every awake demon jumps out and hits a random enemy. Then they sleep again.' },
+  lash:   { n:'Serpent Lash', target:'enemy', cd:0, d:'Hits an enemy and leaves a snake on it.' },
+  fang:   { n:'Four-Headed Bite', target:'enemy', cd:2, d:'Calls all snakes back. The more snakes were out, the harder they all bite this enemy.' },
+  swarm:  { n:'Snake Swarm', target:'all', cd:3, d:'Hits every enemy and leaves a snake on each, as long as he has snakes.' },
+  claws:  { n:'Symbiote Claws', target:'enemy', cd:0, d:'Slash an enemy. Sna grows 14 armor.' },
+  constrict:{ n:'Constrict', target:'enemy', cd:2, d:'Hits and holds an enemy. Its attack this round does half damage and can only go to Sna.' },
+  skin:   { n:'Shared Skin', target:'all', cd:3, d:'Every friend gets 20 armor.' },
+  feast:    { n:'Ouroboros Feast', ult:1, target:'all', d:'The snakes grow huge and bite every enemy. Then one stays on each.' },
+  shell:    { n:'Symbiotic Shell', ult:1, target:'all', d:'Every friend heals 20% and gets 45 armor.' },
   hole:     { n:'Black Hole Maw', ult:1, target:'all', d:'Hits every enemy hard and eats all below the white line. Fuja swallows every attack this round.' },
   meltdown: { n:'Meltdown', ult:1, target:'all', d:'Huge damage to every enemy. Radiant is full of Rad afterwards.' },
   thousand: { n:'Thousand Eyes Open', ult:1, target:'all', d:'Heals everyone for 35%, the next attack on each friend misses, and every enemy is marked.' },
@@ -56,7 +75,11 @@ const SIGNS = {
   guard: ['Shield', 'Takes half damage this round.'],
   mirror:['Mirror', 'Whoever hits it gets hurt too.'],
   rage:  ['Angry', 'Hits 35% harder.'],
-  lock:  ['Locked up', 'Cannot move for one round.']
+  lock:  ['Locked up', 'Cannot move for one round.'],
+  spore: ['Spores', 'Loses health at the end of every round. Water washes it off.'],
+  armor: ['Armor', 'Stops this much damage.'],
+  snake: ['Snakes', 'Bite along when a friend of Snavo attacks.'],
+  grip:  ['Held', 'Can only hit Sna this round, for half damage.']
 };
 
 /* ENEMIES. Every move is a small list of what it does:
@@ -79,12 +102,31 @@ const FOES = {
 
   kennel: { name:'Kennel Master', boss:1, hp:300, atk:12, size:1.24, moves:[{ n:'Whip', hit:1.2, fx:'claw' }, { n:'Release a hound', call:'hound' }, { n:'Sic em!', squad:'rage' }] },
   matron: { name:'Mirror Matron', boss:1, hp:370, atk:12, size:1.28, moves:[{ n:'Stare', hit:1.1, put:'mark', fx:'eye' }, { n:'Mirror veil', self:'mirror' }, { n:'Shatter', hit:.85, who:'all', fx:'burst' }] },
-  choir:  { name:'Static Choir', boss:1, hp:430, atk:12, size:1.3, moves:[{ n:'Feedback', hit:.6, who:'all', put:'tangle', fx:'zap' }, { n:'Screech', hit:1.4, fx:'zap' }, { n:'THE LAST SONG', charge:.13, hit:1.45, who:'all', fx:'zap' }] },
-  foreman:{ name:'Reactor Foreman', boss:1, hp:500, atk:13, size:1.28, moves:[{ n:'Vent', hit:.45, who:'all', put:'rad', fx:'rad' }, { n:'Swing', hit:1.3, fx:'bash' }, { n:'OVERHEAT', charge:.13, hit:1.6, who:'all', put:'rad', fx:'burst' }] },
-  warden: { name:'The Warden', boss:1, hp:680, atk:13, size:1.42,
+  choir:  { name:'Static Choir', boss:1, hp:350, atk:12, size:1.3, moves:[{ n:'Feedback', hit:.45, who:'all', fx:'zap' }, { n:'Screech', hit:1.15, put:'tangle', fx:'zap' }, { n:'THE LAST SONG', charge:.11, hit:1.05, who:'all', fx:'zap' }] },
+  foreman:{ name:'Reactor Foreman', boss:1, hp:430, atk:13, size:1.28, moves:[{ n:'Vent', hit:.35, who:'all', put:'rad', fx:'rad' }, { n:'Swing', hit:1.3, fx:'bash' }, { n:'OVERHEAT', charge:.11, hit:1.15, who:'all', put:'rad', fx:'burst' }] },
+  warden: { name:'The Warden', boss:1, hp:600, atk:13, size:1.42,
     moves:[{ n:'Claws', hit:1.3, fx:'claw' }, { n:'Alarm', hit:.7, who:'all', fx:'burst' }, { n:'BACK TO YOUR CELL', charge:.1, hit:1.7, put:'lock', fx:'bash' }],
     half:{ say:'The Warden: "Fal-125 does not lose subjects. It has never lost ONE."',
-      moves:[{ n:'Calls the guards', call:'drone' }, { n:'Wild claws', hit:1, who:'two', fx:'claw' }, { n:'LOCKDOWN', charge:.12, hit:1.55, who:'all', fx:'burst' }, { n:'Alarm', hit:.75, who:'all', fx:'burst' }] } }
+      moves:[{ n:'Calls the guards', call:'drone' }, { n:'Wild claws', hit:1, who:'two', fx:'claw' }, { n:'LOCKDOWN', charge:.1, hit:1.2, who:'all', fx:'burst' }, { n:'Alarm', hit:.65, who:'all', fx:'burst' }] } },
+
+  /* ---- World 2: the sewers. pop = bursts over everybody when it dies (not when Fuja eats it). drain = heals itself with part of the damage ---- */
+  gutterrat:{ name:'Gutter Rats', hp:44, atk:8, size:.74, moves:[{ n:'Nibble', hit:.8, who:'two', fx:'claw' }, { n:'All over you', hit:.45, who:'all', fx:'claw' }] },
+  sludge: { name:'Sludge Crawler', hp:92, atk:9, size:.78, moves:[{ n:'Slime', hit:1, put:'tangle', fx:'bash' }, { n:'Eats trash', heal:.25 }] },
+  leech:  { name:'Blood Leech', hp:64, atk:10, size:.84, moves:[{ n:'Drain', hit:1.1, drain:1, fx:'claw' }] },
+  angler: { name:'Lantern Angler', hp:62, atk:10, size:.98, moves:[{ n:'Lure', hit:.4, put:'mark', fx:'eye' }, { n:'Snap', hit:1.4, fx:'claw' }] },
+  bloat:  { name:'Methane Bloat', hp:46, atk:9, size:.84, pop:.55, moves:[{ n:'Drift', hit:.8, fx:'bash' }] },
+  eel:    { name:'Electric Eel', hp:58, atk:11, size:.86, moves:[{ n:'Shock', hit:1.1, fx:'zap' }] },
+  drowned:{ name:'The Drowned', hp:84, atk:10, size:.94, moves:[{ n:'Grab', hit:1, put:'tangle', fx:'claw' }, { n:'PULL UNDER', charge:.25, hit:1.8, put:'lock', fx:'bash' }] },
+  mold:   { name:'Mold Mass', hp:88, atk:9, size:.96, moves:[{ n:'Spores', hit:.35, who:'all', put:'spore', fx:'spore' }, { n:'Smother', hit:1.2, fx:'bash' }] },
+
+  ratking:{ name:'The Rat King', boss:1, hp:470, atk:11, size:1.26, moves:[{ n:'Gnaw', hit:1.2, fx:'claw' }, { n:'Rats in the walls', call:'gutterrat' }, { n:'WAVE OF TEETH', charge:.1, hit:1.05, who:'all', fx:'claw' }] },
+  sludgemother:{ name:'Sludge Mother', boss:1, hp:560, atk:11, size:1.3, moves:[{ n:'Engulf', hit:1.2, put:'tangle', fx:'bash' }, { n:'Slime wave', hit:.6, who:'all', fx:'rad' }, { n:'Takes it all back in', heal:.25 }] },
+  eelqueen:{ name:'Voltaic Queen', boss:1, hp:580, atk:11, size:1.36, moves:[{ n:'Bite', hit:1.2, fx:'claw' }, { n:'DISCHARGE', charge:.1, hit:1.05, who:'all', fx:'zap' }, { n:'Coils up', self:'rage' }] },
+  mothermold:{ name:'Mother Mold', boss:1, hp:620, atk:11, size:1.34, moves:[{ n:'Crush', hit:1.35, fx:'bash' }, { n:'Spore burst', hit:.35, who:'all', put:'spore', fx:'spore' }, { n:'Grows a child', call:'bloat' }] },
+  drownedking:{ name:'The Drowned King', boss:1, hp:820, atk:11, size:1.4,
+    moves:[{ n:'Black water', hit:.6, who:'all', fx:'burst' }, { n:'Drag under', hit:1.35, put:'tangle', fx:'claw' }, { n:'Calls the Drowned', call:'drowned' }],
+    half:{ say:'The Drowned King: "I was first. I was FIRST. You do not get to leave before me."',
+      moves:[{ n:'CROWN OF ROT', charge:.1, hit:1.1, who:'all', put:'spore', fx:'spore' }, { n:'Many hands', hit:.95, who:'two', put:'tangle', fx:'claw' }, { n:'Black water', hit:.65, who:'all', fx:'burst' }] } }
 };
 
 /* PAGES FROM THE NOTEBOOK: pick 1 of 3 after a fight. who = whose move it changes (null = everyone) */
@@ -105,16 +147,29 @@ const PAGES = {
   b2:{ who:'bearer', n:'Louder voices', d:'The demons hit 30% harder.' },
   b3:{ who:'bearer', n:'They smell it', d:'Whenever an enemy falls, 2 demons wake up.' },
   b4:{ who:'bearer', n:'An agreement', d:'The nine never break out any more.' },
+  s1:{ who:'snavo', n:'Always hungry heads', d:'His snakes bite 40% harder.' },
+  s2:{ who:'snavo', n:'Good night kiss', d:'Every snake bite heals Snavo a little.' },
+  s3:{ who:'snavo', n:'They hatched', d:'Two snakes are already on enemies when a fight starts.' },
+  s4:{ who:'snavo', n:'Hard to shake off', d:'Four-Headed Bite leaves one snake on the enemy.' },
+  n1:{ who:'sna', n:'Thicker skin', d:'All the armor he makes is 40% stronger.' },
+  n2:{ who:'sna', n:'Do not touch', d:'Whoever hits armor gets hurt too.' },
+  n3:{ who:'sna', n:'Morning coat', d:'Every friend starts a fight with 15 armor.' },
+  n4:{ who:'sna', n:'Two arms', d:'Constrict also holds the enemy next to it.' },
+  t5:{ who:null, n:'Steel toe boots', d:'Everyone hits 10% harder.' },
+  t6:{ who:null, n:'Dry socks', d:'Nobody gets tangled any more.' },
+  t7:{ who:null, n:'Emergency exit', d:'Every fight starts with 25% on the Breach bar.' },
+  t8:{ who:null, n:'Spare badge', d:'The first friend who falls in a fight gets back up with 25% health.' },
   t1:{ who:null, n:'Canteen food', d:'Everyone gets 15% more health.' },
   t2:{ who:null, n:'Directors first', d:'The first hero to act each round hits 30% harder.' },
   t3:{ who:null, n:'Loose wires', d:'The Breach bar fills 40% faster.' },
   t4:{ who:null, n:'A quiet hour', d:'You heal 50% between fights instead of 30%.' }
 };
 
-const DIFF = { easy:{ n:'Easy', dmg:.7 }, normal:{ n:'Normal', dmg:1 }, hard:{ n:'Hard', dmg:1.5 } };
-const FLOOR_NAMES = ['Breakout', 'Cell Block', 'Laboratory', 'Ventilation', 'Reactor Core', "Warden's Office"];
-const FLOOR_BG = ['cell', 'cell', 'lab', 'vent', 'reactor', 'office'];
-const FLOOR_HP = [.72, 1.15, 1.45, 1.75, 2.1, 2.4];    /* how much health normal enemies have on each floor (bosses have their own number) */
-const FLOOR_ATK = [.85, 1.9, 2.5, 2.7, 3.1, 3.3];   /* how hard enemies hit on each floor */
+const DIFF = { easy:{ n:'Easy', dmg:.55 }, normal:{ n:'Normal', dmg:1 }, hard:{ n:'Hard', dmg:1.5 } };
+const FLOOR_NAMES = ['Breakout', 'Cell Block', 'Laboratory', 'Ventilation', 'Reactor Core', "Warden's Office", 'Storm Drain', 'Second Cell Block', 'Pump Station', 'Spore Garden', 'Drowned Cathedral'];
+const FLOOR_BG = ['cell', 'cell', 'lab', 'vent', 'reactor', 'office', 'drain', 'block', 'pump', 'spore', 'church'];
+const WET = 6;   /* from this floor on, the water rises every 3rd round */
+const FLOOR_HP = [.72, 1.15, 1.45, 1.75, 2.1, 2.4, 2.4, 2.5, 2.65, 2.8, 2.95];    /* how much health normal enemies have on each floor (bosses have their own number) */
+const FLOOR_ATK = [.85, 1.9, 2.5, 2.7, 3, 3.1, 3.2, 3.3, 3.4, 3.55, 3.7];   /* how hard enemies hit on each floor */
 const BOSS_HP = 1.35, BOSS_ATK = 1.2;
-if (typeof module !== 'undefined') module.exports = { HEROES, ORDER, MOVES, SIGNS, FOES, PAGES, DIFF, FLOOR_NAMES, FLOOR_BG, FLOOR_HP, FLOOR_ATK, BOSS_HP, BOSS_ATK };
+if (typeof module !== 'undefined') module.exports = { HEROES, ORDER, START, WET, MOVES, SIGNS, FOES, PAGES, DIFF, FLOOR_NAMES, FLOOR_BG, FLOOR_HP, FLOOR_ATK, BOSS_HP, BOSS_ATK };

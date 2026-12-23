@@ -8,11 +8,12 @@ A turn-based battle game in plain HTML, CSS and JavaScript (no build step, no mo
 - For a new character: first pitch one idea per role (Tank, Damage, Healer), say which you recommend, and wait for their choice.
 
 ## What they asked for
-Same idea as the first game, rebuilt: better looks and animations, the story told again, **simpler**, and every fighter plays differently. Start small (Fuja, Radiant, Eyianix, Bearer and World 1), then add. Do not bring back types, chips, shops or speed numbers without asking.
+Same idea as the first game, rebuilt: better looks and animations, the story told again, **simpler**, and every fighter plays differently. It started small (R1) and grows. In R3 they asked for team picking, the sewers, and **big overhauls of the maps**: do not copy the first game's maps, make new ones. Do not bring back types, chips, shops or speed numbers without asking.
 
 ## Files
 - `js/data.js`: all numbers and battle words (heroes, moves, enemies, notebook pages, difficulty).
 - `js/story.js`: every scene and fight in order (`STEPS`), and the cards of the selection screen (`CHAPTERS`). A save only remembers its step NUMBER: add new steps at the end, or old saves land in the wrong place.
+- A step is a scene, a `fight`, a `join` (a new hero, opens the team screen) or a `fork` (two ways: `pages:2` = harder, `rest:1` = easier and everybody heals). Heroes unlock when the save has reached their `join` step (`roster()`), the chosen four are `S.team`.
 - `js/engine.js`: the rules, no drawing. `js/game.js`: the screen, taps, saving. `js/art.js`: painted rooms and effects. `js/sound.js`: songs and sounds, all made in code.
 - The author's newest sprites are often in their repository `Story-Oc` (`sprites/extra/<key>_v2*.webp`, also attack and knocked-out poses). Keep the replaced picture as `art/<key>_old.webp`.
 - `art/`: big original pictures. `img/`: what the game uses, made by `python3 tools/make_sprites.py`. Do not edit `img/` by hand.
@@ -20,13 +21,14 @@ Same idea as the first game, rebuilt: better looks and animations, the story tol
 - `docs/CHANGELOG.txt`: every version (R1, R2...) gets an entry at the top, written for the author.
 
 ## Canon in use
-- Fuja and Radiant founded Fal-125 as humans. Fuja (0006) was changed by a tenth demon that hid in the Bearer. Radiant (0007) changed himself trying to cure him. Bearer (0005) holds nine demons. Eyianix (0008) sees what comes next. Snavo (0003) is the first one they meet after that.
-- The next world is the sewers, then beyond the facility.
+- Fuja and Radiant founded Fal-125 as humans. Fuja (0006) was changed by a tenth demon that hid in the Bearer. Radiant (0007) changed himself trying to cure him. Bearer (0005) holds nine demons. Eyianix (0008) sees what comes next. Snavo (0003) is the first one they meet after that, and joins at the end of World 1.
+- Sna (0004) is met in the sewers, holding a gate. World 2 is the sewers (floors 6 to 10, flood every 3rd round, `WET`). The next world is beyond the facility: a fence, floodlights, hounds.
 - `docs/CHANGELOG.txt` lists what Claude made up and the author has not confirmed yet.
 
 ## Testing (always before delivering)
-- `node tools/sim.js 200 normal` (also `hard`, `easy`; add `simple` for a random player). Goal: a careful player nearly always wins on Normal, a random player wins the last bosses about 3 out of 4 times.
-- `node tools/shots.js <folder> <part>` with the parts `wide`, `phone`, `play:0-12`, `play:12-20`, `play:20-28`, `play:28-36`, `play:36-99`. Run the parts at the same time, and LOOK at the pictures.
+- `node tools/sim.js 100 normal human` (also `easy`, `hard`; `good` = perfect, `simple` = random). From floor 6 with another team: `node tools/sim.js 80 normal human 6 fuja,sna,snavo,eyianix`. Goal: `human` wins every boss on Normal at least 9 out of 10 times.
+- The author found the Static Choir "extremely hard" on EASY in R2, although the test player won easily. The test player knows the rules, a person does not: keep it forgiving, and explain in the tip line what to do.
+- `node tools/shots.js <folder> <part>` with the parts `wide`, `phone`, `play:0-12`, `play:12-20`, `play:20-28`, `play:28-37`, `play:37-45`, `play:45-53`, `play:53-61`, `play:61-99`. Run the parts at the same time, and LOOK at the pictures.
 - `?step=N` in the address opens scene or fight N.
 
 ## Delivering

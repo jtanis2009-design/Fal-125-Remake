@@ -1,8 +1,9 @@
-/* FAL125 REMAKE: the whole story in order. Each step is a scene or a fight.
+/* FAL125 REMAKE: the whole story in order. Each step is a scene, a fight, a join (a new hero) or a
+   fork (two ways: pages = how many notebook pages you win, rest = everybody heals almost completely afterwards).
    scene lines:  'Narration'   or   ['Who', 'What they say', face]     tags inside a line: {flash} {shake} {dark}
    cast = who stands on the screen, left to right. fuja_h and radiant_h are the human ones. */
 const NAMES = { fuja:'Fuja', fuja_h:'Fuja', radiant:'Radiant', radiant_h:'Radiant', eyianix:'Eyianix', bearer:'Bearer', colonel:'The Colonel', intercom:'Intercom', warden:'The Warden',
-  kennel:'Kennel Master', matron:'Mirror Matron', choir:'Static Choir', foreman:'Reactor Foreman', snavo:'???', guard:'Guard' };
+  kennel:'Kennel Master', matron:'Mirror Matron', choir:'Static Choir', foreman:'Reactor Foreman', snavo:'Snavo', stranger:'???', sna:'Sna', ratking:'The Rat King', sludgemother:'Sludge Mother', eelqueen:'Voltaic Queen', mothermold:'Mother Mold', drownedking:'The Drowned King', guard:'Guard' };
 
 const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bearer', Fh = 'fuja_h', Rh = 'radiant_h'; return [
   /* ================= PROLOGUE ================= */
@@ -111,7 +112,9 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     [E, 'That camera just blinked at me. It already knows what we are going to do. So do I.'],
     [B, 'The nine can hear other doors opening. We are not the only ones out.'] ] },
   { fight:['husk', 'drone', 'husk'], floor:1 },
-  { fight:['hound', 'riot', 'spotter'], floor:1 },
+  { floor:1, fork:[
+    { n:'The guard post', d:'More guards. They have not slept.', fight:['hound', 'riot', 'spotter', 'drone'], pages:2, bg:'cell' },
+    { n:'The canteen', d:'Smells like soup. Only a few things are in here.', fight:['husk', 'hound'], rest:1, bg:'canteen' } ] },
   { scene:'The kennels', bg:'cell', cast:[F, B, 'kennel'], lines:[
     ['kennel', 'Subjects off the leash. All four. Good. The dogs were getting bored.'],
     [F, 'We never hired a dog trainer.'],
@@ -125,7 +128,9 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     [F, 'I was afraid of what I would ask for.'],
     [E, 'Very touching. Three seconds, then something comes through that wall.'] ] },
   { fight:['husk', 'leaker', 'medic'], floor:2 },
-  { fight:['mirror', 'bomber', 'husk'], floor:2 },
+  { floor:2, fork:[
+    { n:'Test room 4', d:'Something in there is ticking. Twice.', fight:['mirror', 'bomber', 'leaker', 'bomber'], pages:2, bg:'lab' },
+    { n:'The archive', d:'Rows of folders. One of them is about you.', fight:['mirror', 'husk'], rest:1, bg:'archive' } ] },
   { scene:'The glass room', bg:'lab', cast:[E, B, 'matron'], lines:[
     'A room full of glass. In every piece, somebody is looking the wrong way.',
     ['matron', 'Hold still, dears. I only want to see what you used to be.'],
@@ -139,7 +144,9 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     [B, '...If we can.'],
     'Far down the shaft, somebody with too many heads looks back at you, and is gone.'] },
   { fight:['crawler', 'husk', 'crawler'], floor:3 },
-  { fight:['bomber', 'worker', 'spotter', 'bomber'], floor:3 },
+  { floor:3, fork:[
+    { n:'The main shaft', d:'Loud, wide, and full of people with wrenches.', fight:['worker', 'spotter', 'crawler', 'bomber'], pages:2, bg:'vent' },
+    { n:'Behind the archive wall', d:'A tight squeeze. Fuja does not like it.', fight:['bomber', 'worker'], rest:1, bg:'archive' } ] },
   { scene:'The speakers', bg:'vent', cast:[R, 'choir'], lines:[
     ['choir', 'please return to your cells   please return   please   please'],
     [R, 'That is my voice. They built it out of my voice.'],
@@ -152,7 +159,9 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     [R, 'No. I want to know who has been feeding it since we were put away.'],
     [B, 'The nine say: something underneath.'] ] },
   { fight:['worker', 'leaker', 'medic'], floor:4 },
-  { fight:['brute', 'leaker', 'door'], floor:4 },
+  { floor:4, fork:[
+    { n:'Over the core', d:'Straight across. Everybody can see you.', fight:['brute', 'leaker', 'door'], pages:2, bg:'reactor' },
+    { n:'The night canteen', d:'A light is on. Someone made coffee.', fight:['worker', 'medic'], rest:1, bg:'canteen' } ] },
   { scene:'The night shift', bg:'reactor', cast:[R, 'foreman'], lines:[
     ['foreman', 'Director. You look terrible.'],
     [R, 'I know you. You ran the night shift. You had two daughters.'],
@@ -176,11 +185,107 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     [R, 'The reactor vents downward. Whatever this place throws away ends up in the sewers. That is our way out.'],
     { cast:[F, B, 'snavo'] },
     'Someone is sitting on the stairs down. Four snakes turn to look at you, one after the other. Then he does.',
-    ['snavo', 'You are late. I opened my door an hour ago.'],
+    ['stranger', 'You are late. I opened my door an hour ago.'],
     [B, 'The nine like him.'],
     ['snavo', 'Snavo. 0003. Are we leaving, or are we talking?'] ] },
+  { join:'snavo' },
+
+  /* ================= WORLD 2: THE SEWERS ================= */
+  { scene:'Storm Drain', chapter:'World 2: The Sewers', bg:'drain', cast:[R, F, 'snavo'], lines:[
+    'Everything Fal-125 threw away ended up here. Failed experiments, broken subjects, and the water that carried them.',
+    [R, 'I signed the plans for this. The big pipe comes up outside the fence. That is our exit.'],
+    [F, 'You signed for a sewer. I signed for cells. Neither of us ever came down to look.'],
+    ['snavo', 'The water comes up, and then it goes down again. The snakes counted. Every third time, hold on to something.'],
+    [R, 'That is the pump. If the pump still runs, somebody is still running it.'] ] },
+  { fight:['gutterrat', 'sludge', 'gutterrat'], floor:6, tips:['Look at the water. Every 3rd round it floods: marks, tangles, spores and radiation are washed off everybody. Electric attacks get stronger.'] },
+  { floor:6, fork:[
+    { n:'The deep channel', d:'Fast water. Things with teeth like fast water.', fight:['leech', 'gutterrat', 'angler', 'leech'], pages:2, bg:'drain' },
+    { n:'The high pipe', d:'Dry, small and dark. A nest is asleep in it.', fight:['gutterrat', 'bloat'], rest:1, bg:'pipe' } ] },
+  { scene:'The Rat King', bg:'drain', cast:[F, 'snavo', 'ratking'], lines:[
+    'A hundred rats sit on top of each other, and the top one wears a crown.',
+    ['ratking', 'A toll! A toll! Every guest pays with a finger.'],
+    [F, 'I am very hungry.'],
+    ['ratking', '...The king will reconsider the toll.'],
+    ['snavo', 'Too late. He is looking at you like you are dinner.'] ] },
+  { fight:['gutterrat', 'ratking'], floor:6, boss:1, tips:['Fuja can Devour the rats. The more he swallows, the higher his white line goes.'] },
+  { scene:'Second Cell Block', bg:'block', cast:[R, F, B], lines:[
+    'The tunnel ends in a corridor you know. The same doors. The same yellow line on the floor. Everything is under water up to the knee.',
+    [R, 'This is our cell block. These are my doors. But we never built a second one.'],
+    'The first door says 0041. The numbers go on into the dark.',
+    [B, 'The nine know some of these voices. They used to hear them through the pipes, at night.'],
+    [F, 'We do not kill what we can keep. This is where they kept what they did not want to look at.'] ] },
+  { fight:['drowned', 'sludge', 'leech'], floor:7 },
+  { floor:7, fork:[
+    { n:'Cells 0041 to 0060', d:'The doors are open. Nobody left.', fight:['drowned', 'door', 'drowned'], pages:2, bg:'block' },
+    { n:'The laundry pipe', d:'Old uniforms float past. Some of them wave.', fight:['bloat', 'drowned'], rest:1, bg:'pipe' } ] },
+  { scene:'The Sludge Mother', bg:'block', cast:[E, F, 'sludgemother'], lines:[
+    ['sludgemother', 'Shhh. They finally sleep. I hold all of them. Everything that was thrown away, I hold.'],
+    [F, 'She is keeping them. She is doing our job.'],
+    ['sludgemother', 'You are thrown away too. Come here. There is room.'],
+    [E, 'I have seen what happens if we say yes. It is warm. It is also forever.'] ] },
+  { fight:['sludge', 'sludgemother', 'bloat'], floor:7, boss:1, tips:['The yellow Bloat bursts over everybody when it dies. If Fuja eats it, nothing happens.'] },
+  { scene:'Pump Station', bg:'pump', cast:['snavo', R, 'sna'], lines:[
+    'Someone has pulled an iron gate across the tunnel, and is holding it shut with his own back.',
+    ['sna', 'Nothing gets past me. You are not an exception.'],
+    ['snavo', 'We come from the other side. Look at the wristbands. Subjects, like you.'],
+    'He looks. The red half of his face looks a little longer than the other half.',
+    ['sna', 'Then you are standing on the wrong side of me. Get behind. Something in the water behind this gate has been knocking for an hour.'],
+    [R, 'How long have you been holding that gate?'],
+    ['sna', 'What day is it?'] ] },
+  { join:'sna' },
+  { fight:['eel', 'worker', 'eel'], floor:8, tips:['Eels are electric. Be careful with them when the water is high.'] },
+  { floor:8, fork:[
+    { n:'Between the turbines', d:'Two big wheels, a wet floor and a lot of cables.', fight:['eel', 'crawler', 'brute', 'eel'], pages:2, bg:'pump' },
+    { n:'The service pipe', d:'Somebody left a lamp on. Or it is not a lamp.', fight:['angler', 'worker'], rest:1, bg:'pipe' } ] },
+  { scene:'The Voltaic Queen', bg:'pump', cast:['sna', R, 'eelqueen'], lines:[
+    'The pump is not running on power from the reactor. It is running on her.',
+    ['eelqueen', 'They put a wire in me and called it a contract.'],
+    [R, 'I can take the wire out.'],
+    ['eelqueen', 'Everyone who says that wants to hold the other end.'],
+    ['sna', 'Told you. Knocking.'] ] },
+  { fight:['eel', 'eelqueen'], floor:8, boss:1, tips:['DISCHARGE hits everyone, and even harder in high water. Break it, or let Fuja swallow it.'] },
+  { scene:'Spore Garden', bg:'spore', cast:[E, B, 'sna'], lines:[
+    'It is quiet here, and it smells like rain. Blue light falls from mushrooms as big as houses.',
+    [E, 'Every one of these grew out of somebody. I counted, and then I stopped.'],
+    [B, 'The nine want to stay. All of them agree. They never agree. We should leave.'],
+    ['sna', 'Do not breathe through the nose. Do not breathe through the mouth.'],
+    [E, 'He is very helpful, this one.'] ] },
+  { fight:['mold', 'bloat', 'leech'], floor:9 },
+  { floor:9, fork:[
+    { n:'Through the flower beds', d:'Beautiful. All of it is looking at you.', fight:['mold', 'angler', 'mold'], pages:2, bg:'spore' },
+    { n:'Under the roots', d:'You have to crawl. The spores do not get down here.', fight:['sludge', 'bloat'], rest:1, bg:'pipe' } ] },
+  { scene:'Mother Mold', bg:'spore', cast:[F, R, 'mothermold'], lines:[
+    ['mothermold', 'Directors. You planted me. Do you remember? A small grey spot, in a dish, on a Tuesday.'],
+    [R, 'I washed that dish.'],
+    ['mothermold', 'You washed it down the drain.'],
+    [F, 'Radiant.'],
+    [R, 'It was a Tuesday, Fuja.'] ] },
+  { fight:['mold', 'mothermold'], floor:9, boss:1, tips:['Spores hurt every round. Infused Eyes removes them, and so does the flood.'] },
+  { scene:'Drowned Cathedral', bg:'church', cast:[F, 'snavo', B], lines:[
+    'The last tunnel opens into a hall. Somebody has built an altar out of cell doors. On top of it, a ladder goes up into real light.',
+    ['snavo', 'That is it. That is outside.'],
+    [B, 'The nine are counting the people in the water. They are at sixty.'],
+    [F, 'All of them got this far. None of them went up. Why?'],
+    'Something under the altar breathes in.'] },
+  { fight:['drowned', 'angler', 'eel'], floor:10 },
+  { scene:'The Drowned King', bg:'church', cast:[F, R, 'drownedking'], lines:[
+    ['drownedking', 'I was the first one out. Before you had numbers. I found the ladder. I put my hand on it.'],
+    [R, 'Then why are you still here?'],
+    ['drownedking', 'Because the voice said please. "Please return to your cell." Nobody had ever said please to me before.'],
+    'Radiant says nothing. It was his voice.',
+    ['drownedking', 'If I could not leave, nobody leaves.{shake}'] ] },
+  { fight:['drownedking'], floor:10, boss:1, tips:['He drags heroes under and tangles them. Fuja and Sna can take those attacks for the others.'] },
+  { scene:'The ladder', bg:'church', cast:[R, F, E, 'snavo'], lines:[
+    'The king sinks. The crown stays on the water a little longer than he does.',
+    [E, 'He saw the ladder every day. He just never saw himself climbing it. I checked.'],
+    [R, 'I am going to find that recording, and I am going to break it.'],
+    [F, 'Directors first?'],
+    [R, 'No. This time we go last.'],
+    'One after the other, they climb. At the top is a hatch, and on the hatch is a sign: FAL-125 PROPERTY. WE WILL FIND YOU.',
+    'And above that, for the first time, a sky.{flash}'] },
   { end:1 }
 ]; })();
+const joinAt = k => STEPS.findIndex(s => s.join === k);
 /* THE SELECTION SCREEN: one card for each part of the game. from = the scene it starts with. foe = who waits at the end. */
 const CHAPTERS = [
   { n:'Prologue', from:'The crack', d:'How it started. Only story, no fights.', bg:'lake' },
@@ -189,7 +294,12 @@ const CHAPTERS = [
   { n:'Laboratory', from:'Laboratory', foe:'matron', bg:'lab' },
   { n:'Ventilation', from:'Ventilation', foe:'choir', bg:'vent' },
   { n:'Reactor Core', from:'Reactor Core', foe:'foreman', bg:'reactor' },
-  { n:"Warden's Office", from:"The Warden's Office", foe:'warden', bg:'office' }
+  { n:"Warden's Office", from:"The Warden's Office", foe:'warden', bg:'office' },
+  { w:2, n:'Storm Drain', from:'Storm Drain', foe:'ratking', bg:'drain' },
+  { w:2, n:'Second Cell Block', from:'Second Cell Block', foe:'sludgemother', bg:'block' },
+  { w:2, n:'Pump Station', from:'Pump Station', foe:'eelqueen', bg:'pump' },
+  { w:2, n:'Spore Garden', from:'Spore Garden', foe:'mothermold', bg:'spore' },
+  { w:2, n:'Drowned Cathedral', from:'Drowned Cathedral', foe:'drownedking', bg:'church' }
 ];
 CHAPTERS.forEach(c => { c.at = STEPS.findIndex(s => s.scene === c.from); });
-if (typeof module !== 'undefined') module.exports = { STEPS, CHAPTERS };
+if (typeof module !== 'undefined') module.exports = { STEPS, CHAPTERS, joinAt };

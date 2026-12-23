@@ -1,4 +1,4 @@
-/* Opens the remake in a real browser, takes pictures and plays the whole story by itself.  node tools/shots.js <folder for the pictures> <wide|phone|play:0-12|play:12-20|play:20-28|play:28-36|play:36-99>
+/* Opens the remake in a real browser, takes pictures and plays the whole story by itself.  node tools/shots.js <folder for the pictures> <wide|phone|play:0-12|play:12-20|play:20-28|play:28-37|play:37-45|play:45-53|play:53-61|play:61-99>
    The parts do not need each other, so they can run at the same time. */
 const { chromium } = require('playwright'), path = require('path'), out = process.argv[2], url = 'file://' + path.resolve(__dirname, '../index.html');
 (async () => {
@@ -15,9 +15,16 @@ const { chromium } = require('playwright'), path = require('path'), out = proces
     await p.click('[data-h=bearer]'); await p.waitForTimeout(150); await shot('hero'); await p.click('#ok'); await p.click('#enter'); must(await mode() === 'story:0', 'Start should open the prologue');
     await p.evaluate(() => { S.far = S.step = CHAPTERS[4].at + 1; S.run = { ...newRun(), pages:['f1', 'r1', 'e1', 'b1', 't1', 't2'] }; S.starts = {}; picked = null; save(); select(); }); await p.waitForTimeout(250); await shot('select');
     await p.click('[data-i="3"]'); await p.click('#enter'); await p.click('#yes'); must(await mode() === 'story:' + await p.evaluate(() => CHAPTERS[3].at) && await p.evaluate(() => S.run.pages.length === 3 && openTo() === 4), 'going back a floor should keep the first 3 pages and keep floors open');
+    /* a save from before the sewers: World 1 finished */
+    await p.evaluate(() => { localStorage.setItem(KEY, JSON.stringify({ step:joinAt('snavo'), finished:true, run:{ pages:['f1', 'r1'], hp:{ fuja:90 }, bonus:{ fuja:12 }, breach:40 }, set:{ diff:'easy' } })); }); await p.goto(url); await p.click('#go'); must(await p.evaluate(() => openTo() === 6 && S.set.diff === 'easy'), 'an old finished save should have all of World 1 open'); await p.click('#enter'); must(await p.locator('.pick button').count() === 5, 'an old finished save should go on with Snavo joining'); await p.click('#ok'); must(await mode() === 'story:' + await p.evaluate(() => joinAt('snavo') + 1), 'then the sewers should start');
     await p.evaluate(() => localStorage.clear()); await p.goto(url + '?step=0'); await p.waitForTimeout(900); await p.click('#box'); await p.waitForTimeout(300); await shot('story');
     const at = n => p.evaluate(n => STEPS.findIndex(s => s.fight && s.fight.includes(n)), n);
-    for (const f of ['brute', 'matron', 'warden']) { await p.goto(url + '?step=' + await at(f)); await p.waitForTimeout(1500); await shot(f); }
+    for (const f of ['brute', 'matron', 'ratking', 'drownedking']) { await p.goto(url + '?step=' + await at(f)); await p.waitForTimeout(1500); await shot(f); }
+    const fk = async (n, w) => { await p.goto(url + '?step=' + await p.evaluate(n => STEPS.findIndex((s, i) => i > n && s.fork), n)); await p.waitForTimeout(300); await shot('ways' + w); }; await fk(0, 1); await fk(38, 2);
+    for (const j of ['snavo', 'sna']) { await p.goto(url + '?step=' + await p.evaluate(j => joinAt(j), j)); await p.waitForTimeout(250); await shot('join_' + j); }
+    await p.evaluate(() => document.querySelectorAll('.pick button.in').forEach(b => b.click())); for (const k of ['fuja', 'sna', 'snavo', 'eyianix']) await p.click(`.pick [data-k=${k}]`); await p.click('#ok'); await p.waitForTimeout(1900); must(await p.evaluate(() => B.heroes.map(h => h.key).join()) === 'fuja,sna,snavo,eyianix', 'the picked team should fight');
+    await p.evaluate(() => { B.round = 2; busy = true; B.newRound().then(() => { busy = false; sel = 'snavo'; refresh(); }); }); await p.waitForTimeout(2600); await p.evaluate(() => tapMove('swarm')); await p.waitForTimeout(260); await shot('flood');
+    await p.evaluate(() => { S.team = START; save(); }); await p.goto(url + '?step=' + await at('warden')); await p.waitForTimeout(1500);
     await p.evaluate(() => { sel = 'radiant'; B.hero('radiant').meter = 100; B.breach = 100; refresh(); }); await p.click('[data-m=beam]'); await p.waitForTimeout(480); await shot('beam');
     await p.evaluate(() => { S.offer = ['f1', 'e2', 't1']; pages(); }); await p.waitForTimeout(200); await shot('pages');
     const wide = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth); if (wide) errs.push(name + ': wider than the screen');
@@ -26,14 +33,14 @@ const { chromium } = require('playwright'), path = require('path'), out = proces
   if (part.startsWith('play')) {
     const p = await (await b.newContext({ viewport:{ width:1280, height:720 } })).newPage(); p.on('pageerror', e => errs.push('play: ' + e.message)); const [from, to] = part.slice(5).split('-').map(Number); await p.goto(url);
     /* start with the pages a real player would have by then (losing again and again without them only costs time) */
-    await p.evaluate(n => { const c = STEPS.slice(0, n).filter(x => x.fight && x.floor).length, all = Object.keys(PAGES); S.run = { ...newRun(), pages:all.filter((_, i) => i * 7 % all.length < c) }; save(); }, from); await p.goto(url + '?fast&step=' + from); let losses = 0, moved = Date.now(); let last = '', fights = 0;
+    await p.evaluate(n => { const c = STEPS.slice(0, n).filter(x => (x.fight || x.fork) && x.floor).length, all = Object.keys(PAGES); S.run = { ...newRun(), pages:all.filter((_, i) => i * 7 % all.length < c) }; save(); }, from); await p.goto(url + '?fast&step=' + from); let losses = 0, moved = Date.now(); let last = '', fights = 0;
     for (let i = 0; i < 4000; i++) {
-      const s = await p.evaluate(stop => { if (S.finished || S.step >= stop) return 'END'; const sh = document.querySelector('#sheet.on'); if (sh) { if (sh.querySelector('#again')) window.lost = (window.lost || 0) + 1; (sh.querySelector('.page') || sh.querySelector('.btn')).click(); return 'sheet' + S.step; }
+      const s = await p.evaluate(stop => { if (S.step >= stop || STEPS[S.step].end && app.dataset.mode === 'select') return 'END'; const sh = document.querySelector('#sheet.on'); if (sh) { if (sh.querySelector('#again')) window._lost = (window._lost || 0) + 1; const mix = [...sh.querySelectorAll('.pick button')]; if (mix.length) { mix.filter(b => b.classList.contains('in')).forEach(b => b.click()); mix.sort(() => Math.random() - .5).slice(0, 4).forEach(b => b.click()); } const wy = sh.querySelectorAll('.ways button'); (wy[Math.random() * wy.length | 0] || sh.querySelector('.page') || sh.querySelector('.btn')).click(); return 'sheet' + S.step; }
         if (B && !busy && !B.over) { const h = B.heroes.find(x => x.id === sel); if (h && !h.acted) { const m = [...document.querySelectorAll('#moves [data-m]:not([disabled])')]; if (aim) { const l = B.targets(aim); els[l[Math.random() * l.length | 0].id].click(); } else m[Math.random() * m.length | 0].click(); } } return 'step' + S.step; }, to);
       if (s !== last) { last = s; moved = Date.now(); }
       if (Date.now() - moved > 25000) { errs.push('stuck at ' + s + ' ' + await p.evaluate(() => JSON.stringify({ busy, aim, over:B?.over, round:B?.round, sheet:document.querySelector('#sheet').className }))); break; } if (s === 'END') { fights = 1; break; } await p.waitForTimeout(12);
     }
-    losses = await p.evaluate(() => window.lost || 0); console.log(fights ? part + ' got to its end, lost ' + losses + ' times.' : 'STOPPED at ' + last); if (!fights) errs.push('did not finish');
+    losses = await p.evaluate(() => window._lost || 0); console.log(fights ? part + ' got to its end, lost ' + losses + ' times.' : 'STOPPED at ' + last); if (!fights) errs.push('did not finish');
   }
   await end(); } catch (e) { await end(e); }
 })();
