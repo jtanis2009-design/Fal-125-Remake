@@ -2,7 +2,7 @@
 const D = require('../js/data.js'), { Battle } = require('../js/engine.js'), { STEPS } = require('../js/story.js');
 const N = +process.argv[2] || 200, diff = process.argv[3] || 'normal', kind = process.argv[4] || 'good';
 const only = +process.argv[5] || 0, TEAM = process.argv[6] && process.argv[6].split(','), PERK = JSON.parse(process.argv[7] || '{}'); for (const k of TEAM || []) { const p = require('../js/perks.js').fxParts(k); if (p) require('../js/perks.js').makeFusion(...p); }   /* 5: start at this floor, 6: team, like fuja,sna,snavo,eyianix */
-const { MAPS } = require('../js/maps.js');
+const { MAPS } = require('../js/maps.js'), { offerPages, takePage } = require('../js/pages.js');
 const fights = STEPS.filter(s => (s.fight || s.fork) && s.floor >= only).flatMap(s => s.floor && s.fight && !s.boss ? [s, { floor:s.floor, fight:MAPS[s.floor].rooms.b.foe.fight }] : [s]), rnd = Math.random, low = l => [...l].sort((a, b) => a.hp / a.max - b.hp / b.max)[0];
 async function play(b) {
   let guard = 0; await b.start();
@@ -32,14 +32,14 @@ async function play(b) {
   }
   if (!b.over) throw Error('never ended'); return b;
 }
-module.exports = { play };
+module.exports = { play, fights };
 if (require.main === module) (async () => {
   const st = fights.map(() => ({ win:0, n:0, rounds:0, hp:0, down:0 })); let clean = 0;
   for (let i = 0; i < N; i++) {
     const run = { pages:[], hp:{}, bonus:{}, breach:0, diff, perk:PERK }; let first = true;
-    const all = Object.keys(D.PAGES), team = f => f.party || TEAM || D.START, may = f => all.filter(p => !D.PAGES[p].again && !run.pages.includes(p) && (!D.PAGES[p].who || team(f).some(k => k === D.PAGES[p].who || k.split('_').includes(D.PAGES[p].who))));
+    const team = f => f.party || TEAM || D.START, who = f => team(f).flatMap(k => D.HEROES[k].souls || [k]), page = (f, gold) => { const l = offerPages(run, who(f), { gold, fusion:who(f).length > team(f).length }); takePage(run, l[Math.floor(rnd() * l.length)], D.ORDER); };
     if (only) for (const k of D.ORDER) run.bonus[k] = Math.round(4 * (only - 1));   /* lockers and hidden rooms a real player opened before this floor */
-    if (only) for (let n = 0; n < (only - 1) * 3.4; n++) { const l = may({}); if (l.length) run.pages.push(l[Math.floor(rnd() * l.length)]); }
+    if (only) for (let n = 0; n < only - 1; n++) { for (let q = 0; q < 4; q++) page({}); page({}, 1); }
     for (let j = 0; j < fights.length; j++) {
       const st0 = fights[j], s = st0.fork ? { ...st0, ...st0.fork[Math.floor(rnd() * 2)] } : st0; let won = false;
       for (let tries = 0; tries < 12 && !won; tries++) {
@@ -50,7 +50,7 @@ if (require.main === module) (async () => {
       }
       if (!won) { first = false; break; }
       for (const k in run.hp) { const m = Battle.maxHp(k, run); run.hp[k] = Math.min(m, Math.max(run.hp[k], 0) + m * (s.rest ? .8 : run.pages.includes('t4') ? .5 : .3)); }
-      if (s.floor) for (let q = 0; q < (st0.fork ? (s.pages ? 1 : 0) : 1); q++) { const l = may(s); if (!l.length) { const z = Math.floor(rnd() * 3); if (z === 0) for (const k of D.ORDER) run.bonus[k] = (run.bonus[k] || 0) + 6; else if (z === 1) run.pow = (run.pow || 0) + 1; else run.care = (run.care || 0) + 1; } if (l.length) run.pages.push(l[Math.floor(rnd() * l.length)]); }
+      if (s.floor && (!st0.fork || s.pages)) page(s, s.boss);
     }
     if (first) clean++;
   }

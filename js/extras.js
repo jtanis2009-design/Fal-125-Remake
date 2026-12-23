@@ -5,7 +5,7 @@ const own = () => MAIN || S;
 
 /* ================= BONDS ================= */
 const needOf = p => DUOS[p] ? BOND_SOON : BOND_AT, winsOf = p => (own().bonds || {})[p] || 0, bonded = p => winsOf(p) >= needOf(p);
-const allPairs = l => l.filter(k => !fxParts(k)).flatMap((a, i, L) => L.slice(i + 1).map(b => pairOf(a, b)));
+const allPairs = l => l.flatMap(k => fxParts(k) || [k]).flatMap((a, i, L) => L.slice(i + 1).map(b => pairOf(a, b)));
 /* which pairs may attack together in this fight. Freeplay: everybody, only your own, or nobody. */
 const bondsFor = (l, st) => allPairs(l).filter(p => S.free && !st.rush ? S.pals === 'none' ? false : S.pals === 'own' ? bonded(p) : true : bonded(p));
 const pairNames = p => p.split('|').map(k => HEROES[k].name).join(' and ');
@@ -34,7 +34,7 @@ const HOME = (() => { const h = {}, put = (l, f) => l.forEach(k => { h[k] = Math
 const lastStep = f => STEPS.reduce((a, s, i) => s.floor === f && (s.fight || s.fork) ? i : a, 0);
 const farOwn = () => Math.max(own().far || 0, own().run ? own().step : 0), foeMet = k => !!(own().beaten || {})[k] || farOwn() > lastStep(HOME[k]);
 const heroMet = k => START.includes(k) || (own().met || []).includes(k) || joinAt(k) >= 0 && farOwn() >= joinAt(k);
-const realHeroes = () => ORDER.filter(k => !fxParts(k)).concat((perk().fusion || []).filter(k => !ORDER.includes(k)));
+const realHeroes = () => ORDER.filter(k => !fxParts(k)).concat(fused().filter(k => !ORDER.includes(k)));
 const bookCount = () => [realHeroes().filter(heroMet).length + Object.keys(FOES).filter(foeMet).length, realHeroes().length + Object.keys(FOES).length];
 let shelf = 0;
 function book() {
@@ -57,18 +57,19 @@ function foeFile(k) {
 
 /* ================= BOSS RUSH: one boss after the other, with a best score. It lives in the Freeplay menu. ================= */
 const BOSSES = STEPS.filter(s => s.boss && s.floor), RUSHES = [...WORLD_FOES.map((_, i) => ({ k:'w' + (i + 1), n:`World ${i + 1}`, d:WORLD_NAMES[i], l:BOSSES.filter(s => s.floor > (WORLD_END[i - 1] || 0) && s.floor <= WORLD_END[i]) })), { k:'all', n:'Every boss', d:`All ${BOSSES.length}, from the Kennel Master to ${FOES[BOSSES.at(-1).fight.at(-1)].name}`, l:BOSSES }];
-const RUSH_PAGES = 6;   /* you start with so many pages, plus one for every floor below you */
+/* the pages somebody would have found before floor f: four normal ones and one golden one per floor */
+function pagesFor(run, who, from, to) { for (let f = from; f < to; f++) { for (let i = 0; i < 4; i++) takePage(run, offerPages(run, who)[Math.random() * 3 | 0], ORDER); takePage(run, offerPages(run, who, { gold:1 })[Math.random() * 3 | 0], ORDER); } }
 /* how strong the entities are at boss s: the lockers a player would have opened before that floor */
 const rushBonus = (run, s) => { const was = run.at || 0, now = 5 * (s.floor - 1); for (const k of ORDER) { run.bonus[k] = (run.bonus[k] || 0) + now - was; if (run.hp[k] != null) run.hp[k] += now - was; } run.at = now; };
-const rushRest = run => { for (const k of ORDER) if (run.hp[k] != null) { const m = Battle.maxHp(k, run); run.hp[k] = Math.round(Math.min(m, run.hp[k] + m * .6)); } };
+const rushRest = run => { for (const k of ORDER) if (run.hp[k] != null) { const m = Battle.maxHp(k, run); run.hp[k] = Math.round(Math.min(m, run.hp[k] + m * .35)); } };
 const bestOf = k => ((own().rush || {})[k] || {})[S.set.diff], better = (a, b) => !b || a.i > b.i || a.i === b.i && a.rounds < b.rounds, rushOf = () => RUSHES.find(r => r.k === S.rush.k);
 const rushText = (b, r) => !b ? 'Not tried yet' : b.i >= r.l.length ? `Best: all of them, in ${b.rounds} rounds` : `Best: ${b.i} of ${r.l.length} bosses`;
 function rushTab() {
   const go = S.rush, r = go && rushOf();
-  return `<div class="lineup rushes"><h4>One boss after the other. You heal a bit and choose a page after every win. If your team falls, it is over. Lose no time: fewer rounds is a better score.</h4>${r ? `<button class="btn main" id="rgo">Go on: ${r.n} <small>boss ${go.i + 1} of ${r.l.length}</small></button>` : ''}<div class="floors two">${RUSHES.map(r => { const b = bestOf(r.k); return `<button class="btn rush${b && b.i >= r.l.length ? ' won' : ''}" data-r="${r.k}"><span class="row3">${(r.k === 'all' ? r.l.filter(s => WORLD_END.includes(s.floor)) : r.l).map(s => `<img src="${pic(s.fight.find(k => FOES[k].boss))}" alt="">`).join('')}</span><b>${r.n}</b><small>${r.d}</small><small class="best">${rushText(b, r)}</small></button>`; }).join('')}</div><p>Your own bonds work here. Special rewards do not.</p></div>`;
+  return `<div class="lineup rushes"><h4>One boss after the other. You heal a bit after every win, choose two pages, and find one more. If your team falls, it is over. Lose no time: fewer rounds is a better score.</h4>${r ? `<button class="btn main" id="rgo">Go on: ${r.n} <small>boss ${go.i + 1} of ${r.l.length}</small></button>` : ''}<div class="floors two">${RUSHES.map(r => { const b = bestOf(r.k); return `<button class="btn rush${b && b.i >= r.l.length ? ' won' : ''}" data-r="${r.k}"><span class="row3">${(r.k === 'all' ? r.l.filter(s => WORLD_END.includes(s.floor)) : r.l).map(s => `<img src="${pic(s.fight.find(k => FOES[k].boss))}" alt="">`).join('')}</span><b>${r.n}</b><small>${r.d}</small><small class="best">${rushText(b, r)}</small></button>`; }).join('')}</div><p>Your own bonds work here. Special rewards do not.</p></div>`;
 }
 function rushStart(k) {
-  setPerk(null); const r = RUSHES.find(x => x.k === k), run = newRun(), t = S.team = four(), l = Object.keys(PAGES).filter(p => !PAGES[p].again && (!PAGES[p].who || t.includes(PAGES[p].who))).sort(() => Math.random() - .5); run.pages = l.slice(0, RUSH_PAGES + r.l[0].floor - 1);
+  setPerk(null); const r = RUSHES.find(x => x.k === k), run = newRun(), t = S.team = four(); pagesFor(run, t, 1, r.l[0].floor);
   S.rush = { k, i:0, rounds:0, team:t, diff:S.set.diff, run }; rushFight();
 }
 function rushFight() {
@@ -76,13 +77,13 @@ function rushFight() {
 }
 function rushDone(how) {
   const go = S.rush, r = rushOf(); go.rounds += B.round;
-  if (how === 'win') { go.i++; go.run = S.run = B.run; rushRest(go.run); if (go.i < r.l.length) { S.owed = 1; S.offer = offer(); save(); return play(); } }
+  if (how === 'win') { go.i++; go.run = S.run = B.run; rushRest(go.run); if (go.i < r.l.length) { takePage(go.run, offerPages(go.run, go.team)[Math.random() * 3 | 0], ORDER); S.owed = 2; S.gold = 1; S.offer = offer(); save(); return play(); } }
   const res = { i:go.i, rounds:go.rounds, team:go.team }, all = go.i >= r.l.length, M = own(); M.rush = M.rush || {}; const T = M.rush[r.k] = M.rush[r.k] || {}, old = T[go.diff], rec = go.i > 0 && better(res, old); if (rec) T[go.diff] = res; S.rush = null; save(); if (all) { Sound.play('win'); flash('#fff', .8); }
   sheet(`<h2>${all ? `${r.n}: cleared!` : 'The rush is over'}</h2><div class="credits">${go.team.map(k => `<img src="${pic(k)}" alt="">`).join('')}</div><p>You beat <b>${go.i} of ${r.l.length}</b> bosses in <b>${go.rounds}</b> rounds, on ${DIFF[go.diff].n}.${all ? '' : ` <b>${FOES[r.l[go.i].fight.find(k => FOES[k].boss)].name}</b> stopped you.`}</p><p>${rec ? '<b>A new best score!</b>' : old ? rushText(old, r) + '.' : ''}</p><button class="btn main" id="again">Again from the start</button><button class="btn alt" id="out">Back</button>`, { again:() => { S.set.diff = go.diff; rushStart(r.k); }, out:free });
 }
 
 /* ================= TEAM BUILDS and RECOMMENDED PARTIES (R13). The builds and their bonus are in js/data.js, the bonus itself works in js/engine.js. ================= */
-const pairsIn = t => allPairs(t).filter(bonded).length, fitsOf = t => buildsOf(t, pairsIn(t));
+const pairsIn = t => allPairs(t).filter(p => bonded(p) && !t.includes(FX(...p.split('|'))) && !t.includes(FX(...p.split('|').reverse()))).length, fitsOf = t => buildsOf(t, pairsIn(t));
 /* the build of this team: what the player chose, or the first one that fits */
 const buildOf = t => { const l = fitsOf(t); return l.includes(S.build) ? S.build : l[0] || ''; };
 /* who is good at what, measured with tools/hero_audit.js (how fast a team wins with this entity). Small numbers: the enemy matters more. */
@@ -90,13 +91,13 @@ const POWER = { dollion:0.5, eyeofsin:0.18, xainbow:0.18, fuja:0.12, sna:-0.09, 
 /* how good is this team against these enemies? */
 function teamScore(t, foes) {
   let n = 0; const boss = foes.find(k => FOES[k].boss) || foes[0], role = x => t.filter(k => HEROES[k].role.includes(x)).length;
-  for (const k of t) { n += POWER[k] || 0; for (const f of foes) { const w = f === boss ? 1 : .35, a = typeHit(k, f), b = typeHit(f, k); n += w * ((a > 1 ? 1 : a < 1 ? -.8 : 0) + (b > 1 ? -.7 : b < 1 ? .5 : 0)); } }
+  for (const k of t) { n += fxParts(k) ? .8 : POWER[k] || 0; for (const f of foes) { const w = f === boss ? 1 : .35, a = typeHit(k, f), b = typeHit(f, k); n += w * ((a > 1 ? 1 : a < 1 ? -.8 : 0) + (b > 1 ? -.7 : b < 1 ? .5 : 0)); } }
   n -= (role('Healer') ? 0 : 1.6) + (role('Tank') ? 0 : 1) + (role('Damage') ? 0 : 1.4) + (role('Healer') > 1 ? .4 : 0) + (role('Tank') > 2 ? 1 : 0); if (t.includes('gloom') && !t.includes('ano') && !t.includes('lycion')) n -= .8; if (t.includes('xainbow') && t.includes('rainbowripper')) n += .5;
   return n + pairsIn(t) * .4;
 }
 /* the best team you can make right now. build = it has to be this build. Looks at every combination of the most useful entities. */
 function bestTeam(foes, build) {
-  const all = roster().filter(k => !fxParts(k) && k !== perk().contract), solo = k => teamScore([k], foes), top = r => all.filter(k => HEROES[k].role === r).sort((a, b) => solo(b) - solo(a)).slice(0, 5), fr = build === 'friends' ? [...new Set(allPairs(all).filter(bonded).flatMap(p => p.split('|')))] : [], ty = build === 'kind' ? TYPES.map(t => all.filter(k => typesOf(k).includes(t[0])).sort((a, b) => solo(b) - solo(a)).slice(0, 3)).filter(l => l.length > 2).flat() : [];
+  const all = roster().filter(k => k !== perk().contract), solo = k => teamScore([k], foes), top = r => all.filter(k => HEROES[k].role.includes(r)).sort((a, b) => solo(b) - solo(a)).slice(0, 5), fr = build === 'friends' ? [...new Set(allPairs(all).filter(bonded).flatMap(p => p.split('|')))] : [], ty = build === 'kind' ? TYPES.map(t => all.filter(k => typesOf(k).includes(t[0])).sort((a, b) => solo(b) - solo(a)).slice(0, 3)).filter(l => l.length > 2).flat() : [];
   const L = [...new Set([...['Tank', 'Damage', 'Healer'].flatMap(top), ...fr.slice(0, 6), ...ty])]; let best = null, n = -99;
   for (let a = 0; a < L.length; a++) for (let b = a + 1; b < L.length; b++) for (let c = b + 1; c < L.length; c++) for (let d = c + 1; d < L.length; d++) { const t = [L[a], L[b], L[c], L[d]]; if (build && !fitsOf(t).includes(build)) continue; const x = teamScore(t, foes); if (x > n) { n = x; best = t; } }
   return best && ORDER.filter(k => best.includes(k));

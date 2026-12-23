@@ -1,0 +1,16 @@
+/* Finds how strong the enemies of every floor must be, so that they grow along with the pages.  node tools/tune.js [turns] [runs]   Writes GROW_HP and GROW_ATK into js/data.js.
+   Goal for a careless player on Normal with a normal team: normal fights about 4 to 5 rounds, bosses 7 to 10, and about 72% health left at the end. */
+const D = require('../js/data.js'), { Battle } = require('../js/engine.js'), { offerPages, takePage } = require('../js/pages.js'), fs = require('fs'); process.argv[4] = process.argv[4] || 'human'; const { play, fights } = require('./sim.js');
+const T = +process.argv[2] || 6, N = +process.argv[3] || 6, H = D.GROW_HP, A = D.GROW_ATK, mix = l => l[Math.random() * l.length | 0]; for (let f = 0; f <= 40; f++) { H[f] = H[f] || 1; A[f] = A[f] || 1; }
+const one = r => mix(D.ORDER.filter(k => D.HEROES[k].role === r)), TEAMS = i => i % 2 ? D.START : (() => { const t = [one('Tank'), one('Damage'), one('Healer')]; let x; do x = mix(D.ORDER); while (t.includes(x)); return [...t, x]; })();
+const smooth = l => { for (let q = 0; q < 2; q++) { const c = [...l]; for (let f = 2; f < 40; f++) l[f] = (c[f - 1] + c[f] * 2 + c[f + 1]) / 4; } };
+(async () => { for (let t = 0; t < T; t++) {
+  const st = Array.from({ length:41 }, () => ({ r:0, b:0, n:0, m:0, h:0, w:0, a:0 }));
+  for (let i = 0; i < N; i++) { const team = TEAMS(i), run = { pages:[], up:{}, hp:{}, bonus:{}, breach:0, diff:'normal' };
+    for (const f0 of fights) { const f = f0.fork ? { ...f0, ...f0.fork[Math.random() * 2 | 0] } : f0, pt = f.party || team; let tries = 0, b; do { const snap = JSON.parse(JSON.stringify(run)); b = await play(new Battle({ party:pt, foes:f.fight, floor:f.floor, run })); const s = st[f.floor]; s.a++; if (b.over === 'win') { s.w++; const hp = b.heroes.reduce((x, h) => x + h.hp / h.max, 0) / b.heroes.length; s.h += hp; if (f.boss) { s.b += b.round; s.m++; } else { s.r += b.round; s.n++; } } else { Object.assign(run, snap); run.hp = {}; run.help = Math.min(4, (run.help || 0) + 1); } } while (b.over !== 'win' && ++tries < 8);
+      for (const k in run.hp) { const m = Battle.maxHp(k, run); run.hp[k] = Math.min(m, run.hp[k] + m * (f.rest ? .8 : run.pages.includes('t4') ? .5 : .3)); }
+      if (f.floor && (!f0.fork || f.pages)) takePage(run, mix(offerPages(run, pt, { gold:f.boss })), D.ORDER); } }
+  let line = ''; for (let f = 1; f <= 40; f++) { const s = st[f], r = s.r / (s.n || 1), b = s.b / (s.m || 1), h = s.h / (s.w || 1), w = s.w / s.a, want = f < 6 ? 4 : 4.6, long = (r / want + (b / (f < 6 ? 7.5 : 8.6))) / 2; if (f > 3) { H[f] *= Math.max(.8, Math.min(1.35, Math.pow(1 / long, .75))); A[f] *= Math.max(.85, Math.min(1.22, 1 + (h - .74) * .75 - (1 - w) * .9)); } if (f % 5 === 0 || f === 1) line += `f${f} ${Math.round(w * 100)}% ${r.toFixed(1)}/${b.toFixed(1)}r ${Math.round(h * 100)}% x${H[f].toFixed(2)}/${A[f].toFixed(2)} | `; }
+  smooth(H); smooth(A); for (let f = 0; f <= 3; f++) H[f] = A[f] = 1; for (let f = 4; f <= 40; f++) { H[f] = Math.max(H[f], H[f - 1] * .985); A[f] = Math.max(A[f], A[f - 1] * .985); } console.log(line);
+}
+  const put = (t, n, l) => t.replace(new RegExp(`/\\*${n}\\*/[\\s\\S]*?/\\*END\\*/`), `/*${n}*/[${l.map(x => +x.toFixed(2)).join(', ')}]/*END*/`), p = __dirname + '/../js/data.js'; fs.writeFileSync(p, put(put(fs.readFileSync(p, 'utf8'), 'GH', H), 'GA', A)); })();

@@ -636,9 +636,6 @@ const PAGES = {
   ro1:{ who:'ronin', n:'Small print', d:'The goblin drives for 3 rounds instead of 2.' }, ro2:{ who:'ronin', n:'Sharp katana', d:'Iaido hits 25% harder.' },
   rr1:{ who:'rainbowripper', n:'Full tank', d:'The machine starts with 5 Colours.' }, rr2:{ who:'rainbowripper', n:'Vibrant', d:'Give Colour also gives 14 armor.' },
   pt1:{ who:'painter', n:'Bigger brush', d:"Painter's Dream paints out 3 hits instead of 2." }, pt2:{ who:'painter', n:'Second coat', d:'Paint Over heals 32% instead of 24%.' },
-  z1:{ who:null, again:1, n:'Extra rations', d:'Everybody gets 6 more health. You can find this page again and again.' },
-  z2:{ who:null, again:1, n:'Practice', d:'Everybody hits 4% harder. You can find this page again and again.' },
-  z3:{ who:null, again:1, n:'Clean bandages', d:'All healing is 6% stronger. You can find this page again and again.' },
   t1:{ who:null, n:'Canteen food', d:'Everyone gets 15% more health.' },
   t2:{ who:null, n:'Directors first', d:'The first entity to act each round hits 30% harder.' },
   t3:{ who:null, n:'Loose wires', d:'The Breach bar fills 40% faster.' },
@@ -682,5 +679,7 @@ const buildsOf = (t, pairs) => { const n = r => t.filter(k => HEROES[k].role.inc
 const WET = 6;   /* from this floor on, the water rises every 3rd round */
 const FLOOR_HP = [.72, 1.15, 1.45, 1.75, 2.1, 2.4, 2.4, 2.5, 2.65, 2.8, 2.95, 3.05, 3.15, 3.25, 3.35, 3.45, 3.55, 3.65, 3.75, 3.85, 3.95, 4.05, 4.15, 4.25, 4.35, 4.45, 4.5, 4.6, 4.7, 4.8, 4.9, 4.95, 5, 5.05, 5.1, 5.15, 5.2, 5.25, 5.3, 5.35, 5.4];    /* how much health normal enemies have on each floor (bosses have their own number) */
 const FLOOR_ATK = [.85, 1.9, 2.5, 2.7, 3, 3.1, 3.2, 3.3, 3.4, 3.55, 3.7, 3.75, 3.85, 3.95, 4.05, 4.15, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5, 5.1, 5.35, 5.45, 5.6, 5.7, 5.85, 5.9, 5.95, 6.1, 6.2, 6.3, 6.4, 6.45, 6.55, 6.65, 6.8];   /* how hard enemies hit on each floor */
+/* the enemies grow along with the pages (js/pages.js). Made by tools/tune.js, which plays the whole story again and again until the fights are not too short and not too easy */
+const GROW_HP = /*GH*/[1, 1, 1, 1, 0.98, 0.97, 0.96, 0.94, 0.96, 1.01, 1.11, 1.22, 1.29, 1.32, 1.35, 1.43, 1.56, 1.68, 1.74, 1.78, 1.88, 2.04, 2.16, 2.17, 2.18, 2.32, 2.56, 2.76, 2.85, 2.89, 2.98, 3.18, 3.41, 3.64, 3.87, 4.04, 4.16, 4.22, 4.18, 4.12, 4.05]/*END*/, GROW_ATK = /*GA*/[1, 1, 1, 1, 1.2, 1.33, 1.46, 1.55, 1.56, 1.54, 1.6, 1.74, 1.87, 1.91, 1.96, 2.1, 2.29, 2.43, 2.46, 2.42, 2.38, 2.4, 2.49, 2.5, 2.46, 2.51, 2.68, 2.82, 2.84, 2.84, 2.98, 3.16, 3.23, 3.18, 3.13, 3.15, 3.23, 3.28, 3.25, 3.2, 3.15]/*END*/;
 const BOSS_HP = 1.35, BOSS_ATK = 1.2;
-if (typeof module !== 'undefined') module.exports = { TYPES, SWAP, typesOf, typeOf, beats, typeHit, HEROES, ORDER, START, WET, LIGHT, HAVEN, ORDERS, SMILE, STUDY, WORLD_END, BUILDS, buildsOf, DIRECTIVES, MOVES, SIGNS, FOES, PAGES, DIFF, FLOOR_NAMES, FLOOR_BG, FLOOR_HP, FLOOR_ATK, BOSS_HP, BOSS_ATK };
+if (typeof module !== 'undefined') module.exports = { TYPES, SWAP, typesOf, typeOf, beats, typeHit, HEROES, ORDER, START, WET, LIGHT, HAVEN, ORDERS, SMILE, STUDY, WORLD_END, BUILDS, buildsOf, DIRECTIVES, MOVES, SIGNS, FOES, PAGES, DIFF, FLOOR_NAMES, FLOOR_BG, FLOOR_HP, FLOOR_ATK, GROW_HP, GROW_ATK, BOSS_HP, BOSS_ATK };

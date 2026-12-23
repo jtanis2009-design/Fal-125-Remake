@@ -3,7 +3,7 @@ if (typeof module !== 'undefined') Object.assign(globalThis, require('./data.js'
 
 const SPECIALS = {
   contract:{ n:'Recruitment contract', d:'Somebody signs up for the rest of this world, as an extra FIFTH fighter. You choose who.' },
-  fusion:  { n:'Fusion', d:'Two entities become one, for the rest of this world. One gives the head, the other gives the colours. Every move is both of their moves in one.' },
+  fusion:  { n:'Fusion cell', d:'Two entities become one, for the rest of this world. Every move is both of their moves in one. You can have up to FOUR fusions at the same time, one for every cell, and change them on the team page.' },
   pet:     { n:'Containment cage', d:'"We do not kill what we can keep." Keep one enemy from the last fight. It fights for you after every round, for the rest of this world.' },
   over:    { n:'Overtime badge', d:'One entity may move TWICE every round, for the rest of this world.' },
   type:    { n:'Other blood', d:'Give one entity a different type, for the rest of this world.' },

@@ -1,6 +1,20 @@
 FAL-125 REMAKE: WHAT CHANGED
 The newest version is at the top.
 
+VERSION R16 (THE PAGES NEVER RUN OUT)
+- REPAIRED: after World 2 the game had no good pages (upgrades) left, only Extra rations, Practice and Clean bandages. There are 200 choices in the game but only about 25 pages fitted to a team. Now there is always something good to find:
+  BETTER MOVES: every move of every entity can be made stronger, five levels each.
+  PAGES FOR EVERYONE: 18 kinds (heal when you hit, double damage by luck, armor at the start, hurt whoever hits you, stronger big moves...), most with levels.
+  GOLDEN PAGES: only after a boss. 14 of them, like "one entity moves twice every round" or "your first move happens again". Also Master pages (two levels at once) and Quick pages (a move is ready sooner).
+  TURN THE PAGE: once per choice you may ask for three others.
+- SAVES FROM BEFORE get back everything they missed, and up to 8 golden pages to choose by hand.
+- THE ENEMIES GROW ALONG. A robot played the whole story again and again until fights stayed between 4 and 6 rounds and bosses around 10, on every floor.
+- UP TO FOUR FUSIONS AT ONCE. Every Fusion reward is now a fusion cell. On the team page there is a Fusion machine: fuse, split and fuse again as often as you want.
+- BEST FUSIONS for every entity, in its file and in the machine, with stars. All 820 pairs were tested, 48 fights each. Pairs from the Relationship Web are in the list too.
+- Fused friends can still attack together with a friend.
+- BOSS RUSH follows the new pages. You heal less between bosses.
+MADE UP BY CLAUDE: the names of all new pages, and how a partner is described in the fusion lists.
+
 VERSION R15 (THE CULT GETS UNDER YOUR SKIN)
 - THE OPEN EYE IS A PIXEL SPRITE NOW, made patch by patch after the author's drawing: the same arms, colours, web and pictures. There is a second picture for the second half of the fight. The drawing itself is kept in art/drawings.
 - THE WHOLE CULT SLOWLY GETS MORE TERRIFYING, from sweet and a bit wrong (floor 1) to horror (floor 10), weirdcore and horrorcore mixed:
