@@ -13,7 +13,7 @@ SIZE = dict(drone=84, husk=84, medic=84, riot=92, hound=84, spotter=88, brute=98
             neighbor=90, volunteer=90, counselor=98, songbird=78, wagon=86, returned=88, nicelamp=94, greeter=130, cook=134, nightnurse=134, gardener=136, thehost=146,
             agent=92, tracker=80, siren=88, handler=92, restrainer=98, vanguard=98, cullbeast=96, recoverychief=132, protozero=136, announcer=132, accountant=132, fal125=160,
             parishioner=90, usher=96, singer=86, mannequin=98, wanderer=102, watchers=88, dreamdoll=90, glitchling=86, deaconhale=134, marigold=132, hallwalker=144, thedreamer=138, shepherd=154,
-            scribe=90, hollowed=94, echoer=90, eyelet=78, glassmoth=84, sandhound=88, kneeler=86, lidless=96, welcomer=134, eldersill=134, hallwaything=146, thirdsleeper=136, eldermarrow=136, reflection=136, thetongue=142, eldercandle=138, theschism=148, openeye=164)
+            scribe=90, hollowed=94, echoer=90, eyelet=78, glassmoth=84, sandhound=88, kneeler=86, lidless=96, welcomer=134, eldersill=134, hallwaything=146, thirdsleeper=136, eldermarrow=136, reflection=136, thetongue=142, eldercandle=138, theschism=148)
 HERO = ['fuja', 'bearer', 'bearer_atk', 'bearer_ko', 'radiant', 'radiant_atk', 'radiant_ko', 'eyianix', 'eyianix_atk', 'eyianix_ko', 'snavo', 'snavo_atk', 'snavo_ko', 'sna', 'sna_atk', 'sna_ko', 'fuja_h', 'radiant_h', 'gutter', 'eyeofsin'] + [
     k + p for k in ('vor', 'tulu', 'hush', 'redwalker', 'lovesick', 'caspic', 'soundemon', 'stitchheart', 'demure', 'punchline', 'wugang', 'chaser', 'sevalio', 'claire', 'cloak', 'renku', 'goodbye', 'weepingangel', 'ano', 'dollion', 'copyright', 'marrowline', 'glitch', 'serpentine', 'toon', 'limit', 'gloom', 'lycion', 'lycion_rage', 'rainbowripper', 'xainbow', 'ronin', 'painter', 'flick') for p in ('', '_atk', '_ko')]
 
@@ -37,5 +37,8 @@ def pixel(im, h):
 for k, h in SIZE.items():
     im = pixel(load(k), h)
     im.resize((im.width * 4, im.height * 4), Image.NEAREST).save(os.path.join(OUT, k + '.webp'), lossless=True, method=6)
+# drawings by the author that stay drawings (not pixel art): key = width
+for k, w in dict(openeye=1400).items():
+    im = load(k); im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(os.path.join(OUT, k + '.webp'), quality=88, method=6)
 for k in HERO:
     load(k).save(os.path.join(OUT, k + '.webp'), lossless=True, method=6)

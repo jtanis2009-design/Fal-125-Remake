@@ -855,7 +855,7 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
   { scene:"The Schism", bg:"schism", cast:["radiant", "eyianix", "serpentine"], lines:[
     "On the left it is a sunny afternoon, in a garden. On the right is the same garden, at night, with one window lit. In between is a line. You know that line.",
     "The Order is not one Order. Half of them say: sleep is a gift. The other half says: sleep is a door.",
-    ["eyianix", "The vote has been 50 to 50 for years. They are waiting for one more vote."],
+    ["eyianix", "The vote has been 50 to 50 since March 15th, 2028. The day it opened. They are waiting for one more vote."],
     ["serpentine", "Mine. That is why they need me asleep. If I sleep for seven nights, that is a yes."],
     ["radiant", "And how many nights did you sleep?"],
     "Serpentine counts on her fingers. She counts twice.",
@@ -873,8 +873,9 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
   { fight:["lidless", "theschism"], floor:39, boss:1, tips:["First the soft half, then the other one. At half health it stops healing and starts looking."] },
 
   { scene:"The Seventh Night", bg:"night", cast:["fuja", "radiant", "eyianix", "serpentine"], lines:[
-    "The last room has no walls. It has a sky, and the sky is an eye, and in the middle of the eye, small and golden, lies Pleasant Hollow. Somebody waves from a window. It is you.",
-    "In front of it stand seven chairs. Six are cold. The seventh one is warm.",
+    "After all those dark rooms it is suddenly light. A purple sky, a green hill, and a sign with a smiley on it: WELCOME TO DREAMLAND.",
+    "Black threads hang everywhere, like a web, and in the web hang pictures. The Rainbow Room. The hill at night, with too many eyes. The houses of Pleasant Hollow, with somebody at the window. It is you.",
+    "On the hill stand seven chairs. Six are cold. The seventh one is warm.",
     ["serpentine", "That is mine."],
     ["fuja", "You do not have to sit on it."],
     ["serpentine", "I am so tired, Fuja. You have no idea. I have been humming for six nights, so that somebody would come and keep me awake."],
@@ -882,13 +883,15 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     ["eyianix", "I have a hundred eyes, and I will not close a single one of them tonight. Let us see who blinks first."] ] },
   { fight:['lidless', 'eyelet', 'hollowed'], floor:40 },
   { scene:"The Open Eye", bg:"night", cast:["serpentine", "eyianix", "openeye"], lines:[
-    "The Open Eye does not say anything. It does not have to. It looks at you, and you feel every choice that you ever made. In the right order.",
+    "The hill moves. It was never a hill. A big black head comes up, with one white eye, and then the arms, sewn together out of every colour, and full of eyes. All the threads go to it.",
+    "Every room you walked through was only a picture in its web.{flash}",
+    "It does not say anything. It does not have to. It looks at you, and you feel every choice that you ever made. In the right order.",
     "In the third year of his travels, somebody looked into a crack, and the crack looked back. It has not blinked since.",
     ["eyianix", "I see you, too."],
     ["serpentine", "It does not want to come in. It never wanted to come in. It wants somebody to let it OUT.{shake}"] ] },
-  { fight:['openeye'], floor:40, boss:1, tips:['Save your strongest moves for the round before EVERY CHOICE YOU EVER MADE. At half health there is no more lid.'] },
+  { fight:['openeye'], floor:40, boss:1, tips:['Save your strongest moves for the round before EVERY CHOICE YOU EVER MADE. At half health it hangs you in its web.'] },
   { scene:"Awake", bg:"night", cast:["fuja", "radiant", "bearer", "serpentine"], lines:[
-    "The Open Eye closes, slowly, the way a tired person blinks.",
+    "The Open Eye closes, slowly, the way a tired person blinks. First the thousand small ones, arm by arm. Then the big one.",
     "All over the house it gets quiet. The hallway. The Rainbow Room. The circle. The candles go out, one after the other, and nobody thinks that it is rude.",
     "Serpentine wakes up. Really wakes up. The sand in the room stops moving. Her outline is as sharp as a drawing.",
     ["serpentine", "Oh. So this is what it looks like. When it is not a dream."],

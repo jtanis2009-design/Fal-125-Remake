@@ -1,6 +1,12 @@
 FAL-125 REMAKE: WHAT CHANGED
 The newest version is at the top.
 
+VERSION R14 (THE REAL OPEN EYE)
+- THE OPEN EYE, the last boss of the Cult, is the author's own drawing now, just as it was drawn. Cut out piece by piece, so that all its eyes stay. The two arms that went off the paper got a round end.
+- Its room is made after the drawing: Welcome to Dreamland, a purple sky, a green hill, and pictures that hang in a black web. The scenes, the book and its moves follow the drawing.
+- From the drawing: March 15th, 2028 is the day it opened (in the first game, the vote of the Schism started on that day). The number on the drawing (5535) is not used in the game.
+MADE UP BY CLAUDE: that every room of the Cult is one of the pictures in its web, and that the hill is its head.
+
 VERSION R13 (THE CULT)
 - WORLD 7, THE CULT, with all TEN floors of your first game: The Welcome Door, The Confession Booth, The Endless Hallway, The Rainbow Room, The Dream Circle, The Day Without Mirrors, The Tongue's Road, The Candle Vigil, The Schism and The Seventh Night. 8 new enemies, 10 bosses, 10 painted places, 3 new songs. It is the end of the Cult saga: Serpentine wakes up.
   STUDIED (the Order learns, like in your first game): the same move twice in a row hits 40% weaker, a different move hits 20% harder. The moves show it.
@@ -198,7 +204,7 @@ STILL MISSING
 - Attack and knocked-out pictures for Fuja. A real sprite for the Warden.
 - Worlds 8 to 10.
 - Attack and knocked-out pictures for Eye of Sin.
-- Sprites for World 7: Cult Scribe, The Hollowed, Echo Congregant, Eyelet, Glass Moth, Sand Hound, Vigil Kneeler, The Lidless, The Welcomer, Elder Sill, The Hallway Thing, The Third Sleeper, Elder Marrow, The Reflection, The Tongue, Elder Candle, The Schism, The Open Eye.
+- Sprites for World 7: Cult Scribe, The Hollowed, Echo Congregant, Eyelet, Glass Moth, Sand Hound, Vigil Kneeler, The Lidless, The Welcomer, Elder Sill, The Hallway Thing, The Third Sleeper, Elder Marrow, The Reflection, The Tongue, Elder Candle, The Schism.
 - Sprites for World 6: Friendly Parishioner, Smiling Usher, Choir Singer, Congregant Mannequin, Hallway Wanderer, Watcher Cluster, Dream Doll, Glitchling, Deacon Hale, Sister Marigold, The Hallwalker, The Dreamer, The Shepherd.
 - Sprites for World 5: Retrieval Agent, Tracker Drone, Alarm Siren, Handler, Restraint Unit, Vanguard Guard, The Culled, Recovery Chief, Prototype Zero, The Announcer, The Accountant, FAL-125. Attack and knocked-out pictures for Gutter.
 - Sprites for World 4: Friendly Neighbor, Volunteer, Camp Counselor, Songbird, Welcome Wagon, Returned Subject, Nice Lamp, The Greeter, The Cook, Sister Goodnight, The Gardener, The Host.

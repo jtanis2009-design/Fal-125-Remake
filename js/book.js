@@ -151,7 +151,7 @@ const STORY = {
   thetongue:'It is the road. It grows whenever Serpentine sleeps, and it has opinions. It is the part of her that never woke up. She is very sorry about it.',
   eldercandle:'Nobody lights the candles. He takes the credit. He knows every name on every candle, and he always spells it right, because if you spell it wrong, somebody else comes.',
   theschism:'"Sleep is a gift," says one half. "Sleep is a door," says the other half. The vote has been 50 to 50 for years. They are the only ones who voted, and they are one person.',
-  openeye:'Somebody looked into a crack once, and the crack looked back. It has not blinked since. It does not want to come in. It never wanted to come in. In the middle of it lies a small, golden town, and somebody waves from a window. It is you.'
+  openeye:'One black head, one white eye, and long arms full of eyes in every colour. All the rooms of this house are pictures, and the pictures hang in its web. Somebody looked into a crack once, and this looked back. That was on March 15th, 2028, and it has not blinked since. It does not want to come in. It wants somebody to let it out.'
 };
 
 /* ---------- bonds ---------- */

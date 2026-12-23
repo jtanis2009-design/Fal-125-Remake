@@ -565,10 +565,10 @@ const FOES = {
     moves:[{ n:'Sleep is a gift', heal:.2 }, { n:'Give the world a drop', hit:.7, who:'all', put:'tangle', fx:'spore' }, { n:'SAND IN YOUR EYES', charge:.1, hit:1.5, put:'lock', fx:'spore' }],
     half:{ say:'The Schism: "Sleep is a door. The vote was 50 to 50. Now it is 51."',
       moves:[{ n:'Do not blink', hit:1.5, put:'mark', fx:'eye' }, { n:'THE DOOR STAYS OPEN', charge:.1, hit:1.3, who:'all', fx:'eye' }, { n:'Both halves look at you', hit:1, who:'two', fx:'eye' }] } },
-  openeye:{ type:'Demon', name:'The Open Eye', boss:1, hp:1240, atk:13, size:1.62,
-    moves:[{ n:'It looks at you', hit:1.3, put:'mark', fx:'eye' }, { n:'It has seen how this goes', hit:.65, who:'all', put:'mark', fx:'eye' }, { n:'The lid closes', self:'mirror' }, { n:'EVERY CHOICE YOU EVER MADE', charge:.09, hit:1.25, who:'all', fx:'burst' }],
-    half:{ say:'There is no more lid. There is only the looking.',
-      moves:[{ n:'THE LOOKING', charge:.09, hit:1.35, who:'all', fx:'eye' }, { n:'Give it a memory', hit:1.1, who:'two', put:'tangle', drain:.3, fx:'eye' }, { n:'Something opens', call:'eyelet' }, { n:'Sit down in the seventh chair', hit:1.5, put:'lock', fx:'bash' }] } }
+  openeye:{ type:'Demon', name:'The Open Eye', boss:1, hp:1240, atk:13, size:1.75, wide:1,
+    moves:[{ n:'It looks at you', hit:1.3, put:'mark', fx:'eye' }, { n:'A thousand eyes', hit:.65, who:'all', put:'mark', fx:'eye' }, { n:'Hides behind its pictures', self:'mirror' }, { n:'EVERY CHOICE YOU EVER MADE', charge:.09, hit:1.25, who:'all', fx:'burst' }],
+    half:{ say:'All the pictures in its web turn around. You are in every one of them.',
+      moves:[{ n:'THE LOOKING', charge:.09, hit:1.35, who:'all', fx:'eye' }, { n:'Give it a memory', hit:1.1, who:'two', put:'tangle', drain:.3, fx:'eye' }, { n:'Something opens', call:'eyelet' }, { n:'Hangs you in its web', hit:1.5, put:'lock', fx:'bash' }] } }
 };
 
 /* PAGES FROM THE NOTEBOOK: pick 1 of 3 after a fight. who = whose move it changes (null = everyone) */

@@ -21,14 +21,14 @@ const POS = { wide:{ hero:[[45, 9], [33, 23], [21, 9], [8, 23]], five:[[47, 9], 
 function place() {
   if (!B) return; const st = $('#stage'), t = tall(), p = POS[t ? 'tall' : 'wide'], n = B.aliveF().length;
   const base = t ? Math.min(st.clientHeight * .27, st.clientWidth * (n > 3 ? .2 : .25)) : Math.min(st.clientHeight * .4, st.clientWidth * .152);
-  B.aliveF().forEach((f, i) => { const e = els[f.id], c = p.foe[Math.min(4, n)][i] || [50, 50]; if (e) pos(e, c, Math.min(base * FOES[f.key].size * (t && n < 3 ? 1.2 : 1), st.clientHeight * (t ? .36 : .6)), f.boss ? 2 : 1); });
+  B.aliveF().forEach((f, i) => { const e = els[f.id], c = p.foe[Math.min(4, n)][i] || [50, 50]; if (e) pos(e, c, Math.min(base * FOES[f.key].size * (t && n < 3 ? 1.2 : 1), st.clientHeight * (t ? .36 : .6), FOES[f.key].wide ? st.clientWidth * (t ? .42 : .225) * (n > 2 ? .55 : n > 1 ? .72 : 1) : 999), f.boss ? 2 : 1); });
   B.heroes.forEach((h, i) => { const e = els[h.id]; pos(e, B.heroes.length < 3 && !t ? [h.key === 'fuja' ? 38 : B.heroes.length < 2 ? 30 : 20, h.key === 'fuja' ? 12 : 18] : (B.heroes.length > 4 ? p.five : p.hero)[i], base * (B.heroes.length > 4 ? .88 : 1) * HEROES[h.key].size); });
 }
 function pos(e, [x, y], h, foe) { const st = $('#stage'), z = +getComputedStyle(app).getPropertyValue('--z') || 1; h = Math.max(44, Math.min(h, st.clientHeight * (1 - y / 100) - (foe ? tall() ? foe > 1 ? 138 : 92 : 54 : 16) * z)); e.style.left = x + '%'; e.style.bottom = y + '%'; e.style.setProperty('--h', Math.round(h) + 'px'); e.style.zIndex = 45 - Math.round(y * .6); }
 new ResizeObserver(() => { if (B && app.dataset.mode === 'battle') place(); }).observe($('#stage'));   /* also when the cards below take more or less room */
 
 function unit(u) {
-  const e = document.createElement('div'), f = FOES[u.key]; e.className = `unit ${u.side}${f?.float ? ' float' : ''}${u.boss ? ' isboss' : ''}`; e.style.setProperty('--c', colorOf(u.key) || '#fff'); e.style.setProperty('--d', -Math.random() * 2 + 's');
+  const e = document.createElement('div'), f = FOES[u.key]; e.className = `unit ${u.side}${f?.float ? ' float' : ''}${u.boss ? ' isboss' : ''}${f?.wide ? ' iswide' : ''}`; e.style.setProperty('--c', colorOf(u.key) || '#fff'); e.style.setProperty('--d', -Math.random() * 2 + 's');
   e.innerHTML = `<div class="pic"><div class="idle"><img src="${pic(u.key)}" alt="${u.name}"></div></div>${u.side === 'foe' ? '<div class="plan"></div>' : ''}<div class="bar"><u class="lag"></u><u></u>${u.side === 'foe' ? '<span class="bite"></span>' : ''}</div><div class="signs"></div>`;
   e.onclick = () => tapUnit(u.id); e.tabIndex = 0; e.onkeydown = v => { if (v.key === 'Enter') tapUnit(u.id); };
   $('#units').append(e); return els[u.id] = e;
