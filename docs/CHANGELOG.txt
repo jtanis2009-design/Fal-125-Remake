@@ -1,6 +1,21 @@
 FAL-125 REMAKE: WHAT CHANGED
 The newest version is at the top.
 
+VERSION R10 (POLISH)
+LOOKS
+- Bosses have a big health bar with their name at the top. The line in the middle shows when they get furious.
+- The signs on fighters (Marked, Tangled, Comfortable...) are small pictures now. Before, they were words on top of each other. Tap a fighter to read what they mean.
+- On a big monitor everything you read is bigger. On a phone held sideways and on small phones nothing is cut off or covered any more.
+- Every world has its own kind of door. Screens fade into each other. A hero who is almost down gets a red card.
+- The title screen shows your own team.
+SOUND
+- Every song is longer and richer: it has a second part, quiet moments and drum fills, so it does not repeat all the time.
+EASIER TO USE
+- CONTINUE on the title screen brings you back at once.
+- 1x / 2x button in every fight for the speed.
+- SAVE CODE (in the settings): copy your whole game as text, and use it in another browser or on another device.
+- SAFETY NET: if something ever breaks, the game tells you and lets you start the fight again. No more frozen screens.
+
 VERSION R9 (FREEDOM AT A PRICE)
 - WORLD 5, FREEDOM AT A PRICE, the end of the Fal-125 saga: The Alarm Hall, The Recovery Wing, The Broadcast Tower, The Ledger Hall and The Core. 7 new enemies, 5 bosses, 5 painted places, 2 new songs. At the end you face FAL-125 itself.
   ORDERS (from your lore): Fal-125 gives one order in every fight, and every order is good for you AND bad for you.

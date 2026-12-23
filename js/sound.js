@@ -35,8 +35,13 @@ const Sound = (() => {
   };
   function tick() {
     if (!ac || !song || ac.state !== 'running') return; const s = SONGS[song], d = 60 / s.bpm / 2; if (next < ac.currentTime - .3) next = ac.currentTime + .05;
-    while (next < ac.currentTime + .2) { const b = s.b[step % s.b.length], t = s.t[step % s.t.length]; if (b) { tone(n(b + 12), 0, d * 1.5, 'sawtooth', .13, next, mus); tone(n(b), 0, d * 1.6, 'square', .16, next, mus); } if (t) { tone(n(t), 0, d * 2.6, s.w, s.w === 'sine' ? .22 : s.w === 'triangle' ? .2 : .06, next, mus); tone(n(t) * 1.005, 0, d * 2, 'triangle', .07, next + d * .75, mus); }
-      if (s.d) { if (step % 4 === 0) tone(120, 35, .16, 'sine', .6, next, mus); if (step % 8 === 4) hiss(.14, 1800, .3, next, mus); if (s.d > 1 || step % 2) hiss(.03, 8000, .12, next, mus); } step++; next += d; }
+    while (next < ac.currentTime + .2) {
+      /* the tune is played in 8 parts: normal, normal, higher with an echo, quiet (only bass and drums), and so on. So a short tune does not get boring. */
+      const len = s.t.length, part = Math.floor(step / len) % 8, lift = [0, 0, 0, 0, 5, 5, 3, 0][part], thin = part === 3 || part === 7, rich = part === 2 || part === 5 || part === 6, b0 = s.b[step % s.b.length], t0 = s.t[step % len], b = b0 && b0 + (lift === 5 ? 5 : lift), t = t0 && t0 + (lift === 5 ? 5 : lift);
+      if (b) { tone(n(b + 12), 0, d * 1.5, 'sawtooth', .11, next, mus); tone(n(b), 0, d * 1.6, 'square', .15, next, mus); if (rich && step % 2 === 0) tone(n(b + 19), 0, d * .9, 'triangle', .07, next, mus); }
+      if (t && !thin) { const g = s.w === 'sine' ? .22 : s.w === 'triangle' ? .2 : .06; tone(n(t), 0, d * 2.6, s.w, g, next, mus); tone(n(t) * 1.005, 0, d * 2, 'triangle', .07, next + d * .75, mus); if (rich) { tone(n(t + 12), 0, d * 1.4, 'triangle', .05, next, mus); tone(n(t - 5), 0, d * 2, 'triangle', .05, next + d * 1.5, mus); } }
+      if (s.d) { const fill = step % (len * 2) >= len * 2 - 4; if (step % 4 === 0) tone(120, 35, .16, 'sine', .6, next, mus); if (step % 8 === 4 || fill) hiss(.14, 1800, fill ? .22 : .3, next, mus); if (s.d > 1 || step % 2) hiss(.03, 8000, rich ? .15 : .1, next, mus); if (s.d > 1 && rich && step % 8 === 6) tone(110, 40, .12, 'sine', .45, next, mus); }
+      step++; next += d; }
   }
   return { wake, vol, set(k, v) { vol[k] = v; if (ac) (k === 'sfx' ? sfx : mus).gain.value = k === 'sfx' ? v : v * .5; }, play(k, a) { if (ac && vol.sfx && S[k]) S[k](a); }, music(k) { if (k !== song) { song = k; step = 0; } } };
 })();
