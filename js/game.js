@@ -1,9 +1,9 @@
 /* FAL125 REMAKE: puts it all on the screen. engine.js decides what happens, this file shows it. */
 const $ = s => document.querySelector(s), app = $('#app'), KEY = 'fal125_remake_v1', Q = new URLSearchParams(location.search);
-const POSES = { radiant:1, eyianix:1 };                       /* heroes who have an attack and a knocked-out picture (img/<key>_atk.webp, img/<key>_ko.webp) */
+const POSES = { radiant:1, eyianix:1, bearer:1 };                       /* heroes who have an attack and a knocked-out picture (img/<key>_atk.webp, img/<key>_ko.webp) */
 const pic = k => `img/${k}.webp`, colorOf = k => HEROES[k.replace('_h', '')]?.color;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let S = { step:0, run:null, set:{ sfx:.7, music:.45, fast:false, diff:'normal' } }, B = null, sel = null, aim = null, busy = false, els = {}, fight = null, info = '';
+let S = { step:0, run:null, set:{ sfx:.7, music:.45, fast:false, diff:'normal' } }, B = null, sel = null, aim = null, busy = false, acting = null, els = {}, fight = null, info = '';
 
 /* ---------- saving ---------- */
 try { const o = JSON.parse(localStorage.getItem(KEY)); if (o) S = { ...S, ...o, set:{ ...S.set, ...o.set } }; } catch (e) {}
@@ -40,7 +40,7 @@ function refresh() {
     const e = els[u.id]; if (!e) continue; bars(e, u);
     e.classList.toggle('pull', !!u.s.pull);
     e.querySelector('.signs').innerHTML = Object.keys(u.s).filter(k => SIGNS[k] && u.s[k]).map(k => `<span class="sign ${k}">${SIGNS[k][0]}${k === 'rad' ? ' ' + u.s[k] : ''}</span>`).join('');
-    if (u.side === 'hero') { e.classList.toggle('acted', u.acted && u.up); e.classList.toggle('sel', sel === u.id && !busy); e.classList.toggle('aim', aim && MOVES[aim].target === 'ally' && u.up); continue; }
+    if (u.side === 'hero') { e.classList.toggle('acted', u.acted && u.up && acting !== u.id); e.classList.toggle('sel', sel === u.id && !busy); e.classList.toggle('aim', aim && MOVES[aim].target === 'ally' && u.up); continue; }
     e.classList.toggle('aim', aim && MOVES[aim].target === 'enemy' && u.up);
     const b = e.querySelector('.bite'); b.style.display = f && f.up && !u.boss ? '' : 'none'; b.style.left = line * 100 + '%'; e.classList.toggle('food', !u.boss && u.up && f && f.up && u.hp <= u.max * line);
     const p = u.plan, el = e.querySelector('.plan'); if (!u.up || !p) { el.style.display = 'none'; continue; } el.style.display = '';
@@ -118,6 +118,7 @@ const show = {
   locked:async ({ u }) => { pop(u, 'Locked up', 'bad small'); await wait(300); },
   ult:async ({ u, k }) => { Sound.play('ult'); const c = $('#cut'); c.style.setProperty('--c', HEROES[u.key].color); c.innerHTML = `<div><img src="${pic(u.key + (POSES[u.key] ? '_atk' : ''))}" alt=""><b>${MOVES[k].n}</b></div>`; c.className = 'on'; await wait(950); c.className = ''; },
   move:async ({ u, k, t, tangled }) => {
+    acting = u.id;
     if (tangled) pop(u, 'tangled: half', 'bad small'); refresh(); const a = mid(u, .45);
     if (k === 'gnaw' || k === 'slash' || k === 'blade' || (k === 'devour' && t.hp > t.max * B.biteLine())) return lunge(u, t);
     if (k === 'stretch') { pose(u, '_atk'); Sound.play('slash'); Fx.arm(a, mid(t)); return wait(180); }
@@ -129,7 +130,7 @@ const show = {
     if (k === 'hole') { Sound.play('hole'); shake(12); B.aliveF().forEach(f => els[f.id].querySelector('.pic').animate([{ transform:'none' }, { transform:`translate(${(a.x - mid(f).x) * Fx.P * .4}px,${(a.y - mid(f).y) * Fx.P * .4}px) scale(.8) rotate(-14deg)`, offset:.7 }, { transform:'none' }], { duration:900 / speed(), easing:'ease-in' })); await Fx.hole(a, 62, 900 / Math.min(speed(), 3)); return; }
     if (k === 'meltdown') { pose(u, '_atk'); Fx.suck(a, '#5dff74', 70, 90); Sound.play('charge'); await wait(450); flash('#9dffb0', .9); Sound.play('flash'); shake(16); Fx.ring(a, '#5dff74', 190, 600); return void setTimeout(() => pose(u, ''), 900); }
   },
-  moved:() => refresh(),
+  moved:async () => { await wait(180); acting = null; refresh(); },
   hit:async ({ a, t, d, marked, fx, quick, i, swallow }) => {
     const e = els[t.id], p = mid(t), c = COL[fx] || '#fff'; if (fx === 'demon' && els[a.id]) { Sound.play('demon'); await Fx.demon(mid(a, .4), p, i); }
     if (fx === 'slash' || fx === 'claw') { Fx.slash(p, c); Sound.play('slash'); } if (fx === 'blade') { Fx.slash(p, '#fff', 1); Sound.play('slash'); } if (fx === 'bite') { Sound.play('bite'); await Fx.jaws(p); } if (fx === 'zap') { Sound.play('zap'); if (!quick) Fx.bolt(mid(a), p, c); }
@@ -164,14 +165,14 @@ const show = {
 
 /* ---------- a fight, from start to end ---------- */
 async function startFight(st) {
-  fight = st; mode('battle'); app.classList.remove('dark', 'foeTurn'); $('#units').innerHTML = ''; els = {}; sel = aim = null; info = ''; busy = true; $('#cards').dataset.n = '';
+  fight = st; mode('battle'); app.classList.remove('dark', 'foeTurn'); $('#units').innerHTML = ''; els = {}; sel = aim = acting = null; info = ''; busy = true; $('#cards').dataset.n = '';
   Rooms.on(null, st.fight.includes('warden') ? 'office' : FLOOR_BG[st.floor]); Sound.music(st.boss ? 'boss' : st.floor > 2 ? 'deep' : 'fight'); top_();
   S.run.diff = S.set.diff; const run = JSON.parse(JSON.stringify(S.run)), b = B = new Battle({ party:st.party || ORDER, foes:st.fight, floor:st.floor, run, view:async (w, i, bt) => { if (B === bt && show[w]) await show[w](i); } });
   [...b.heroes, ...b.foes].forEach(unit); place(); await b.start(); if (B !== b) return; busy = false; nextHero(); refresh();
 }
 function top_() { const l = STEPS.filter(s => s.fight && s.floor === fight.floor); $('#where').textContent = FLOOR_NAMES[fight.floor]; $('#dots').innerHTML = l.map(s => `<i class="${s.boss ? 'b ' : ''}${s === fight ? 'now' : STEPS.indexOf(s) < S.step ? 'on' : ''}"></i>`).join(''); }
 function done(how) {
-  if (how === 'lose') return sheet(`<h2>Contained</h2><p>The doors close again. But Radiant already knows how to open them.</p><p>You keep all your pages. The heroes start again with full health.</p><button class="btn main" id="again">Try again</button>${S.set.diff !== 'easy' ? '<button class="btn alt" id="easier">Try again on Easy</button>' : ''}<button class="btn alt" id="out">Back to title</button>`, { again:() => { S.run.hp = {}; save(); startFight(fight); }, easier:() => { S.run.hp = {}; S.set.diff = 'easy'; save(); startFight(fight); }, out:title });
+  if (how === 'lose') return sheet(`<h2>Contained</h2><p>The doors close again. But Radiant already knows how to open them.</p><p>You keep all your pages. The heroes start again with full health.</p><button class="btn main" id="again">Try again</button>${S.set.diff !== 'easy' ? '<button class="btn alt" id="easier">Try again on Easy</button>' : ''}<button class="btn alt" id="out">Leave</button>`, { again:() => { S.run.hp = {}; save(); startFight(fight); }, easier:() => { S.run.hp = {}; S.set.diff = 'easy'; save(); startFight(fight); }, out:select });
   S.run = B.run; for (const k of ORDER) if (S.run.hp[k] != null) { const m = Battle.maxHp(k, S.run); S.run.hp[k] = Math.round(Math.min(m, S.run.hp[k] + m * (S.run.pages.includes('t4') ? .5 : .3))); }
   S.step++; S.owed = fight.floor > 0; if (S.owed) S.offer = offer(); save(); if (S.owed) pages(); else play();
 }
@@ -205,32 +206,65 @@ async function scene(st) {
 /* ---------- moving through the game ---------- */
 function play() {
   closeSheet(); const st = STEPS[S.step]; if (S.owed) { mode('story'); B = null; $('#cast').innerHTML = ''; $('#text').textContent = ''; $('#who').textContent = ''; return pages(); }
+  const c = CHAPTERS.findIndex(x => x.at === S.step); if (c >= 0) { S.starts = S.starts || {}; S.starts[c] = JSON.parse(JSON.stringify(S.run)); } S.far = Math.max(S.far || 0, S.step); save();
   if (!st || st.end) return ending(); st.fight ? startFight(st) : scene(st);
 }
 function ending() {
-  S.finished = true; save(); title(); sheet(`<h2>World 1 is over</h2><p>The four are out of their cells, and there is a fifth one waiting on the stairs.</p><p>The way down goes to the sewers. That is the next part of the remake.</p><p><b>Fuja ate his way to ${Battle.maxHp('fuja', S.run)} health. You used ${S.run.pages.length} pages from the notebook.</b></p><button class="btn main" id="ok">Back to title</button>`, { ok:title });
+  S.finished = true; save(); select(); sheet(`<h2>World 1 is over</h2><p>The four are out of their cells, and there is a fifth one waiting on the stairs.</p><p>The way down goes to the sewers. That is the next part of the remake.</p><p><b>Fuja ate his way to ${Battle.maxHp('fuja', S.run)} health. You used ${S.run.pages.length} pages from the notebook.</b></p><button class="btn main" id="ok">Back to the building</button>`, { ok:select });
 }
 function sheet(html, on, wide) { const s = $('#sheet'), p = $('#paper'); p.className = wide ? 'wide' : ''; p.innerHTML = html; s.className = 'on'; s.scrollTop = 0; for (const k in on) { const b = p.querySelector('#' + k); if (b) b.onclick = () => { Sound.wake(); Sound.play('tap'); closeSheet(); on[k](); }; } }
 const closeSheet = () => { $('#sheet').className = ''; };
 function title() {
   sceneNo++; B = null; closeSheet(); app.classList.remove('dark', 'foeTurn'); mode('title'); Rooms.on(null, 'office'); Sound.music('title');
   $('#gang').innerHTML = ['radiant', 'eyianix', 'bearer', 'fuja'].reverse().map(k => `<img src="${pic(k)}" alt="${HEROES[k].name}">`).join('');
-  const st = STEPS[S.step], on = S.run && st && !st.end; let nm = ''; for (let i = S.step; i >= 0 && !nm && on; i--) nm = STEPS[i].fight ? FLOOR_NAMES[STEPS[i].floor] : STEPS[i].scene || '';
-  $('#start').innerHTML = `${on ? `<button class="btn main" id="cont">Continue <small>${nm}</small></button>` : ''}<button class="btn ${on ? '' : 'main'}" id="new">New game</button>${S.finished || S.step > 5 ? '<button class="btn" id="fast">New game <small>skip the prologue</small></button>' : ''}<button class="btn" id="opt">Settings</button>`;
-  const start = n => { const f = () => { Sound.wake(); S.run = newRun(); S.step = n; S.owed = false; S.offer = null; save(); play(); }; on ? sheet('<h2>Start over?</h2><p>This replaces the game you are playing now.</p><button class="btn main" id="yes">Yes, start over</button><button class="btn alt" id="no">No, go back</button>', { yes:f, no:() => {} }) : f(); };
-  const w = (id, f) => { const b = $('#' + id); if (b) b.onclick = () => { Sound.wake(); f(); }; }; w('cont', play); w('new', () => start(0)); w('fast', () => start(STEPS.findIndex(s => s.scene === 'Breakout'))); w('opt', menu);
+  $('#start').innerHTML = `<button class="btn main" id="go">Play</button><button class="btn" id="opt">Settings</button>`;
+  $('#go').onclick = () => { Sound.wake(); Sound.play('page'); select(); }; $('#opt').onclick = () => { Sound.wake(); menu(); };
+}
+
+/* ---------- the selection screen: which part of the building, and who your heroes are ---------- */
+const chapterOf = n => CHAPTERS.reduce((a, c, i) => c.at <= n ? i : a, 0), thumbs = {};
+const openTo = () => S.finished ? CHAPTERS.length - 1 : Math.max(1, chapterOf(Math.max(S.far || 0, S.run ? S.step : 0)));
+/* what the heroes had with them when they first walked into chapter c (older saves: the first pages they picked) */
+function runAt(c) { if (S.starts?.[c]) return JSON.parse(JSON.stringify(S.starts[c])); const n = STEPS.slice(0, CHAPTERS[c].at).filter(x => x.fight && x.floor).length; return { ...newRun(), pages:(S.run?.pages || []).slice(0, n) }; }
+let picked = null;
+function select() {
+  sceneNo++; B = null; closeSheet(); app.classList.remove('dark', 'foeTurn'); mode('select'); Rooms.on(null, 'office'); Sound.music('title');
+  const st = STEPS[S.step], on = !!(S.run && st && !st.end), now = on ? chapterOf(S.step) : -1, open = openTo(); if (picked == null || picked > open) picked = on ? now : S.finished ? 2 : 0;
+  const far = S.finished ? 999 : Math.max(S.far || 0, on ? S.step : 0);
+  const card = (c, i) => { const lock = i > open, beat = c.foe && STEPS.findIndex(x => x.boss && x.fight.includes(c.foe)) < far, l = STEPS.slice(c.at, CHAPTERS[i + 1]?.at).filter(x => x.fight).length;
+    return `<button class="chap${lock ? ' lock' : ''}${i === picked ? ' on' : ''}" data-i="${i}" ${lock ? 'disabled' : ''} aria-pressed="${i === picked}"><span class="view" style="background-image:url(${thumbs[c.bg] = thumbs[c.bg] || Rooms.thumb(c.bg)})">${c.foe ? `<img class="${beat ? 'beat' : ''}" src="${pic(c.foe)}" alt="">` : i ? `<img src="${pic('radiant')}" alt="">` : `<img src="${pic('fuja_h')}" alt=""><img src="${pic('radiant_h')}" alt="">`}${i === now ? '<em>You are here</em>' : beat ? '<em class="ok">Cleared</em>' : ''}</span><b>${c.n}</b><small>${lock ? 'Locked' : l ? `${l} fights` : 'Story'}</small></button>`; };
+  const c = CHAPTERS[picked], here = picked === now, mid = here && S.step > c.at, boss = c.foe && STEPS.findIndex(x => x.boss && x.fight.includes(c.foe)) < far;
+  $('#desk').innerHTML = `<header><button class="chip" id="back">Back</button><h2>Where do you want to go?</h2><button class="chip" id="gear">Settings</button></header>
+    <div class="map">${CHAPTERS.map(card).join('')}<div class="chap lock soon"><span class="view"></span><b>The Sewers</b><small>Not built yet</small></div></div>
+    <div class="info"><div><h3>${c.n}</h3><p>${c.d || (boss ? `${FOES[c.foe].name} waits at the end. You have won here before.` : 'Someone waits at the end. You will see who.')}</p></div>
+      <div class="diff"><span>Difficulty</span><div class="seg">${Object.keys(DIFF).map(k => `<button data-d="${k}" aria-pressed="${S.set.diff === k}">${DIFF[k].n}</button>`).join('')}</div></div>
+      <div class="acts"><button class="btn main" id="enter">${mid ? 'Continue' : 'Start'}</button>${mid ? '<button class="btn alt" id="again">From the start</button>' : ''}</div></div>
+    <div class="team">${ORDER.map(k => `<button data-h="${k}" style="--c:${HEROES[k].color}"><span><img src="${pic(k)}" alt=""></span><div><b>${HEROES[k].name}</b><small>${HEROES[k].role}, ${HEROES[k].title}</small></div></button>`).join('')}</div>`;
+  const D = $('#desk'), begin = () => { const run = picked === 0 || picked === 1 ? newRun() : runAt(picked); S.run = run; S.step = c.at; S.owed = false; S.offer = null; save(); play(); };
+  D.querySelectorAll('.chap[data-i]').forEach(b => b.onclick = () => { Sound.wake(); Sound.play('tap'); picked = +b.dataset.i; const m = D.querySelector('.map').scrollLeft; select(); $('#desk .map').scrollLeft = m; });
+  D.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { Sound.play('tap'); S.set.diff = b.dataset.d; save(); select(); });
+  D.querySelectorAll('[data-h]').forEach(b => b.onclick = () => { Sound.wake(); Sound.play('page'); heroFile(b.dataset.h); });
+  $('#back').onclick = title; $('#gear').onclick = () => { Sound.wake(); menu(); };
+  $('#enter').onclick = () => { Sound.wake(); Sound.play('page'); if (mid) return play(); if (on && !here && S.step > CHAPTERS[now].at) return leaving(begin, now); begin(); };
+  if ($('#again')) $('#again').onclick = () => { Sound.wake(); leaving(begin, now); };
+  const cur = D.querySelector('.chap.on'), map = D.querySelector('.map'); if (cur && map.scrollWidth > map.clientWidth) map.scrollLeft = cur.offsetLeft - map.clientWidth / 2 + cur.offsetWidth / 2;
+}
+function leaving(f, now) { sheet(`<h2>Leave this fight behind?</h2><p>You are in the middle of ${CHAPTERS[now].n}. If you go on, that part starts again from its beginning. Everything you unlocked stays open.</p><button class="btn main" id="yes">Go</button><button class="btn alt" id="no">Stay</button>`, { yes:f, no:() => {} }); }
+function heroFile(k) {
+  const h = HEROES[k], ms = [...h.moves, h.ult];
+  sheet(`<div class="file" style="--c:${h.color}"><div class="mug"><img src="${pic(k)}" alt=""></div><div><h2>${h.name}</h2><p><b>Subject ${h.id}. ${h.role}, ${h.title}.</b></p><p>${h.how}</p><p>${h.passive}</p></div></div><ul class="ms">${ms.map(m => `<li><b>${MOVES[m].n}${MOVES[m].ult ? ' (big move)' : ''}</b>${MOVES[m].d}</li>`).join('')}</ul><button class="btn main" id="ok">Close</button>`, { ok:() => {} }, 1);
 }
 function menu() {
   const g = B && app.dataset.mode === 'battle', got = S.run?.pages || [], seg = (id, l, v) => `<div class="seg" id="${id}">${l.map(([k, n]) => `<button data-v="${k}" aria-pressed="${String(v) === k}">${n}</button>`).join('')}</div>`;
   sheet(`<h2>${g ? 'Menu' : 'Settings'}</h2><div class="row"><b>Difficulty</b>${seg('diff', Object.keys(DIFF).map(k => [k, DIFF[k].n]), S.set.diff)}</div>${g ? '<p>A new difficulty starts with the next fight.</p>' : ''}<div class="row"><b>Battle speed</b>${seg('spd', [['false', 'Normal'], ['true', 'Fast']], S.set.fast)}</div>
     <div class="row"><label for="mv"><b>Music</b></label><input type="range" id="mv" min="0" max="1" step=".05" value="${S.set.music}"></div><div class="row"><label for="sv"><b>Sounds</b></label><input type="range" id="sv" min="0" max="1" step=".05" value="${S.set.sfx}"></div>
-    ${g && got.length ? `<p><b>Your pages</b></p><ul class="got">${got.map(p => `<li><b>${PAGES[p].n}:</b> ${PAGES[p].d}</li>`).join('')}</ul>` : ''}<button class="btn main" id="ok">${g ? 'Back to the fight' : 'Done'}</button>${g ? '<button class="btn alt" id="quit">Leave to title</button><p style="margin:10px 0 0">Your game is saved after every fight and scene.</p>' : ''}`, { ok:() => { if (!g) title(); }, quit:title });
+    ${g && got.length ? `<p><b>Your pages</b></p><ul class="got">${got.map(p => `<li><b>${PAGES[p].n}:</b> ${PAGES[p].d}</li>`).join('')}</ul>` : ''}<button class="btn main" id="ok">${g ? 'Back to the fight' : 'Done'}</button>${g ? '<button class="btn alt" id="quit">Leave the fight</button><p style="margin:10px 0 0">Your game is saved after every fight and scene.</p>' : ''}`, { ok:() => { if (!g && app.dataset.mode === 'title') title(); }, quit:select });
   const s = (id, f) => $('#' + id).querySelectorAll('button').forEach(b => b.onclick = () => { f(b.dataset.v); b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); save(); });
-  s('diff', v => S.set.diff = v); s('spd', v => S.set.fast = v === 'true'); $('#mv').oninput = e => { S.set.music = +e.target.value; Sound.set('music', S.set.music); save(); }; $('#sv').oninput = e => { S.set.sfx = +e.target.value; Sound.set('sfx', S.set.sfx); save(); }; $('#sv').onchange = () => Sound.play('hit');
+  s('diff', v => { S.set.diff = v; if (app.dataset.mode === 'select') $('#desk').querySelectorAll('[data-d]').forEach(x => x.setAttribute('aria-pressed', x.dataset.d === v)); }); s('spd', v => S.set.fast = v === 'true'); $('#mv').oninput = e => { S.set.music = +e.target.value; Sound.set('music', S.set.music); save(); }; $('#sv').oninput = e => { S.set.sfx = +e.target.value; Sound.set('sfx', S.set.sfx); save(); }; $('#sv').onchange = () => Sound.play('hit');
 }
 $('#menuBtn').onclick = menu;
 
 Sound.vol.sfx = S.set.sfx; Sound.vol.music = S.set.music; Fx.calm = calm; if (Q.has('fast')) Fx.rate = 20; if (calm) { app.classList.add('calm'); Rooms.run.still = true; }
 Rooms.on($('#room'), 'office'); Rooms.start(); Fx.on($('#fx'));
-[...ORDER, 'fuja_h', 'radiant_h', 'radiant_atk', 'radiant_ko', 'eyianix_atk', 'eyianix_ko', 'snavo', ...Object.keys(FOES)].forEach(k => { new Image().src = pic(k); });
+[...ORDER, 'fuja_h', 'radiant_h', 'bearer_atk', 'bearer_ko', 'radiant_atk', 'radiant_ko', 'eyianix_atk', 'eyianix_ko', 'snavo', ...Object.keys(FOES)].forEach(k => { new Image().src = pic(k); });
 title(); if (Q.has('step')) { S.run = S.run || newRun(); S.step = +Q.get('step'); S.owed = false; play(); }

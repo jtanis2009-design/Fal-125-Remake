@@ -7,7 +7,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'img')
 SIZE = dict(drone=84, husk=84, medic=84, riot=92, hound=84, spotter=88, brute=98, worker=88, door=96, bomber=84,
             leaker=92, crawler=94, mirror=90, kennel=120, matron=126, choir=128, foreman=124, warden=138)
-HERO = ['fuja', 'bearer', 'radiant', 'radiant_atk', 'radiant_ko', 'eyianix', 'eyianix_atk', 'eyianix_ko', 'snavo', 'fuja_h', 'radiant_h']
+HERO = ['fuja', 'bearer', 'bearer_atk', 'bearer_ko', 'radiant', 'radiant_atk', 'radiant_ko', 'eyianix', 'eyianix_atk', 'eyianix_ko', 'snavo', 'fuja_h', 'radiant_h']
 
 def load(k):
     p = os.path.join(ROOT, 'art', k + '.webp')

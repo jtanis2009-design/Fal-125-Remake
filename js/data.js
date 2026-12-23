@@ -17,7 +17,7 @@ const HEROES = {
     how:'Sees what comes next. His eyes heal a friend and make the next attack on them miss.',
     passive:'While he stands, you can see what every enemy will do. Once per fight he gets back up when he falls.',
     moves:['eyebolt', 'watchful', 'infused'], ult:'thousand' },
-  bearer: { name:'Bearer', id:'0005', role:'Damage', title:'Nine Voices', color:'#f2ee3c', hp:105, atk:15, size:1,
+  bearer: { name:'Bearer', id:'0005', role:'Damage', title:'Nine Voices', color:'#f2ee3c', hp:105, atk:15, size:1.1,
     meter:'Demons', max:9,
     how:'Wakes the demons inside him one by one, then lets them all out.',
     passive:'Careful: with all nine awake at the end of a round, nobody is steering. They break out and hit anyone, friends too.',

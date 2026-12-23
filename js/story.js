@@ -181,4 +181,15 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     ['snavo', 'Snavo. 0003. Are we leaving, or are we talking?'] ] },
   { end:1 }
 ]; })();
-if (typeof module !== 'undefined') module.exports = { STEPS };
+/* THE SELECTION SCREEN: one card for each part of the game. from = the scene it starts with. foe = who waits at the end. */
+const CHAPTERS = [
+  { n:'Prologue', from:'The crack', d:'How it started. Only story, no fights.', bg:'lake' },
+  { n:'Breakout', from:'Breakout', d:'Learn to play while the four get out.', bg:'cell' },
+  { n:'Cell Block', from:'Cell Block', foe:'kennel', bg:'cell' },
+  { n:'Laboratory', from:'Laboratory', foe:'matron', bg:'lab' },
+  { n:'Ventilation', from:'Ventilation', foe:'choir', bg:'vent' },
+  { n:'Reactor Core', from:'Reactor Core', foe:'foreman', bg:'reactor' },
+  { n:"Warden's Office", from:"The Warden's Office", foe:'warden', bg:'office' }
+];
+CHAPTERS.forEach(c => { c.at = STEPS.findIndex(s => s.scene === c.from); });
+if (typeof module !== 'undefined') module.exports = { STEPS, CHAPTERS };

@@ -88,7 +88,8 @@ const Rooms = (() => {
     if (!cache[run.name]) { const k = document.createElement('canvas'); k.width = W; k.height = H; ctx = k.getContext('2d'); paint[run.name](); cache[run.name] = k; }
     ctx = c; c.drawImage(cache[run.name], 0, 0); live[run.name](run.still ? 1 : ms / 1000);
   }
-  return { on(cv, name) { if (cv) { cv.width = W; cv.height = H; run.cv = cv; } run.name = name; run.last = 0; }, start() { requestAnimationFrame(draw); }, run };
+  function thumb(name) { const k = document.createElement('canvas'); k.width = W; k.height = H; const old = ctx; ctx = k.getContext('2d'); paint[name](); live[name](1); ctx = old; return k.toDataURL(); }
+  return { thumb, on(cv, name) { if (cv) { cv.width = W; cv.height = H; run.cv = cv; } run.name = name; run.last = 0; }, start() { requestAnimationFrame(draw); }, run };
 })();
 
 const Fx = (() => {

@@ -12,8 +12,9 @@ Same idea as the first game, rebuilt: better looks and animations, the story tol
 
 ## Files
 - `js/data.js`: all numbers and battle words (heroes, moves, enemies, notebook pages, difficulty).
-- `js/story.js`: every scene and fight in order (`STEPS`). A save only remembers its step NUMBER: add new steps at the end, or old saves land in the wrong place.
+- `js/story.js`: every scene and fight in order (`STEPS`), and the cards of the selection screen (`CHAPTERS`). A save only remembers its step NUMBER: add new steps at the end, or old saves land in the wrong place.
 - `js/engine.js`: the rules, no drawing. `js/game.js`: the screen, taps, saving. `js/art.js`: painted rooms and effects. `js/sound.js`: songs and sounds, all made in code.
+- The author's newest sprites are often in their repository `Story-Oc` (`sprites/extra/<key>_v2*.webp`, also attack and knocked-out poses). Keep the replaced picture as `art/<key>_old.webp`.
 - `art/`: big original pictures. `img/`: what the game uses, made by `python3 tools/make_sprites.py`. Do not edit `img/` by hand.
 - Poses: put `<key>_atk` and `<key>_ko` in `art/`, add them to `HERO` in the tool, and add the key to `POSES` in `js/game.js`.
 - `docs/CHANGELOG.txt`: every version (R1, R2...) gets an entry at the top, written for the author.
@@ -25,7 +26,7 @@ Same idea as the first game, rebuilt: better looks and animations, the story tol
 
 ## Testing (always before delivering)
 - `node tools/sim.js 200 normal` (also `hard`, `easy`; add `simple` for a random player). Goal: a careful player nearly always wins on Normal, a random player wins the last bosses about 3 out of 4 times.
-- `node tools/shots.js <folder> <part>` with the parts `wide`, `phone`, `play:0-12`, `play:12-24`, `play:24-36`, `play:36-99`. Run the parts at the same time, and LOOK at the pictures.
+- `node tools/shots.js <folder> <part>` with the parts `wide`, `phone`, `play:0-12`, `play:12-20`, `play:20-28`, `play:28-36`, `play:36-99`. Run the parts at the same time, and LOOK at the pictures.
 - `?step=N` in the address opens scene or fight N.
 
 ## Delivering

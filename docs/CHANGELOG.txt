@@ -1,6 +1,13 @@
 FAL-125 REMAKE: WHAT CHANGED
 The newest version is at the top.
 
+VERSION R2 (THE SELECTION SCREEN AND BEARER'S NEW LOOK)
+- SELECTION SCREEN: Play no longer jumps straight into the story. You first see the whole building and choose where to go: Prologue, Breakout or a floor of World 1. New players can skip the prologue and start with the Breakout.
+- A floor opens when you reach it, and stays open. Who waits at the end is a black shape until you beat them. Going back to an old floor gives you the pages you had when you first walked in.
+- Choose the difficulty there. Tap a hero to read their file: how they play and what each move does.
+- Heroes stay bright while they attack, so you can see their attack picture.
+- BEARER has your new sprite, with his own attack and knocked-out pictures (from Story-Oc). His old picture is kept in art/.
+
 VERSION R1 (first playable version)
 - STORY: the prologue is told again as short scenes (the crack, the folder, two doors, the mutation, half-life). The breakout is playable and teaches the game: first Radiant alone, then Fuja, then all four. After that comes World 1 with 5 floors, 5 bosses and the Warden. Snavo is waiting at the end.
 - SIMPLER BATTLES: every hero moves once per round and YOU choose who goes first. Then the enemies do what the paper above their head says. No types, no speed numbers, no shop, no chips.
@@ -19,5 +26,5 @@ MADE UP BY CLAUDE, NOT CANON YET (change anything)
 - The Warden's picture is temporary (drawn from the old placeholder).
 
 STILL MISSING
-- Attack and knocked-out pictures for Fuja and Bearer. A real sprite for the Warden.
+- Attack and knocked-out pictures for Fuja. A real sprite for the Warden.
 - World 2 (the sewers) and Snavo as a fighter.
