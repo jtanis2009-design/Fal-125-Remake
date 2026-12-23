@@ -1,0 +1,23 @@
+FAL-125 REMAKE: WHAT CHANGED
+The newest version is at the top.
+
+VERSION R1 (first playable version)
+- STORY: the prologue is told again as short scenes (the crack, the folder, two doors, the mutation, half-life). The breakout is playable and teaches the game: first Radiant alone, then Fuja, then all four. After that comes World 1 with 5 floors, 5 bosses and the Warden. Snavo is waiting at the end.
+- SIMPLER BATTLES: every hero moves once per round and YOU choose who goes first. Then the enemies do what the paper above their head says. No types, no speed numbers, no shop, no chips.
+- FOUR HEROES THAT PLAY DIFFERENTLY
+  Fuja: pulls all attacks into himself, and eats enemies below the white line on their health bar.
+  Radiant: charge up. Stay hot to burn everyone, or spend it all in one beam.
+  Eyianix: shows what enemies will do, makes the next attack on a friend miss, and marks enemies.
+  Bearer: wakes nine demons one by one. Let them out in time, or they break out by themselves and hit anyone.
+- BREAK: a red paper is a big attack. Do enough damage before the round ends and it is broken.
+- PAGES FROM THE NOTEBOOK: after each fight in World 1 you choose 1 of 3 upgrades. There are 20.
+- LOOK: all enemies are now pixel art, like the heroes. New painted rooms that move, new effects, a cut-in for every big move.
+- Saves after every scene and fight. Difficulty, battle speed, music and sounds are in the menu. Works on a phone.
+
+MADE UP BY CLAUDE, NOT CANON YET (change anything)
+- The bosses' lines, Snavo's lines on the stairs, the Foreman being Radiant's old night shift boss, "we built forty cells, somebody kept building", and all 20 page names.
+- The Warden's picture is temporary (drawn from the old placeholder).
+
+STILL MISSING
+- Attack and knocked-out pictures for Fuja and Bearer. A real sprite for the Warden.
+- World 2 (the sewers) and Snavo as a fighter.

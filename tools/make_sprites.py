@@ -1,0 +1,33 @@
+"""Makes the game's pictures (img/) out of the big originals (art/). The originals are never changed.
+Enemies are turned into real pixel art, so they match the heroes. Run: python3 tools/make_sprites.py
+A new enemy: put its picture in art/ and add its key and its height in big pixels to SIZE. A new hero or pose: art/ and HERO."""
+import os
+from PIL import Image, ImageEnhance, ImageFilter
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+OUT = os.path.join(ROOT, 'img')
+SIZE = dict(drone=84, husk=84, medic=84, riot=92, hound=84, spotter=88, brute=98, worker=88, door=96, bomber=84,
+            leaker=92, crawler=94, mirror=90, kennel=120, matron=126, choir=128, foreman=124, warden=138)
+HERO = ['fuja', 'bearer', 'radiant', 'radiant_atk', 'radiant_ko', 'eyianix', 'eyianix_atk', 'eyianix_ko', 'snavo', 'fuja_h', 'radiant_h']
+
+def load(k):
+    p = os.path.join(ROOT, 'art', k + '.webp')
+    if not os.path.exists(p): p = p[:-4] + 'png'
+    im = Image.open(p).convert('RGBA')
+    return im.crop(im.getchannel('A').point(lambda a: 255 if a > 40 else 0).getbbox())
+
+def pixel(im, h):
+    w = max(1, round(im.width * h / im.height))
+    # shrink with transparency taken into account, then a hard edge, not too many colours and one dark outline
+    pre = im.convert('RGBa').resize((w, h), Image.BOX).convert('RGBA')
+    a = pre.getchannel('A').point(lambda v: 255 if v > 110 else 0)
+    rgb = ImageEnhance.Color(pre.convert("RGB")).enhance(1.3).filter(ImageFilter.UnsharpMask(1, 70, 0)).quantize(110, dither=0).convert('RGB')
+    big = Image.new('RGBA', (w + 2, h + 2)); mask = Image.new('L', big.size); mask.paste(a, (1, 1))
+    line = mask.filter(ImageFilter.MaxFilter(3))
+    big.paste((14, 10, 18, 255), (0, 0), line); big.paste(rgb, (1, 1), a)
+    return big
+
+for k, h in SIZE.items():
+    im = pixel(load(k), h)
+    im.resize((im.width * 4, im.height * 4), Image.NEAREST).save(os.path.join(OUT, k + '.webp'), lossless=True, method=6)
+for k in HERO:
+    load(k).save(os.path.join(OUT, k + '.webp'), lossless=True, method=6)

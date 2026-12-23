@@ -1,0 +1,120 @@
+/* FAL125 REMAKE: all the numbers and words of the battles. Change things here to tune the game.
+   power 1 = the fighter's ATK once. cd 2 = ready every 2nd round. */
+
+const HEROES = {
+  fuja: { name:'Fuja', id:'0006', role:'Tank', title:'Black Hole', color:'#7aa2ff', hp:150, atk:11, size:.86,
+    meter:'Stomach', max:3,
+    how:'Swallows attacks meant for his friends, then eats whoever is weak.',
+    passive:'The white line on an enemy health bar is his bite line. Below it, Devour eats them whole. Every attack he swallows raises the line.',
+    moves:['gnaw', 'horizon', 'devour'], ult:'hole' },
+  radiant: { name:'Radiant', id:'0007', role:'Damage', title:'Battery', color:'#5dff74', hp:100, atk:15, size:1,
+    meter:'Rad', max:100,
+    how:'Charges himself up. Keep the charge to burn everyone slowly, or spend it all in one beam.',
+    passive:'At 60 Rad or more, he leaks: every enemy burns at the end of the round. Radiation never hurts him, it charges him.',
+    moves:['slash', 'soak', 'beam'], ult:'meltdown' },
+  eyianix: { name:'Eyianix', id:'0008', role:'Healer', title:'Eye Spy', color:'#3fdcea', hp:95, atk:11, size:1,
+    meter:null, max:0,
+    how:'Sees what comes next. His eyes heal a friend and make the next attack on them miss.',
+    passive:'While he stands, you can see what every enemy will do. Once per fight he gets back up when he falls.',
+    moves:['eyebolt', 'watchful', 'infused'], ult:'thousand' },
+  bearer: { name:'Bearer', id:'0005', role:'Damage', title:'Nine Voices', color:'#f2ee3c', hp:105, atk:15, size:1,
+    meter:'Demons', max:9,
+    how:'Wakes the demons inside him one by one, then lets them all out.',
+    passive:'Careful: with all nine awake at the end of a round, nobody is steering. They break out and hit anyone, friends too.',
+    moves:['blade', 'stretch', 'legion'], ult:'hands' }
+};
+const ORDER = ['fuja', 'radiant', 'eyianix', 'bearer'];
+
+/* target: enemy, ally, self, all */
+const MOVES = {
+  gnaw:   { n:'Hungry Gnaw', target:'enemy', cd:0, d:'Bite an enemy. Heals Fuja for 50% of the damage.' },
+  horizon:{ n:'Event Horizon', target:'self', cd:2, d:'This round every enemy attack is pulled into Fuja at half damage. Each one fills his Stomach.' },
+  devour: { n:'Devour', target:'enemy', cd:2, d:'Eats an enemy below the white line. Gone, and Fuja heals and grows. Otherwise a strong hit.' },
+  slash:  { n:'Claw Slash', target:'enemy', cd:0, d:'Slash an enemy. +20 Rad.' },
+  soak:   { n:'Soak Up', target:'self', cd:2, d:'+45 Rad. The next hit on Radiant does half damage.' },
+  beam:   { n:'Radiation Beam', target:'enemy', cd:0, need:30, d:'Spends ALL Rad. More Rad, more damage. At 80 Rad it hits every enemy.' },
+  eyebolt:{ n:'Eye Bolt', target:'enemy', cd:0, d:'Shoots and marks an enemy. The next hit on a marked enemy does +50%.' },
+  watchful:{ n:'Watchful Eye', target:'ally', cd:0, d:'Heals a friend for 18%. The next attack on them misses.' },
+  infused:{ n:'Infused Eyes', target:'all', cd:3, d:'Heals everyone for 15%, removes everything bad, and stings every enemy.' },
+  blade:  { n:'Blade Arm', target:'enemy', cd:0, d:'A strong cut. Wakes 1 demon, or 2 if the enemy was marked.' },
+  stretch:{ n:'Stretch Arm', target:'enemy', cd:2, d:'Hits an enemy and the one next to it. Wakes 2 demons.' },
+  legion: { n:'Legion Unleashed', target:'all', cd:0, need:3, d:'Every awake demon jumps out and hits a random enemy. Then they sleep again.' },
+  hole:     { n:'Black Hole Maw', ult:1, target:'all', d:'Hits every enemy hard and eats all below the white line. Fuja swallows every attack this round.' },
+  meltdown: { n:'Meltdown', ult:1, target:'all', d:'Huge damage to every enemy. Radiant is full of Rad afterwards.' },
+  thousand: { n:'Thousand Eyes Open', ult:1, target:'all', d:'Heals everyone for 35%, the next attack on each friend misses, and every enemy is marked.' },
+  hands:    { n:'Legion of Hands', ult:1, target:'all', d:'All nine agree for once. Nine heavy hits, and the demons stay awake.' }
+};
+
+/* What the little signs on a fighter mean */
+const SIGNS = {
+  mark:  ['Marked', 'The next hit does +50%.'],
+  eye:   ['Eye', 'The next attack misses.'],
+  rad:   ['Irradiated', 'Loses health at the end of every round.'],
+  tangle:['Tangled', 'The next move does half damage.'],
+  brace: ['Braced', 'The next hit does half damage.'],
+  pull:  ['Pulling', 'Every attack goes to Fuja this round.'],
+  guard: ['Shield', 'Takes half damage this round.'],
+  mirror:['Mirror', 'Whoever hits it gets hurt too.'],
+  rage:  ['Angry', 'Hits 35% harder.'],
+  lock:  ['Locked up', 'Cannot move for one round.']
+};
+
+/* ENEMIES. Every move is a small list of what it does:
+   hit = power, who = one | all | weak, put = sign left on the target, self/squad = sign on itself / everyone,
+   heal = heals the most hurt enemy, call = brings in another enemy, charge = a big attack you can BREAK by doing that much of its health in damage */
+const FOES = {
+  drone:  { name:'Guard Drone', hp:56, atk:10, size:.8, float:1, moves:[{ n:'Stun round', hit:1, fx:'zap' }, { n:'Net shot', hit:.6, put:'tangle', fx:'zap' }] },
+  husk:   { name:'Husk', hp:46, atk:12, size:.86, moves:[{ n:'Lunge', hit:1, fx:'claw' }] },
+  medic:  { name:'Repair Drone', hp:58, atk:8, size:.8, moves:[{ n:'Repair', heal:.28 }, { n:'Welding spark', hit:1, fx:'zap' }] },
+  riot:   { name:'Riot Guard', hp:92, atk:10, size:.98, moves:[{ n:'Bash', hit:1, fx:'bash' }, { n:'Shield wall', squad:'guard' }, { n:'Bash', hit:1.2, fx:'bash' }] },
+  spotter:{ name:'Spotter', hp:52, atk:9, size:.9, moves:[{ n:'Paint target', hit:.5, put:'mark', fx:'eye' }, { n:'Shot', hit:1.2, fx:'eye' }] },
+  bomber: { name:'Bomb Husk', hp:44, atk:16, size:.82, moves:[{ n:'Fuse: 2 left', wait:1 }, { n:'Fuse: 1 left', wait:1 }, { n:'EXPLODES', hit:1.25, who:'all', die:1, fx:'burst' }] },
+  leaker: { name:'Leaker', hp:72, atk:9, size:.92, moves:[{ n:'Spit', hit:1, put:'rad', fx:'rad' }, { n:'Toxic cloud', hit:.4, who:'all', put:'rad', fx:'rad' }] },
+  crawler:{ name:'Cable Crawler', hp:62, atk:10, size:.95, moves:[{ n:'Entangle', hit:.7, put:'tangle', fx:'zap' }, { n:'Zap', hit:1.2, fx:'zap' }] },
+  hound:  { name:"Warden's Hound", hp:48, atk:12, size:.84, moves:[{ n:'Bite', hit:1, fx:'claw' }, { n:'Hunt the weakest', hit:1.3, who:'weak', fx:'claw' }] },
+  worker: { name:'Maintenance Worker', hp:70, atk:11, size:.9, moves:[{ n:'Wrench', hit:1, fx:'bash' }, { n:'Coffee break', self:'rage' }, { n:'Wrench', hit:1.2, fx:'bash' }] },
+  mirror: { name:'Mirror Husk', hp:74, atk:10, size:.92, moves:[{ n:'Smash', hit:1, fx:'bash' }, { n:'Mirror up', self:'mirror' }] },
+  brute:  { name:'Hazmat Brute', hp:120, atk:12, size:1.02, moves:[{ n:'Swing', hit:1, fx:'bash' }, { n:'SLAM', charge:.22, hit:2.4, fx:'bash' }] },
+  door:   { name:'Cell Door', hp:125, atk:8, size:.95, moves:[{ n:'Slam', hit:1, fx:'bash' }, { n:'Seal', squad:'guard' }] },
+
+  kennel: { name:'Kennel Master', boss:1, hp:300, atk:12, size:1.24, moves:[{ n:'Whip', hit:1.2, fx:'claw' }, { n:'Release a hound', call:'hound' }, { n:'Sic em!', squad:'rage' }] },
+  matron: { name:'Mirror Matron', boss:1, hp:370, atk:12, size:1.28, moves:[{ n:'Stare', hit:1.1, put:'mark', fx:'eye' }, { n:'Mirror veil', self:'mirror' }, { n:'Shatter', hit:.85, who:'all', fx:'burst' }] },
+  choir:  { name:'Static Choir', boss:1, hp:430, atk:12, size:1.3, moves:[{ n:'Feedback', hit:.6, who:'all', put:'tangle', fx:'zap' }, { n:'Screech', hit:1.4, fx:'zap' }, { n:'THE LAST SONG', charge:.13, hit:1.45, who:'all', fx:'zap' }] },
+  foreman:{ name:'Reactor Foreman', boss:1, hp:500, atk:13, size:1.28, moves:[{ n:'Vent', hit:.45, who:'all', put:'rad', fx:'rad' }, { n:'Swing', hit:1.3, fx:'bash' }, { n:'OVERHEAT', charge:.13, hit:1.6, who:'all', put:'rad', fx:'burst' }] },
+  warden: { name:'The Warden', boss:1, hp:680, atk:13, size:1.42,
+    moves:[{ n:'Claws', hit:1.3, fx:'claw' }, { n:'Alarm', hit:.7, who:'all', fx:'burst' }, { n:'BACK TO YOUR CELL', charge:.1, hit:1.7, put:'lock', fx:'bash' }],
+    half:{ say:'The Warden: "Fal-125 does not lose subjects. It has never lost ONE."',
+      moves:[{ n:'Calls the guards', call:'drone' }, { n:'Wild claws', hit:1, who:'two', fx:'claw' }, { n:'LOCKDOWN', charge:.12, hit:1.55, who:'all', fx:'burst' }, { n:'Alarm', hit:.75, who:'all', fx:'burst' }] } }
+};
+
+/* PAGES FROM THE NOTEBOOK: pick 1 of 3 after a fight. who = whose move it changes (null = everyone) */
+const PAGES = {
+  f1:{ who:'fuja', n:'Deep stomach', d:'The bite line starts higher: 42% instead of 30%.' },
+  f2:{ who:'fuja', n:'Always hungry', d:'Hungry Gnaw heals him for all of its damage.' },
+  f3:{ who:'fuja', n:'Second helping', d:'When Devour eats someone, it is ready again next round.' },
+  f4:{ who:'fuja', n:'Spit it back', d:'Attacks swallowed by Event Horizon also hurt the attacker.' },
+  r1:{ who:'radiant', n:'Cracked core', d:'He starts leaking at 40 Rad instead of 60.' },
+  r2:{ who:'radiant', n:'Half-life', d:'Radiation Beam only spends half of his Rad.' },
+  r3:{ who:'radiant', n:'Dirty claws', d:'Claw Slash also irradiates the enemy.' },
+  r4:{ who:'radiant', n:'Night light', d:'Soak Up also heals everyone for 10%.' },
+  e1:{ who:'eyianix', n:'Two eyes', d:'Watchful Eye also protects the most hurt other friend.' },
+  e2:{ who:'eyianix', n:'I saw that', d:'When an attack misses because of his eyes, an eye shoots back.' },
+  e3:{ who:'eyianix', n:'Long stare', d:'His marks work on 2 hits.' },
+  e4:{ who:'eyianix', n:'Never blink', d:'Infused Eyes is ready every 2nd round.' },
+  b1:{ who:'bearer', n:'Bad sleepers', d:'Four demons are already awake when a fight starts.' },
+  b2:{ who:'bearer', n:'Louder voices', d:'The demons hit 30% harder.' },
+  b3:{ who:'bearer', n:'They smell it', d:'Whenever an enemy falls, 2 demons wake up.' },
+  b4:{ who:'bearer', n:'An agreement', d:'The nine never break out any more.' },
+  t1:{ who:null, n:'Canteen food', d:'Everyone gets 15% more health.' },
+  t2:{ who:null, n:'Directors first', d:'The first hero to act each round hits 30% harder.' },
+  t3:{ who:null, n:'Loose wires', d:'The Breach bar fills 40% faster.' },
+  t4:{ who:null, n:'A quiet hour', d:'You heal 50% between fights instead of 30%.' }
+};
+
+const DIFF = { easy:{ n:'Easy', dmg:.7 }, normal:{ n:'Normal', dmg:1 }, hard:{ n:'Hard', dmg:1.5 } };
+const FLOOR_NAMES = ['Breakout', 'Cell Block', 'Laboratory', 'Ventilation', 'Reactor Core', "Warden's Office"];
+const FLOOR_BG = ['cell', 'cell', 'lab', 'vent', 'reactor', 'office'];
+const FLOOR_HP = [.72, 1.15, 1.45, 1.75, 2.1, 2.4];    /* how much health normal enemies have on each floor (bosses have their own number) */
+const FLOOR_ATK = [.85, 1.9, 2.5, 2.7, 3.1, 3.3];   /* how hard enemies hit on each floor */
+const BOSS_HP = 1.35, BOSS_ATK = 1.2;
+if (typeof module !== 'undefined') module.exports = { HEROES, ORDER, MOVES, SIGNS, FOES, PAGES, DIFF, FLOOR_NAMES, FLOOR_BG, FLOOR_HP, FLOOR_ATK, BOSS_HP, BOSS_ATK };
