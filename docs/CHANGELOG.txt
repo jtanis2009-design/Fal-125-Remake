@@ -1,6 +1,19 @@
 FAL-125 REMAKE: WHAT CHANGED
 The newest version is at the top.
 
+VERSION R6 (FUSION, CONTRACTS AND A NEW TEAM PAGE)
+- SPECIAL REWARDS. You choose 1 of 3 after a hard fight and after a floor boss. They only last until the end of the world you are in:
+  RECRUITMENT CONTRACT: somebody joins as a FIFTH fighter. Even heroes you have not met yet.
+  FUSION: two heroes become one. The head gives the sprite, the body gives the colours. Both types, both passives, both meters, and every move is both of their moves in one (each at 65%). You can choose who is head and who is body, and give the new one a name. There are 306 different ones.
+  CONTAINMENT CAGE: keep an enemy from the last fight. It fights for you after every round.
+  OVERTIME BADGE: one hero moves twice every round.
+  OTHER BLOOD: give a hero a different type.
+  STOLEN REACTOR CELL: every fight starts with a full Breach bar.
+  PAGE WITH A BLACK SEAL: you hit 40% harder, enemies hit 20% harder.
+- NEW TEAM PAGE: see your team standing together, tap somebody and then who takes the place, look at Tanks, Damage or Healers only, read every move, see what your team is strong against and who is good against the next boss ("good now"), and save 3 teams.
+- FREEPLAY: turn every special reward on and off, so you can try all fusions.
+- REPAIRED: Bearer's attack picture stayed after Stretch Arm. Attack pictures now always go back by themselves, for every hero.
+
 VERSION R5 (WORLD 3 AND TWELVE NEW HEROES)
 - WORLD 3, BEYOND THE FACILITY: 5 new floors to walk through (The Fence, Dead Forest, The Empty Village, Last Checkpoint, The Gate), 9 new enemies, 5 bosses, 6 new painted places, 2 new songs.
   The searchlight: every round one hero stands in the light. All single attacks go to that hero, but the hero hits 30% harder.

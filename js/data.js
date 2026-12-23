@@ -321,9 +321,11 @@ const TYPES = [
   ['Angel', '#ffe9a0', 'Holy light burns the damned.'], ['Demon', '#e0485a', 'Demons prey on people.'], ['Human', '#e8b48a', 'People hunt, cage and tame beasts.'],
   ['Animalistic', '#c98a54', 'Instinct tears apart unstable flesh.'], ['Hybrid', '#d06ad0', 'Living flesh grows through metal and chokes it.'], ['Machine', '#9fb4cc', 'Hardware pulls the plug on software.'],
   ['Virtual', '#5adcc0', 'Code can glitch and copy the impossible.'], ['Anomaly', '#9adf5a', 'It breaks the laws that even stars obey.'], ['Cosmic', '#8a9aff', 'The void swallows the light of heaven.'] ];
-const typeOf = k => (HEROES[k] || FOES[k] || {}).type, typeColor = t => (TYPES.find(x => x[0] === t) || [])[1];
+const SWAP = {};   /* a hero whose type was changed for this world (special reward) */
+const typesOf = k => SWAP[k] ? [SWAP[k]] : (HEROES[k] || {}).types || [(HEROES[k] || FOES[k] || {}).type], typeOf = k => typesOf(k)[0], typeColor = t => (TYPES.find(x => x[0] === t) || [])[1];
 const beats = (a, b) => { const i = TYPES.findIndex(t => t[0] === a); return i >= 0 && TYPES[(i + 1) % TYPES.length][0] === b; };
-const typeHit = (a, b) => beats(typeOf(a), typeOf(b)) ? 1.3 : beats(typeOf(b), typeOf(a)) ? .8 : 1;
+/* somebody with two types always uses the better one */
+const typeHit = (a, b) => Math.max(...typesOf(a).map(x => Math.min(...typesOf(b).map(y => beats(x, y) ? 1.3 : beats(y, x) ? .8 : 1))));
 
 const DIFF = { easy:{ n:'Easy', dmg:.55 }, normal:{ n:'Normal', dmg:1 }, hard:{ n:'Hard', dmg:1.5 } };
 const FLOOR_NAMES = ['Breakout', 'Cell Block', 'Laboratory', 'Ventilation', 'Reactor Core', "Warden's Office", 'Storm Drain', 'Second Cell Block', 'Pump Station', 'Spore Garden', 'Drowned Cathedral', 'The Fence', 'Dead Forest', 'The Empty Village', 'Last Checkpoint', 'The Gate'];
@@ -333,4 +335,4 @@ const WET = 6;   /* from this floor on, the water rises every 3rd round */
 const FLOOR_HP = [.72, 1.15, 1.45, 1.75, 2.1, 2.4, 2.4, 2.5, 2.65, 2.8, 2.95, 3.05, 3.15, 3.25, 3.35, 3.45];    /* how much health normal enemies have on each floor (bosses have their own number) */
 const FLOOR_ATK = [.85, 1.9, 2.5, 2.7, 3, 3.1, 3.2, 3.3, 3.4, 3.55, 3.7, 3.75, 3.85, 3.95, 4.05, 4.15];   /* how hard enemies hit on each floor */
 const BOSS_HP = 1.35, BOSS_ATK = 1.2;
-if (typeof module !== 'undefined') module.exports = { TYPES, typeOf, beats, typeHit, HEROES, ORDER, START, WET, LIGHT, MOVES, SIGNS, FOES, PAGES, DIFF, FLOOR_NAMES, FLOOR_BG, FLOOR_HP, FLOOR_ATK, BOSS_HP, BOSS_ATK };
+if (typeof module !== 'undefined') module.exports = { TYPES, SWAP, typesOf, typeOf, beats, typeHit, HEROES, ORDER, START, WET, LIGHT, MOVES, SIGNS, FOES, PAGES, DIFF, FLOOR_NAMES, FLOOR_BG, FLOOR_HP, FLOOR_ATK, BOSS_HP, BOSS_ATK };

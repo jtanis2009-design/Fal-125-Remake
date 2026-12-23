@@ -1,7 +1,7 @@
 /* Plays the whole remake by itself many times and prints how hard each fight is.  node tools/sim.js [runs] [easy|normal|hard] [good|simple|human] [first floor] [team] */
 const D = require('../js/data.js'), { Battle } = require('../js/engine.js'), { STEPS } = require('../js/story.js');
 const N = +process.argv[2] || 200, diff = process.argv[3] || 'normal', kind = process.argv[4] || 'good';
-const only = +process.argv[5] || 0, TEAM = process.argv[6] && process.argv[6].split(',');   /* 5: start at this floor, 6: team, like fuja,sna,snavo,eyianix */
+const only = +process.argv[5] || 0, TEAM = process.argv[6] && process.argv[6].split(','), PERK = JSON.parse(process.argv[7] || '{}'); for (const k of TEAM || []) { const p = require('../js/perks.js').fxParts(k); if (p) require('../js/perks.js').makeFusion(...p); }   /* 5: start at this floor, 6: team, like fuja,sna,snavo,eyianix */
 const fights = STEPS.filter(s => (s.fight || s.fork) && s.floor >= only), rnd = Math.random, low = l => [...l].sort((a, b) => a.hp / a.max - b.hp / b.max)[0];
 async function play(b) {
   let guard = 0; await b.start();
@@ -14,9 +14,10 @@ async function play(b) {
     else {
       const avg = b.aliveH().reduce((s, h) => s + h.hp / h.max, 0) / b.aliveH().length, food = F.find(x => !x.boss && x.hp <= x.max * b.biteLine());
       const nw = b.aliveH().find(h => !h.acted && !['eyianix', 'fuja', 'radiant', 'bearer', 'snavo', 'sna'].includes(h.key));   /* the new ones share one simple brain */
-      if (nw) { const H = D.HEROES[nw.key], ms = H.moves, use = m => [nw, m, D.MOVES[m].target === 'ally' ? hurt : D.MOVES[m].target === 'enemy' ? focus : undefined];
+      if (nw) { const H = D.HEROES[nw.key], ms = H.moves; if (H.souls) { const m = ok(nw, H.ult) && avg < .7 ? H.ult : [ms[2], ms[1], ms[0]].find(m => ok(nw, m)); if (!m) throw Error('no move ' + nw.key); mv = [nw, m, D.MOVES[m].target === 'ally' ? hurt : D.MOVES[m].target === 'enemy' ? focus : undefined]; }
+        else { const use = m => [nw, m, D.MOVES[m].target === 'ally' ? hurt : D.MOVES[m].target === 'enemy' ? focus : undefined];
         const tied = b.aliveH().some(h => h.s.tie), good = { curse:nw.meter < 3 && nw.hp > nw.max * .6, feastb:nw.meter >= 5, cardiac:nw.meter >= 3, surge:nw.meter >= 3, tether:!tied && b.aliveH().length > 1, goodone:hurt.hp / hurt.max < .75, hlight:hurt.hp / hurt.max < .75, click:hurt.hp / hurt.max < .75, still:hurt.hp / hurt.max < .5, laugh:avg < .75, echo:b.best > 14 };
-        const ul = ok(nw, H.ult) && (H.role !== 'Healer' || avg < .7), pick = [ms[2], ms[1], ms[0]].find(m => ok(nw, m) && (m in good ? good[m] : true)) || ms.find(m => ok(nw, m)); mv = ul ? [nw, H.ult] : use(pick); }
+        const ul = ok(nw, H.ult) && (H.role !== 'Healer' || avg < .7), pick = [ms[2], ms[1], ms[0]].find(m => ok(nw, m) && (m in good ? good[m] : true)) || ms.find(m => ok(nw, m)); mv = ul ? [nw, H.ult] : use(pick); } }
       else if (e) mv = ok(e, 'thousand') && avg < .5 ? [e, 'thousand'] : ok(e, 'infused') && avg < .72 ? [e, 'infused'] : hurt.hp / hurt.max < .6 ? [e, 'watchful', hurt] : [e, 'eyebolt', focus];
       else if (r) mv = ok(r, 'meltdown') && F.some(x => x.boss) && avg >= .5 ? [r, 'meltdown'] : ok(r, 'beam') && (r.meter >= 80 || (focus.plan.need && r.meter >= 50)) ? [r, 'beam', focus] : ok(r, 'soak') ? [r, 'soak'] : [r, 'slash', focus];
       else if (sa) mv = ok(sa, 'shell') && avg < .6 ? [sa, 'shell'] : ok(sa, 'skin') ? [sa, 'skin'] : ok(sa, 'constrict') ? [sa, 'constrict', focus] : [sa, 'claws', focus];
@@ -32,8 +33,8 @@ async function play(b) {
 (async () => {
   const st = fights.map(() => ({ win:0, n:0, rounds:0, hp:0, down:0 })); let clean = 0;
   for (let i = 0; i < N; i++) {
-    const run = { pages:[], hp:{}, bonus:{}, breach:0, diff }; let first = true;
-    const all = Object.keys(D.PAGES), team = f => f.party || TEAM || D.START, may = f => all.filter(p => !D.PAGES[p].again && !run.pages.includes(p) && (!D.PAGES[p].who || team(f).includes(D.PAGES[p].who)));
+    const run = { pages:[], hp:{}, bonus:{}, breach:0, diff, perk:PERK }; let first = true;
+    const all = Object.keys(D.PAGES), team = f => f.party || TEAM || D.START, may = f => all.filter(p => !D.PAGES[p].again && !run.pages.includes(p) && (!D.PAGES[p].who || team(f).some(k => k === D.PAGES[p].who || k.split('_').includes(D.PAGES[p].who))));
     if (only) for (let n = 0; n < (only - 1) * 2.7; n++) { const l = may({}); if (l.length) run.pages.push(l[Math.floor(rnd() * l.length)]); }
     for (let j = 0; j < fights.length; j++) {
       const st0 = fights[j], s = st0.fork ? { ...st0, ...st0.fork[Math.floor(rnd() * 2)] } : st0; let won = false;

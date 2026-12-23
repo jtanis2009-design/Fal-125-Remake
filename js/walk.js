@@ -16,7 +16,7 @@ const Walk = (() => {
   function show_(k, px) {
     id = k; room = M.rooms[k]; x = px; goal = want = null; dir = px > .5 ? -1 : 1; P().room = k; const fresh = !P().seen.includes(k); if (fresh) P().seen.push(k); Rooms.on(null, room.bg); build(); save(); mini(); live = true; frame(0, 1); el('#rname').textContent = room.n;
     if (room.secret && fresh) { S.secrets = [...new Set([...(S.secrets || []), P().f])]; save(); }
-    talkNo++; if (fresh && room.say) talk(room.say.filter(l => team().includes(l[0])), talkNo);
+    talkNo++; if (fresh && room.say) talk(room.say.filter(l => souls().includes(l[0])), talkNo);
   }
   /* everything in the room you can use: x, what the button says, what it does */
   function build() {
@@ -52,14 +52,15 @@ const Walk = (() => {
   }
   const rebuild = () => { build(); mini(); frame(0, 1); };
   function fightOf(f) { const l = STEPS.filter(s => s.floor === P().f); if (f.main) return { ...l.find(s => s.fight), pages:1 }; if (f.way != null) { const w = l.find(s => s.fork).fork[f.way]; return { ...w, pages:f.way ? 0 : 1, hard:!f.way }; } return { ...f }; }
-  function bar() { $('#walkbar').innerHTML = `${team().map(k => { const m = Battle.maxHp(k, S.run), h = Math.min(m, S.run.hp[k] ?? m); return `<button data-h="${k}" style="--c:${HEROES[k].color}"><span><img src="${pic(k)}" alt=""></span><b>${HEROES[k].name}</b><i><u style="width:${h / m * 100}%"></u></i></button>`; }).join('')}<button class="btn" id="wteam">Team</button>`;
+  function bar() { $('#walkbar').style.setProperty('--n', team().length); $('#walkbar').innerHTML = `${team().map(k => { const m = Battle.maxHp(k, S.run), h = Math.min(m, S.run.hp[k] ?? m); return `<button data-h="${k}" style="--c:${HEROES[k].color}"><span><img src="${pic(k)}" alt=""></span><b>${HEROES[k].name}</b><i><u style="width:${h / m * 100}%"></u></i></button>`; }).join('')}<button class="btn" id="wteam">Team</button>`;
     $('#walkbar').querySelectorAll('[data-h]').forEach(b => b.onclick = () => heroFile(b.dataset.h)); $('#wteam').onclick = () => { Sound.play('page'); teamSheet('Change the team', '', () => { bar(); rebuild(); save(); }); }; }
   function mini() {
     const seen = P().seen, near = new Set(seen.flatMap(k => M.rooms[k].doors.filter(d => d.to !== 'boss' && (!d.hide || P().open.includes(k + '>' + d.to))).map(d => d.to))), all = Object.entries(M.rooms).filter(([k]) => seen.includes(k) || near.has(k)), cs = all.map(([, r]) => r.at[0]), rs = all.map(([, r]) => r.at[1]), c0 = Math.min(...cs), r0 = Math.min(...rs);
     el('#mini').innerHTML = all.map(([k, r]) => `<i class="${k === id ? 'me' : seen.includes(k) ? 'seen' : ''}${r.secret ? ' sec' : ''}" style="grid-column:${r.at[0] - c0 + 1};grid-row:${r.at[1] - r0 + 1}" title="${seen.includes(k) ? r.n : '?'}">${seen.includes(k) ? (r.foe && !done(k) ? '!' : '') : '?'}</i>`).join('') + (P().keys ? `<b>${M.key}: ${P().keys}</b>` : '');
   }
   let hintNo = 0; function hint(t, ms = 3600) { const h = el('#hint'), n = ++hintNo; h.textContent = t; h.className = 'on'; setTimeout(() => { if (n === hintNo) h.className = ''; }, ms); }
-  async function talk(l, n) { await wait(500); for (const [k, t] of l) { const e = el(`.wk[data-k=${k}]`); if (n !== talkNo || !e) return; const b = document.createElement('div'); b.className = 'talk'; b.textContent = t; b.style.setProperty('--c', HEROES[k].color); el('#world').append(b); b.dataset.k = k; frame(0, 1); await wait(1500 + t.length * 48); b.remove(); await wait(150); } }
+  const speaker = k => [...el('#stuff').querySelectorAll('.wk')].find(e => e.dataset.k === k || fxParts(e.dataset.k)?.includes(k));
+  async function talk(l, n) { await wait(500); for (const [k, t] of l) { const e = speaker(k); if (n !== talkNo || !e) return; const b = document.createElement('div'); b.className = 'talk'; b.textContent = t; b.style.setProperty('--c', HEROES[k].color); el('#world').append(b); b.dataset.k = k; frame(0, 1); await wait(1500 + t.length * 48); b.remove(); await wait(150); } }
 
   const nearest = () => items.filter(o => Math.abs(o.x - x) < (o.block ? .13 : .06)).sort((a, b) => (b.block || 0) - (a.block || 0) || Math.abs(a.x - x) - Math.abs(b.x - x))[0];
   function use(o) { if (o) { goal = want = null; o.run(); } }
@@ -81,7 +82,7 @@ const Walk = (() => {
       else { const far = cur - ahead, t = Math.abs(far) > gap ? ahead + Math.sign(far) * gap : cur; cur += (t - cur) * Math.min(1, dt * 14); }
       if (i && (cur < .02 || cur > .98)) cur = Math.max(.02, Math.min(.98, cur)); e.classList.toggle('go', !!mv || Math.abs(cur - (e._x ?? cur)) > .0008); e._x = ahead = cur; e.style.left = cur * 100 + '%'; e.firstChild.style.scale = `${dir < 0 ? -1 : 1} 1`;
     });
-    w.querySelectorAll('.talk').forEach(b => { const e = el(`.wk[data-k=${b.dataset.k}]`); if (e) { const half = Math.min(150, g.w / 2 - 16), px = Math.max(-cam + half + 10, Math.min(-cam + g.w - half - 10, e._x * g.W)); b.style.left = px + 'px'; } });
+    w.querySelectorAll('.talk').forEach(b => { const e = speaker(b.dataset.k); if (!e) b.remove(); else { const half = Math.min(150, g.w / 2 - 16), px = Math.max(-cam + half + 10, Math.min(-cam + g.w - half - 10, e._x * g.W)); b.style.left = px + 'px'; } });
     const n = nearest(), a = el('#act'); a.className = n && !busyNow ? 'on' : ''; if (n) a.textContent = n.label; items.forEach(o => o.el.classList.toggle('near', o === n)); act = n;
   }
   let act = null;
@@ -100,15 +101,15 @@ const Walk = (() => {
 /* ================= FREEPLAY: try anything. It has its own save, your story is never touched. ================= */
 let MAIN = null;
 function freeplay() {
-  if (!S.free) { MAIN = S; let o = null; try { o = JSON.parse(localStorage.getItem(KEY + '_free')); } catch (e) {} S = { step:0, far:999, team:[...START], pick:['kennel', 'hound'], place:'cell', level:1, have:'some', god:false, full:false, tab:'fight', ...o, free:1, set:MAIN.set, run:newRun(), map:null, owed:0 }; }
+  if (!S.free) { MAIN = S; let o = null; try { o = JSON.parse(localStorage.getItem(KEY + '_free')); } catch (e) {} S = { step:0, far:999, team:[...START], pick:['kennel', 'hound'], place:'cell', level:1, have:'some', god:false, full:false, tab:'fight', ...o, free:1, set:MAIN.set, run:newRun(), map:null, owed:0, gift:0 }; setPerk(S.perk || null); }
   free();
 }
-function leaveFree() { if (MAIN) { S = MAIN; MAIN = null; } }
+function leaveFree() { if (MAIN) { S = MAIN; MAIN = null; setPerk(S.perk || null); } }
 const home = () => S.free ? free() : select();
 const ROOMS = { cell:'Cell block', dorm:'Dorm', canteen:'Canteen', lab:'Laboratory', archive:'Archive', vent:'Ventilation', boiler:'Boiler room', reactor:'Reactor', office:'Office', drain:'Storm drain', pipe:'Pipe', block:'Flooded cells', pump:'Pump station', spore:'Spore garden', church:'Cathedral', fence:'The fence', forest:'Dead forest', village:'Village', road:'Checkpoint', gate:'The gate', house:'Cabin', closet:'Hidden room', lake:'Dry lake' };
-function freeRun() { const l = Object.keys(PAGES).filter(p => !PAGES[p].again && (!PAGES[p].who || team().includes(PAGES[p].who))); return { ...newRun(), pages:S.have === 'all' ? l : S.have === 'some' ? l.filter((_, i) => i % 3 === 0) : [], god:S.god, full:S.full, breach:0 }; }
+function freeRun() { const l = Object.keys(PAGES).filter(p => !PAGES[p].again && (!PAGES[p].who || souls().includes(PAGES[p].who))); return { ...newRun(), pages:S.have === 'all' ? l : S.have === 'some' ? l.filter((_, i) => i % 3 === 0) : [], god:S.god, full:S.full, breach:0 }; }
 function free() {
-  sceneNo++; B = null; Walk.stop(); closeSheet(); app.classList.remove('dark', 'foeTurn'); mode('select'); Rooms.on(null, 'office'); Sound.music('title'); S.map = null; S.owed = 0; save();
+  sceneNo++; B = null; Walk.stop(); closeSheet(); app.classList.remove('dark', 'foeTurn'); mode('select'); Rooms.on(null, 'office'); Sound.music('title'); S.map = null; S.owed = 0; S.gift = 0; save();
   const seg = (id, l, v) => `<div class="seg" data-g="${id}">${l.map(([k, n]) => `<button data-v="${k}" aria-pressed="${String(v) === String(k)}">${n}</button>`).join('')}</div>`, D = $('#desk'), T = team();
   const foes = Object.keys(FOES), pal = (h, l) => `<h4>${h}</h4><div class="zoo">${l.map(k => `<button data-f="${k}" aria-label="${FOES[k].name}"><img src="${pic(k)}" alt=""><small>${FOES[k].name}</small>${chip(FOES[k].type)}</button>`).join('')}</div>`;
   D.innerHTML = `<header><button class="chip" id="back">Back</button><h2>Freeplay</h2><button class="chip" id="gear">Settings</button></header>
@@ -120,16 +121,18 @@ function free() {
       <div class="row"><b>Breach bar</b>${seg('full', [[false, 'Normal'], [true, 'Always full']], S.full)}</div>
       ${S.tab === 'fight' ? `<div class="row"><label for="lv"><b>Enemy strength: <span id="lvn">${S.level}</span></b></label><input type="range" id="lv" min="1" max="15" value="${S.level}"></div><div class="row"><label for="pl"><b>Place</b></label><select id="pl">${Object.keys(ROOMS).map(k => `<option value="${k}"${k === S.place ? ' selected' : ''}>${ROOMS[k]}</option>`).join('')}</select></div>` : ''}</div>
     ${S.tab === 'fight' ? `<div class="lineup"><h4>Enemies in this fight (up to 4). Tap to take one out.</h4><div class="line">${[0, 1, 2, 3].map(i => S.pick[i] ? `<button data-out="${i}"><img src="${pic(S.pick[i])}" alt=""><small>${FOES[S.pick[i]].name}</small></button>` : '<div>+</div>').join('')}</div><button class="btn main" id="enter" ${S.pick.length ? '' : 'disabled'}>Start the fight</button></div>` : `<div class="lineup"><h4>Walk through any floor, with its story and boss. Nothing here changes your own game.</h4><div class="floors">${CHAPTERS.map((c, i) => `<button class="btn" data-c="${i}">${c.n}</button>`).join('')}</div></div>`}</div>
-    <div class="squad"><div class="team">${T.map(k => `<button data-h="${k}" style="--c:${HEROES[k].color}"><span><img src="${pic(k)}" alt=""></span><div><b>${HEROES[k].name}</b><small>${HEROES[k].role}, ${HEROES[k].type}</small></div></button>`).join('')}</div><button class="btn" id="crew">Choose your team <small>All ${ORDER.length} heroes</small></button></div>
+    <div class="squad"><div class="team">${T.map(k => `<button data-h="${k}" style="--c:${HEROES[k].color}"><span><img src="${pic(k)}" alt=""></span><div><b>${HEROES[k].name}</b><small>${HEROES[k].role}, ${typesOf(k).join(' and ')}</small></div></button>`).join('')}</div><button class="btn" id="crew">Choose your team <small>All ${ORDER.length} heroes</small></button></div>
+    <div class="lineup spec"><h4>Special rewards. Tap one to use it, tap it again to stop.</h4><div class="floors">${Object.keys(SPECIALS).map(k => `<button class="btn${hasPerk(k) ? ' lit' : ''}" data-sp="${k}">${SPECIALS[k].n}<small>${hasPerk(k) ? perkText(k) : ''}</small></button>`).join('')}</div></div>
     ${S.tab === 'fight' ? `<div class="zoobox">${pal('World 1', foes.filter(k => foes.indexOf(k) < foes.indexOf('gutterrat')))}${pal('World 2', foes.slice(foes.indexOf('gutterrat'), foes.indexOf('houndpup')))}${pal('World 3', foes.slice(foes.indexOf('houndpup')))}</div>` : ''}`;
   const on = (q, f) => D.querySelectorAll(q).forEach(b => b.onclick = () => { Sound.wake(); Sound.play('tap'); f(b); }), again = () => { const y = $('#select').scrollTop; free(); $('#select').scrollTop = y; };
   on('[data-t]', b => { S.tab = b.dataset.t; free(); }); on('[data-g] button', b => { const g = b.parentNode.dataset.g, v = b.dataset.v; if (g === 'diff') S.set.diff = v; else S[g] = v === 'true' ? true : v === 'false' ? false : v; again(); });
-  on('[data-f]', b => { if (S.pick.length < 4) S.pick.push(b.dataset.f); again(); }); on('[data-out]', b => { S.pick.splice(+b.dataset.out, 1); again(); }); on('[data-h]', b => heroFile(b.dataset.h)); on('#crew', () => teamSheet('Choose your team', '', free)); on('#back', title); on('#gear', menu);
+  on('[data-f]', b => { if (S.pick.length < 4) S.pick.push(b.dataset.f); again(); }); on('[data-out]', b => { S.pick.splice(+b.dataset.out, 1); again(); }); on('[data-h]', b => heroFile(b.dataset.h)); on('#crew', () => teamSheet('Choose your team', '', free)); on('[data-sp]', b => hasPerk(b.dataset.sp) ? (dropPerk(b.dataset.sp), again()) : takeSpecial(b.dataset.sp, free)); on('#back', title); on('#gear', menu);
   on('#enter', () => { S.run = freeRun(); startFight({ fight:[...S.pick], floor:S.level, bg:S.place, free:1, boss:S.pick.some(k => FOES[k].boss) }); }); on('[data-c]', b => { S.run = freeRun(); S.step = CHAPTERS[+b.dataset.c].at; S.map = null; play(); });
   if ($('#lv')) { $('#lv').oninput = e => { S.level = +e.target.value; $('#lvn').textContent = S.level; }; $('#pl').onchange = e => { S.place = e.target.value; save(); }; }
 }
 function freeDone(how) { sheet(`<h2>${how === 'win' ? 'You won' : 'You lost'}</h2><p>${B.round} rounds. ${B.heroes.filter(h => h.up).length} of ${B.heroes.length} heroes still standing.</p><button class="btn main" id="again">Same fight again</button><button class="btn alt" id="out">Change something</button>`, { again:() => { S.run = freeRun(); startFight(fight); }, out:free }); }
 
 /* ================= TYPES ================= */
+const chips = k => `<span class="tys">${typesOf(k).map(t => chip(t)).join('')}</span>`;
 function chip(t, m) { return `<span class="ty${m > 1 ? ' good' : m < 1 ? ' bad' : ''}" style="--t:${typeColor(t)}">${t}${m > 1 ? ' &#9650;' : m < 1 ? ' &#9660;' : ''}</span>`; }
 function typeSheet(then) { sheet(`<h2>Types</h2><p>Every type beats the next one: <b>30% more damage</b>, and it takes 20% less back. The last one beats the first. In a fight you see &#9650; when your hero is strong against an enemy, and &#9660; when he is weak.</p><ol class="types">${TYPES.map((t, i) => `<li>${chip(t[0])} beats ${chip(TYPES[(i + 1) % TYPES.length][0])}<small>${t[2]}</small><em>${ORDER.filter(k => HEROES[k].type === t[0]).map(k => HEROES[k].name).join(', ')}</em></li>`).join('')}</ol><button class="btn main" id="ok">Close</button>`, { ok:then || (() => {}) }, 1); }
