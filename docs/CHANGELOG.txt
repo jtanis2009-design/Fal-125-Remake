@@ -1,6 +1,17 @@
 FAL-125 REMAKE: WHAT CHANGED
 The newest version is at the top.
 
+VERSION R20 (FIRE AND ECHO)
+- POLISH FOR THE MUSHROOM WORLD, after what the author said about it: there is a fire bird in Mother Mushroom, and a bat in Mushroom. The designs in the game are our own.
+- MOTHER MUSHROOM: when her shell opens, two burning wings come out, and the forest catches fire around you. New moves for this part. When she is on your side, her Hivemind throws burning spores.
+- MUSHROOM: he does not see, he listens like a bat. His Spore Cough comes back as an echo, and gives a little health to the most hurt friend.
+- NEW ENEMY: the Spore Bat. Bats fly through the meadow and the roots, too.
+- SEVEN NEW PLACES, so that not every room of a floor looks the same: the picnic, the old tree with a face, the warm caps, the sewing room, inside the tent, the quiet pocket and the knot.
+- Hollow trees with a hat, instead of metal doors in a forest. World 8 got broken pink doors.
+- All painted mushrooms, the people in the meadow and in the roots, and the car were drawn again.
+- The words of a boss do not cover its health bar any more.
+MADE UP BY CLAUDE: her shadow has wings in the diary, and she is as hot as an oven.
+
 VERSION R19 (THE MUSHROOM WORLD)
 - WORLD 9, THE MUSHROOM WORLD: The Hiking Trail, The Ring, The Lost Camp, The Mycelium and The Mother. A real forest outside, first friendly, then beautiful, then not friendly at all. In the notes you find the diary of the researcher, day by day.
 - MUSHROOMS GROW ON YOUR TEAM. Each one heals a bit every round. With three, the Mother calls, and that entity follows her for one round. Healing somebody takes them off.

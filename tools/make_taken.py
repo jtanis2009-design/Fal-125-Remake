@@ -38,16 +38,33 @@ def mother2():
         d.line(pts, fill=K, width=8 - i % 3, joint='curve'); d.line(pts, fill=(92, 40, 26, 255) if i % 2 else (206, 186, 166, 255), width=5 - i % 3, joint='curve')
     d.polygon([(cx - 44, 196), (cx - 30, 84), (cx + 30, 84), (cx + 44, 196)], fill=K); d.polygon([(cx - 40, 196), (cx - 27, 84), (cx + 27, 84), (cx + 40, 196)], fill=(222, 202, 178, 255))
     for i in range(9): x = cx - 32 + i * 8; d.line((x, 196, cx + (x - cx) * .7, 90), fill=(176, 146, 124, 255), width=1)
-    d.pieslice((4, 2, W - 5, 166), 180, 360, fill=K); d.ellipse((4, 68, W - 5, 106), fill=K); d.pieslice((8, 6, W - 9, 162), 180, 360, fill=(122, 48, 24, 255)); d.ellipse((8, 72, W - 9, 102), fill=(68, 22, 18, 255))
+    M = (W - 236) // 2; d.pieslice((M + 4, 2, W - M - 5, 166), 180, 360, fill=K); d.ellipse((M + 4, 68, W - M - 5, 106), fill=K); d.pieslice((M + 8, 6, W - M - 9, 162), 180, 360, fill=(122, 48, 24, 255)); d.ellipse((M + 8, 72, W - M - 9, 102), fill=(68, 22, 18, 255))
     for i in range(34): a = math.pi * i / 33; d.line((cx + math.cos(a) * 108, 87 + math.sin(a) * 13, cx + math.cos(a) * 30, 88), fill=(196, 150, 126, 255), width=1)
-    d.arc((14, 11, W - 15, 158), 195, 300, fill=(190, 88, 42, 255), width=5)
+    d.arc((M + 14, 11, W - M - 15, 158), 195, 300, fill=(190, 88, 42, 255), width=5)
     for i in range(70):   # shaggy, like her hair
         a = math.pi * (1.02 + .96 * r.random()); q = .5 + r.random() * .5; x, y = cx + math.cos(a) * 109 * q, 84 + math.sin(a) * 76 * q; d.line((x, y, x + r.randint(-4, 4), y + r.randint(5, 11)), fill=(84, 30, 18, 255) if i % 2 else (160, 70, 34, 255), width=2)
-    for x, y, s in ((60, 52, 13), (cx, 30, 15), (176, 50, 13), (92, 66, 8), (146, 64, 9), (34, 74, 7), (204, 72, 7), (88, 28, 7), (150, 26, 7)):
+    for x, y, s in ((60 + M, 52, 13), (cx, 30, 15), (176 + M, 50, 13), (92 + M, 66, 8), (146 + M, 64, 9), (34 + M, 74, 7), (204 + M, 72, 7), (88 + M, 28, 7), (150 + M, 26, 7)):
         d.ellipse((x - s - 2, y - s * .72 - 2, x + s + 2, y + s * .72 + 2), fill=K); d.ellipse((x - s, y - s * .72, x + s, y + s * .72), fill=(255, 214, 60, 255) if s > 12 else (255, 70, 56, 255))
         for q in range(3): d.arc((x - s + q * s * .3, y - s * .72 + q * s * .22, x + s - q * s * .3, y + s * .72 - q * s * .22), 30 + q * 90, 300 + q * 90, fill=(150, 60, 10, 255) if s > 12 else (110, 10, 16, 255), width=1)
         d.ellipse((x - 2, y - 2, x + 2, y + 2), fill=K)
     sh = Image.open(os.path.join(ROOT, 'art', 'mothermushroom_ko.webp')).convert('RGBA'); sh = sh.crop(sh.getchannel('A').getbbox()); h = 66; sh = sh.resize((round(sh.width * h / sh.height), h), Image.BOX); a = sh.getchannel('A').point(lambda v: 255 if v > 120 else 0); sh = ImageEnhance.Brightness(sh.convert('RGB')).enhance(.86); sh.putalpha(a); b.alpha_composite(sh, (cx - sh.width // 2, 128)); d = ImageDraw.Draw(b)
     for i in range(5): x = cx - 26 + i * 13; d.line((x, 92, cx - 14 + i * 7, 140), fill=(246, 238, 226, 255), width=1)
-    out(b, 'mother_2')
+    # two burning wings behind it, lifted up (the author's idea: a fire bird is in her). A big arm, long feathers, short ones over them, flames at the ends
+    BW, BH = 484, 268; big = Image.new('RGBA', (BW, BH)); g = ImageDraw.Draw(big); C = BW // 2
+    def feather(ox, oy, a, L, w, side, cols):   # bent, like a real feather
+        for k, (q, col) in enumerate(cols):
+            pts, back = [], []
+            for n in range(13):
+                t = n / 12; b2 = a + t * t * .55; x, y = ox + side * math.cos(b2) * L * t * (1 - k * .035), oy + math.sin(b2) * L * t * (1 - k * .035); wd = w * q * math.sin(math.pi * min(1, .12 + t * .86)) ** .7; nx, ny = -math.sin(b2) * side, math.cos(b2) ; pts.append((x + nx * wd, y + ny * wd)); back.append((x - nx * wd, y - ny * wd))
+            g.polygon(pts + back[::-1], fill=col)
+    fire = [(1.22, K), (1, (132, 22, 12, 255)), (.74, (214, 62, 16, 255)), (.46, (255, 138, 30, 255)), (.2, (255, 222, 112, 255))]
+    for side in (-1, 1):
+        ox, oy = C + side * 46, 168
+        arm = [(ox, oy + 16), (ox + side * 44, oy - 66), (ox + side * 92, oy - 122), (ox + side * 112, oy - 112), (ox + side * 78, oy - 44), (ox + side * 30, oy + 24)]
+        for i in range(9): t = i / 8; feather(ox + side * (26 + 76 * t), oy - 10 - 100 * t, math.radians(58 - 88 * t), 64 + 34 * math.sin(t * 3.1) + 26 * t, 12, side, fire)
+        g.polygon(arm, fill=K); g.polygon([(x * .97 + (ox + side * 58) * .03, y * .95 + (oy - 52) * .05) for x, y in arm], fill=(110, 40, 22, 255))
+        for i in range(8): t = i / 7; feather(ox + side * (14 + 82 * t), oy - 4 - 104 * t, math.radians(66 - 78 * t), 38 + 8 * t, 9, side, fire[:1] + [(1, (170, 40, 14, 255)), (.6, (255, 150, 40, 255))])
+        for t in (.25, .55, .88): x, y = ox + side * (20 + 78 * t), oy - 16 - 98 * t; s2 = 8 + t * 2; g.ellipse((x - s2 - 2, y - s2 - 1, x + s2 + 2, y + s2 + 1), fill=K); g.ellipse((x - s2, y - s2 + 1, x + s2, y + s2 - 1), fill=(255, 218, 74, 255)); g.arc((x - s2 * .6, y - s2 * .6, x + s2 * .6, y + s2 * .6), 40, 330, fill=(150, 60, 10, 255), width=1); g.ellipse((x - 2, y - 2, x + 2, y + 2), fill=K)
+        for i in range(12): x, y, s2 = ox + side * r.randint(70, 158), oy - r.randint(-10, 150), r.randint(2, 4); g.polygon([(x - s2, y), (x, y - s2 * 2.6), (x + s2, y), (x, y + s2)], fill=(255, 226, 110, 255) if i % 3 else (255, 120, 26, 255))
+    big.alpha_composite(b, (C - W // 2, BH - H)); out(big, 'mother_2')
 mother2()

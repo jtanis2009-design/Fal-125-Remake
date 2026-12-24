@@ -355,7 +355,7 @@ class Battle {
   async m_pool(h) { for (const f of this.aliveF()) { await this.wet(f, 1); f.s.oily = this.round; await this.hit(h, f, .22, { fx:'spore', quick:1 }); } }
   async m_lightit(h) { for (const f of this.aliveF()) if (f.s.soak) { const n = f.s.soak; f.s.soak = this.has('to2') ? 2 : 0; if (!f.s.soak) delete f.s.soak; await this.hit(h, f, .3 + .36 * n, { fx:'burst', quick:1 }); } else await this.hit(h, f, .25, { fx:'burst', quick:1 }); }
   async m_allburns(h) { for (const f of this.aliveF()) await this.hit(h, f, 2.15, { fx:'burst', quick:1 }); }
-  async m_cough(h, t) { await this.hit(h, t, .95, { fx:'spore' }); if (t.up) t.s.spore = 3; this.gain(h, 1); await this.v('refresh', {}); }
+  async m_cough(h, t) { await this.hit(h, t, .95, { fx:'spore' }); if (t.up) t.s.spore = 3; const y = this.hurt(); if (y) await this.heal(y, y.max * .04, 1); this.gain(h, 1); await this.v('refresh', {}); }
   async m_capbloom(h, t) { await this.heal(t, t.max * (.17 + .03 * h.meter)); this.gain(h, 1); }
   async m_fruiting(h) { const n = h.meter; h.meter = 0; for (const x of this.aliveH()) await this.heal(x, x.max * (.06 + .03 * n), 1); for (const f of this.aliveF()) f.s.spore = 3; await this.v('refresh', {}); }
   async m_takeover9(h) { for (const x of this.aliveH()) await this.heal(x, x.max * .35, 1); for (const f of this.aliveF()) { await this.hit(h, f, 1.4, { fx:'spore', quick:1 }); if (f.up) f.s.spore = 4; } this.gain(h, 3); }

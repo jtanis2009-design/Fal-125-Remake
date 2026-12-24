@@ -1035,8 +1035,8 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     "Radiant does not answer. He looks at the sign for a very long time.{dark}" ] },
   { fight:['capling', 'carrier', 'capling'], floor:46, tips:["<b>Mushrooms grow on your team.</b> Each one heals a bit every round. But at 3, the Mother calls, and that entity follows her for a round. Heal somebody to take them off.", "Two mushrooms are nice. Three are too many."] },
   { floor:46, fork:[
-    { n:"The old tree", d:"It is not a tree. It has a beard, and it would like to tell you something.", fight:["grandcap", "carrier"], pages:2, bg:"trail" },
-    { n:"The picnic table", d:"A blanket, a basket. Everything is still fresh. That is strange, if you look at the date on the milk.", fight:["capling", "t_hiker"], rest:1, bg:"trail" } ] },
+    { n:"The old tree", d:"It is not a tree. It has a beard, and it would like to tell you something.", fight:["grandcap", "carrier"], pages:2, bg:"oldtree" },
+    { n:"The picnic table", d:"A blanket, a basket. Everything is still fresh. That is strange, if you look at the date on the milk.", fight:["capling", "t_hiker"], rest:1, bg:"picnic" } ] },
   { scene:"Someone waits on the path", bg:"trail", cast:["stag", "fuja", "eyianix"], lines:[
     "A deer stands on the path. It is very beautiful. It is also very big, and it has too many antlers, and on every one of them grows a hat.",
     ["eyianix", "I saw it a moment ago. It was behind us. It was standing on two legs."],
@@ -1055,8 +1055,8 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     ["radiant", "...Keep walking.{dark}"] ] },
   { fight:['t_hiker', 'glowcap', 't_hiker'], floor:47 },
   { floor:47, fork:[
-    { n:"The sewing room", d:"Somebody sits in the trees and mends the people who break.", fight:["weaver", "t_hiker"], pages:2, bg:"meadow" },
-    { n:"The warm caps", d:"Mushrooms like armchairs. They are warm. You may sit down, but not for too long.", fight:["puffer", "capling"], rest:1, bg:"meadow" } ] },
+    { n:"The sewing room", d:"Somebody sits in the trees and mends the people who break.", fight:["weaver", "t_hiker"], pages:2, bg:"sewing" },
+    { n:"The warm caps", d:"Mushrooms like armchairs. They are warm. You may sit down, but not for too long.", fight:["puffer", "capling"], rest:1, bg:"armchairs" } ] },
   { scene:"Would you like to dance?", bg:"meadow", cast:["fairyring", "bearer", "serpentine"], lines:[
     "A ring of mushrooms in the grass. Every child knows it: you do not step into the ring.",
     "You did not step into it. It has grown around you.",
@@ -1076,7 +1076,7 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
   { fight:['t_medic', 't_ranger', 'carrier'], floor:48 },
   { floor:48, fork:[
     { n:"The search party", d:"Eleven people came to look for her. They found her.", fight:["t_guard", "t_hound", "t_ranger"], pages:2, bg:"camp" },
-    { n:"Inside the tent", d:"It is dry, and it smells of old paper. Her sleeping bag is still open.", fight:["carrier", "puffer"], rest:1, bg:"camp" } ] },
+    { n:"Inside the tent", d:"It is dry, and it smells of old paper. Her sleeping bag is still open.", fight:["carrier", "puffer"], rest:1, bg:"tentin" } ] },
   { scene:"Do not open", bg:"camp", cast:["specimen", "radiant", "bearer"], lines:[
     "Behind the tent stands a glass, as high as a person. She carried it all the way up here. Nobody knows why. Maybe it asked her to.",
     "In the glass is the first one. The one from the ice.",
@@ -1098,8 +1098,8 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     ["fuja", "Then we cut carefully."] ] },
   { fight:['threadling', 't_guard', 'threadling'], floor:49 },
   { floor:49, fork:[
-    { n:"The knot", d:"All threads come together here. Somebody is tying them.", fight:["weaver", "threadling", "t_medic"], pages:2, bg:"mycel" },
-    { n:"A quiet pocket", d:"A hollow in the threads, as big as a bed. Somebody has left a night light in it.", fight:["glowcap", "carrier"], rest:1, bg:"mycel" } ] },
+    { n:"The knot", d:"All threads come together here. Somebody is tying them.", fight:["weaver", "threadling", "t_medic"], pages:2, bg:"knot" },
+    { n:"A quiet pocket", d:"A hollow in the threads, as big as a bed. Somebody has left a night light in it.", fight:["glowcap", "carrier"], rest:1, bg:"pocket" } ] },
   { scene:"All of them", bg:"mycel", cast:["rootchoir", "radiant", "fuja"], lines:[
     "The last wall is not a wall. It turns around. It has a thousand hands, and they all wave.",
     ["rootchoir", "HELLO  hello  HELLO  hello  hello"],
@@ -1118,7 +1118,7 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     ["radiant", "I know. I signed the paper."] ] },
   { fight:['t_guard', 't_hound', 'glowcap', 't_medic'], floor:50, tips:["This is her last line. Everybody here can be cut loose."] },
   { scene:"Hello, number four", bg:"heart", cast:["mothermushroom", "radiant", "fuja"], lines:[
-    "Somebody sits at the foot of the giant mushroom. Long brown hair, full of little red hats. One yellow eye, that goes round, and round, and round.",
+    "Somebody sits at the foot of the giant mushroom. Long brown hair, full of little red hats. One yellow eye, that goes round, and round, and round. The air around her shivers, like over a fire.",
     ["radiant", "It is me. It is Radiant. I am late. I am so terribly late."],
     "She tilts her head. It goes a bit too far.",
     ["mothermushroom", "YOU KNEW THIS ONE."],

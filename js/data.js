@@ -273,7 +273,7 @@ const HEROES = {
     moves:['splash', 'pool', 'lightit'], ult:'allburns' },
   mushroom: { type:'Hybrid', name:'Mushroom', id:'0066', role:'Healer', title:'Host Body', color:'#c4423a', hp:112, atk:13, size:.94,
     meter:'Bloom', max:5,
-    how:'The mushrooms run his body. They eat enemies from the inside, and feed your team with it.',
+    how:'He does not see, he listens, like a bat. The mushrooms in him eat enemies from the inside, and feed your team with it.',
     passive:'Whenever spores hurt an enemy, the most hurt friend heals 5%. Every move gives 1 Bloom.',
     moves:['cough', 'capbloom', 'fruiting'], ult:'takeover9' },
   sleepy: { type:'Animalistic', name:'Sleepy', id:'0036', role:'Healer', title:'Sleep Powder', color:'#a83a4a', hp:102, atk:14, size:.92,
@@ -434,7 +434,7 @@ const MOVES = {
   cutit:    { n:'Cut the thread', target:'enemy', cd:0, d:'World 9: cuts somebody loose from the hive. Costs 20 Breach.' },
   mclaw:    { n:'Old Claws', a:'hit', target:'enemy', d:'Hits an enemy and puts a thread into it. +1 Thread.' },
   capwall:  { n:'Wall of Caps', a:'glow', target:'self', cd:2, d:'All single attacks go to her this round, and do 25% less. She heals 8%, and 3% more for each Thread.' },
-  hivemind: { n:'Hivemind', a:'wave', target:'all', cd:2, d:'Every enemy with a thread hits another enemy with its own strength. An enemy alone hits itself.' },
+  hivemind: { n:'Hivemind', a:'wave', target:'all', cd:2, d:'Burning spores fly up. Every enemy with a thread hits another enemy with its own strength. An enemy alone hits itself.' },
   onemind:  { n:'One Mind', a:'wave', ult:1, target:'all', d:'Threads into everybody. All enemies hit each other twice, and normal enemies lose their turn.' },
   riposte:  { n:'Riposte', a:'hit', target:'enemy', d:'Uses all Parries: hits harder for each one.' },
   parry:    { n:'Parry', a:'glow', target:'self', cd:1, d:'All single attacks go to Parda. The next 2 attacks on it do nothing, and come back. +1 Parry each.' },
@@ -452,9 +452,9 @@ const MOVES = {
   pool:     { n:'Gasoline Pool', a:'wave', target:'all', cd:1, d:'Every enemy gets +1 Soak and hits 15% weaker this round.' },
   lightit:  { n:'Light It', a:'wave', target:'all', cd:1, d:'Every Soaked enemy burns, harder for each Soak. Uses all Soak.' },
   allburns: { n:'Until It Is Bone', a:'wave', ult:1, target:'all', d:'Fills the whole room and lights it. Every enemy burns as if it had 5 Soak.' },
-  cough:    { n:'Spore Cough', a:'hit', target:'enemy', d:'Hits an enemy and leaves spores in it for 3 rounds.' },
+  cough:    { n:'Spore Cough', a:'sound', target:'enemy', d:'He coughs, and listens to the echo. Hits an enemy, leaves spores in it for 3 rounds, and drinks 4% health for the most hurt friend.' },
   capbloom: { n:'Cap Bloom', a:'glow', target:'ally', d:'Caps grow over a wound: heals 17%, and 3% more for each Bloom.' },
-  fruiting: { n:'Fruiting Body', a:'glow', target:'all', cd:2, need:3, d:'Needs 3 Bloom and uses all of it: everybody heals 6%, and 3% more for each. Spores in every enemy.' },
+  fruiting: { n:'Fruiting Body', a:'sound', target:'all', cd:2, need:3, d:'Needs 3 Bloom and uses all of it: everybody heals 6%, and 3% more for each. Spores in every enemy.' },
   takeover9:{ n:'He Is Not Here Now', a:'wave', ult:1, target:'all', d:'The mushrooms take over completely. Everybody heals 35%, and every enemy gets hit and is full of spores.' },
   mothrake: { n:'Moth Rake', a:'hit', target:'enemy', d:'Hits an enemy, and heals the most hurt friend for 60% of the damage.' },
   lullaby:  { n:'Lullaby Scales', a:'glow', target:'ally', cd:1, d:'Heals a friend 24%. The next hit on them does half damage.' },
@@ -733,6 +733,7 @@ const FOES = {
 
   /* ----- WORLD 9: THE MUSHROOM WORLD ----- taken = somebody who was taken by the hive. Below half health you can cut their thread. */
   carrier:{ type:'Animalistic', name:'Carrier', hp:70, atk:11, size:.72, moves:[{ n:'Bites your ankle', hit:1, fx:'claw' }, { n:'Carries it over', hit:.6, put:'shroom', fx:'spore' }] },
+  sporebat:{ type:'Animalistic', name:'Spore Bat', hp:66, atk:11, size:.84, float:1, moves:[{ n:'Screams without a sound', hit:.38, who:'all', put:'tangle', fx:'eye' }, { n:'Drinks a little', hit:1, drain:.7, fx:'claw' }] },
   capling:{ type:'Hybrid', name:'Capling', hp:78, atk:10, size:.76, moves:[{ n:'Headbutt', hit:1, fx:'bash' }, { n:'Puff', hit:.4, who:'all', fx:'spore' }] },
   puffer:{ type:'Hybrid', name:'Puffball', hp:62, atk:9, size:.8, pop:.7, moves:[{ n:'Swells up', wait:1 }, { n:'Leaks', hit:.45, who:'all', put:'spore', fx:'spore' }] },
   glowcap:{ type:'Hybrid', name:'Glowcap', hp:84, atk:9, size:.96, moves:[{ n:'Glows for them', heal:.24 }, { n:'Look at it', hit:.8, put:'shroom', fx:'eye' }] },
@@ -754,8 +755,8 @@ const FOES = {
     half:{ say:'A thousand mouths open. They do not scream. They hum, all the same note.', moves:[{ n:'Hold my hand', hit:1.2, put:'lock', fx:'claw' }, { n:'One of them lets go', call:'t_guard' }, { n:'WE ARE HOME', charge:.1, hit:1.35, who:'all', put:'shroom', fx:'burst' }] } },
   mother:{ type:'Hybrid', name:'Mother Mushroom', boss:1, hp:900, atk:12.5, size:1.6,
     moves:[{ n:'Old claws', hit:1.3, put:'shroom', fx:'claw' }, { n:'Hivemind', call:'t_guard' }, { n:'We remember this one', hit:.6, who:'all', put:'mark', fx:'spore' }, { n:'EVERYBODY AT ONCE', charge:.1, hit:1.25, who:'all', fx:'burst' }],
-    half:{ wait:'The shell opens', say:'Her back opens like a coat. What comes out of it is not a woman, and it never was. "THE BODY WAS ONLY COLD WITHOUT US."',
-      moves:[{ n:'The whole hat falls on you', hit:1.7, fx:'bash' }, { n:'Rain of spores', hit:.6, who:'all', put:'shroom', fx:'spore' }, { n:'Hivemind', call:'t_hound' }, { n:'THE FOREST STANDS UP', charge:.09, hit:1.4, who:'all', fx:'burst' }] },
+    half:{ wait:'The shell opens', say:'Her back opens like a coat, and two burning wings come out of it. "THE BODY WAS SO COLD. WE MADE IT WARM."',
+      moves:[{ n:'Dives like a burning bird', hit:1.7, fx:'burst' }, { n:'Rain of burning spores', hit:.6, who:'all', put:'shroom', fx:'burst' }, { n:'Hivemind', call:'t_hound' }, { n:'THE FOREST BURNS, AND LIVES', charge:.09, hit:1.4, who:'all', fx:'burst' }] },
     last:{ wear:1, hp:.42, say:'She needs a new shell, and she has found one. It is one of you. Get your friend back.', moves:[{ n:'Tries on your hands', hit:1, fx:'claw' }] } }
 };
 
