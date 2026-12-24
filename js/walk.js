@@ -37,6 +37,7 @@ const Walk = (() => {
       if (t.k === 'recruit') { if (roster().includes(t.hero)) return; const h = HEROES[t.hero], o = { x:t.x, kind:'thing', fresh:true, label:'Talk' };
         o.run = () => sheet(`<div class="find"><img src="${pic(t.hero)}" alt=""><div><p>${t.t}</p></div></div><h2>${h.name} wants to come along</h2><p>${chip(h.type)} <b>${h.role}.</b> ${h.how}</p><button class="btn main" id="ok">Welcome</button>`, { ok:() => { S.met = [...new Set([...(S.met || []), t.hero])]; P().x = x; save(); Sound.play('win'); teamSheet(`${h.name} joins you`, 'Four entities can go. To swap, tap someone to leave them behind, then tap who comes along.', () => { bar(); rebuild(); save(); }, t.hero); } });
         return add(o, `<span class="lbl">!</span><img class="who" src="${pic(t.hero)}" alt="${h.name}">`, 'person', 17, 4); }
+      if (t.k === 'odd' || t.k === 'five') return oddThing(t, x, add, () => { rebuild(); bar(); });
       const o = { x:t.x, kind:'thing', fresh:!used, label:{ note:'Read', key:'Take', lever:used ? 'Look' : 'Pull', locker:used ? 'Look' : 'Open', bed:'Rest', pot:'Eat', tree:'Eat', person:'Talk' }[t.k] };
       o.run = () => {
         const g = t.gift, first = !got(key); if (first) { P().got.push(key); if (isKey) { P().keys++; Sound.play('win'); } else Sound.play(g ? 'heal' : 'page');

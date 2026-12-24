@@ -65,6 +65,7 @@ const STORY = {
   v_host:'The cameras are off. They have been off for years. He is still smiling, in case somebody turns them on again.',
   v_fal:'A machine that was built to keep everything. It could not keep itself.',
   v_all:'Everybody who came too close to her. Some wanted to help, some wanted to fight, some only wanted to look. She knows every name. She cried every time.',
+  voidfree:'Nobody has ever seen this. Nobody who could tell you about it, at least.',
   voidgirl:'She does not want to fight. She wants you to stay away from the monster that she has turned into. She is holding back, even now. If you see her stop doing that, hold on to something.',
   parda:'Restraints have been tried. Every one of them was parried. So were the darts, a chair, and a truck. It does not speak. It does not need to. If you throw it a ball, stand somewhere else.',
   sunshine:'A quiet killer. She strikes without warning, just like the sunrise. When you can see her, she has already decided. She likes warm stones, and she likes Nukasaurus.',

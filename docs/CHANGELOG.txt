@@ -1,6 +1,13 @@
 FAL-125 REMAKE: WHAT CHANGED
 The newest version is at the top.
 
+VERSION R28 (NINE THOUSAND DAYS)
+- A SECRET FIGHT. In five hidden rooms, one for every two worlds, lies something strange. All five things belong to somebody, and all of them point in the same direction. With all five, the last hidden room of the game opens. (The Badges page in the book gives a hint.)
+- It is Void, without holding back. And because nobody is stronger than her in your universe, YOU CANNOT BEAT HER. You win when you are still standing after 8 rounds.
+- God and Satan are not in the game, and never will be: not playable, and not to fight.
+
+MADE UP BY CLAUDE IN R28, NOT CANON YET: her five things (spoon, watch, marble, hair clip, cup), and what she says before and after the fight.
+
 VERSION R27 (NOBODY IS STRONGER)
 - VOID is the strongest entity in the game now, because in your universe nobody except God and Satan is stronger. She hits harder and has more health, and her texts say it, too.
 
@@ -377,7 +384,6 @@ MADE UP BY CLAUDE, NOT CANON YET (change anything)
 - The Warden's picture is temporary (drawn from the old placeholder).
 
 STILL MISSING
-- From the list of ideas: the strange objects and the secret fight.
 - Attack and knocked-out pictures for Fuja. A real sprite for the Warden.
 - Attack and knocked-out pictures for Mushroom, Sunshine, Nukasaurus and Sleepy.
 - Sprites for World 9: Capling, Puffball, Glowcap, Threadling, Grandfather Cap, The Weaver, The Trail Keeper, The Ring, The Extinct One, The Thousand Hands.

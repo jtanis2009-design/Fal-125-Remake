@@ -37,14 +37,14 @@ function bondList(k) {
 }
 
 /* ================= THE BOOK ================= */
-const WORLD_FOES = (() => { const f = Object.keys(FOES), at = ['drone', 'gutterrat', 'houndpup', 'neighbor', 'agent', 'parishioner', 'scribe', 'tposer', 'carrier', 'nobody'].map(k => f.indexOf(k)); return at.map((n, i) => f.slice(n, at[i + 1])); })();
+const WORLD_FOES = (() => { const f = Object.keys(FOES).filter(k => !FOES[k].secret), at = ['drone', 'gutterrat', 'houndpup', 'neighbor', 'agent', 'parishioner', 'scribe', 'tposer', 'carrier', 'nobody'].map(k => f.indexOf(k)); return at.map((n, i) => f.slice(n, at[i + 1])); })();
 /* the first floor where an enemy lives. Older saves did not write down who you met, so floors you finished count as met. */
 const HOME = (() => { const h = {}, put = (l, f) => l.forEach(k => { h[k] = Math.min(h[k] ?? 99, f); FOES[k].moves.forEach(m => { if (m.call) h[m.call] = Math.min(h[m.call] ?? 99, f); }); }); STEPS.forEach(s => { put(s.fight || [], s.floor); (s.fork || []).forEach(w => put(w.fight, s.floor)); }); for (const f in MAPS) Object.values(MAPS[f].rooms).forEach(r => put(r.foe?.fight || [], +f)); return h; })();
 const lastStep = f => STEPS.reduce((a, s, i) => s.floor === f && (s.fight || s.fork) ? i : a, 0);
 const farOwn = () => Math.max(own().far || 0, own().run ? own().step : 0), foeMet = k => !!(own().beaten || {})[k] || farOwn() > lastStep(HOME[k]);
 const heroMet = k => START.includes(k) || (own().met || []).includes(k) || joinAt(k) >= 0 && farOwn() >= joinAt(k);
 const realHeroes = () => ORDER.filter(k => !fxParts(k)).concat(fused().filter(k => !ORDER.includes(k)));
-const bookCount = () => [realHeroes().filter(heroMet).length + Object.keys(FOES).filter(foeMet).length, realHeroes().length + Object.keys(FOES).length];
+const bookCount = () => [realHeroes().filter(heroMet).length + Object.keys(FOES).filter(k => !FOES[k].secret && foeMet(k)).length, realHeroes().length + Object.keys(FOES).filter(k => !FOES[k].secret).length];
 let shelf = 0;
 function book() {
   sceneNo++; B = null; Walk.stop(); closeSheet(); mode('select'); Rooms.on(null, 'office'); const [n, m] = bookCount(), D = $('#desk'), names = ['Entities', ...WORLD_FOES.map((_, i) => `World ${i + 1}`), 'Fusions', 'Badges'], extra = shelf > WORLD_FOES.length ? extraShelf(shelf > WORLD_FOES.length + 1 ? 'badges' : 'fusions') : null, l = extra ? [] : shelf ? WORLD_FOES[shelf - 1] : realHeroes().sort((a, b) => HEROES[a].id.localeCompare(HEROES[b].id)), met = shelf ? foeMet : heroMet;

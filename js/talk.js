@@ -52,6 +52,7 @@ const BOSS_SAY = {
   v_host:{ broke:'...cut. Cut!', lose:'Was it... a good show?', with:{ toon:'A cartoon! They never forget the cartoons.' } },
   v_fal:{ broke:'ENTRY PROTECTED. BY WHOM?', lose:'DIRECTORS FOUND. SHUTTING DOWN. THANK YOU.', with:{ fuja:'I KNOW THIS HUNGER. FILE 0001. FILE 0001!', radiant:'COFFEE. 9 CUPS. I REMEMBER THE COFFEE.' } },
   v_all:{ broke:'...so stubborn...', lose:'Then go. But hold on to something.', with:{ claire:'*a hundred hands try to push the small yellow duck back to where it is safe*', fuja:'you. she always asks if you are eating enough.' } },
+  voidfree:{ broke:'...Again. Do that again!', lose:'...' },
   voidgirl:{ broke:'Stop being so good at this!', lose:'...You are all still here.', with:{ fuja:'Not you. Of all people, not YOU. Go away, Fuja!', radiant:'I got your letters. All of them. Now GO HOME, Radiant!', mothermushroom:'I felt your threads. I pushed them back. I did not want to hurt you, too.' } },
   mother:{ broke:'THAT WAS RUDE.', lose:'...WE ARE COLD AGAIN.', with:{ mushroom:'YOU CAME BACK. AND YOU BROUGHT FOOD.', sna:'SOMEBODY LIVES IN YOU, TOO. DOES IT PAY RENT?' } }
 };
