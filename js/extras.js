@@ -7,7 +7,7 @@ const own = () => MAIN || S;
 const needOf = p => DUOS[p] ? BOND_SOON : BOND_AT, winsOf = p => (own().bonds || {})[p] || 0, bonded = p => winsOf(p) >= needOf(p);
 const allPairs = l => l.flatMap(k => fxParts(k) || [k]).flatMap((a, i, L) => L.slice(i + 1).map(b => pairOf(a, b)));
 /* which pairs may attack together in this fight. Freeplay: everybody, only your own, or nobody. */
-const bondsFor = (l, st) => allPairs(l).filter(p => S.free && !st.rush ? S.pals === 'none' ? false : S.pals === 'own' ? bonded(p) : true : bonded(p));
+const bondsFor = (l, st) => allPairs(l).filter(p => S.free && !st.rush && !st.trial ? S.pals === 'none' ? false : S.pals === 'own' ? bonded(p) : true : bonded(p));
 const pairNames = p => p.split('|').map(k => HEROES[k].name).join(' and ');
 /* after a fight in the story: everybody who is still standing grew a little closer */
 function growBonds(b) {
@@ -47,9 +47,9 @@ const realHeroes = () => ORDER.filter(k => !fxParts(k)).concat(fused().filter(k 
 const bookCount = () => [realHeroes().filter(heroMet).length + Object.keys(FOES).filter(foeMet).length, realHeroes().length + Object.keys(FOES).length];
 let shelf = 0;
 function book() {
-  sceneNo++; B = null; Walk.stop(); closeSheet(); mode('select'); Rooms.on(null, 'office'); const [n, m] = bookCount(), D = $('#desk'), names = ['Entities', ...WORLD_FOES.map((_, i) => `World ${i + 1}`)], l = shelf ? WORLD_FOES[shelf - 1] : realHeroes().sort((a, b) => HEROES[a].id.localeCompare(HEROES[b].id)), met = shelf ? foeMet : heroMet;
-  D.innerHTML = `<header><button class="chip" id="back">Back</button><h2>The Book</h2><span class="chip">${n} of ${m}</span></header><div class="tabs">${names.map((t, i) => `<button data-t="${i}" aria-pressed="${shelf === i}">${t}</button>`).join('')}</div>
-    <div class="zoobox"><h4>${shelf ? WORLD_NAMES[shelf - 1] : 'Everybody on your side'}. ${l.filter(met).length} of ${l.length} met.${shelf ? '' : ` ${(own().stars || []).length} secret files, ${(own().moments || []).length} of ${Object.keys(MOMENTS).length} secret scenes.`}</h4><div class="zoo shelf">${l.map(k => met(k) ? `<button data-b="${k}"><img src="${pic(k)}" alt=""><small>${HEROES[k] && starred(k) ? '&#9733; ' : ''}${(HEROES[k] || FOES[k]).name}</small>${chip((HEROES[k] || FOES[k]).type)}</button>` : `<button class="dark" disabled><img src="${pic(k)}" alt=""><small>Not met yet</small></button>`).join('')}</div></div>`;
+  sceneNo++; B = null; Walk.stop(); closeSheet(); mode('select'); Rooms.on(null, 'office'); const [n, m] = bookCount(), D = $('#desk'), names = ['Entities', ...WORLD_FOES.map((_, i) => `World ${i + 1}`), 'Fusions', 'Badges'], extra = shelf > WORLD_FOES.length ? extraShelf(shelf > WORLD_FOES.length + 1 ? 'badges' : 'fusions') : null, l = extra ? [] : shelf ? WORLD_FOES[shelf - 1] : realHeroes().sort((a, b) => HEROES[a].id.localeCompare(HEROES[b].id)), met = shelf ? foeMet : heroMet;
+  D.innerHTML = `<header><button class="chip" id="back">Back</button><h2>The Book</h2><span class="chip">${n} of ${m}</span></header><div class="tabs booktabs">${names.map((t, i) => `<button data-t="${i}" aria-pressed="${shelf === i}">${t}</button>`).join('')}</div>
+    <div class="zoobox">${extra ? `<h4>${extra[0]}</h4>${extra[1]}` : `<h4>${shelf ? WORLD_NAMES[shelf - 1] : 'Everybody on your side'}. ${l.filter(met).length} of ${l.length} met.${shelf ? '' : ` ${(own().stars || []).length} secret files, ${(own().moments || []).length} of ${Object.keys(MOMENTS).length} secret scenes.`}</h4><div class="zoo shelf">${l.map(k => met(k) ? `<button data-b="${k}"><img src="${pic(k)}" alt=""><small>${HEROES[k] && starred(k) ? '&#9733; ' : ''}${(HEROES[k] || FOES[k]).name}</small>${chip((HEROES[k] || FOES[k]).type)}</button>` : `<button class="dark" disabled><img src="${pic(k)}" alt=""><small>Not met yet</small></button>`).join('')}</div>`}</div>`;
   D.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { Sound.play('page'); shelf = +b.dataset.t; book(); }); D.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { Sound.wake(); Sound.play('page'); HEROES[b.dataset.b] ? heroFile(b.dataset.b) : foeFile(b.dataset.b); }); $('#back').onclick = title;
 }
 /* one enemy move in plain words */
@@ -79,7 +79,7 @@ function rushTab() {
 }
 function rushStart(k) {
   setPerk(null); const r = RUSHES.find(x => x.k === k), run = newRun(), t = S.team = four(); pagesFor(run, t, 1, r.l[0].floor);
-  S.rush = { k, i:0, rounds:0, team:t, diff:S.set.diff, run }; rushFight();
+  S.rush = { k, i:0, rounds:0, team:t, diff:S.set.diff, run, rules:rulesOn() }; rushFight();
 }
 function rushFight() {
   const go = S.rush, s = rushOf().l[go.i]; go.on = 1; S.team = go.team; S.owed = 0; S.offer = null; rushBonus(go.run, s); S.run = go.run; save(); startFight({ ...s, free:1, rush:1, diff:go.diff, party:go.team });

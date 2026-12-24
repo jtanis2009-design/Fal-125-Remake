@@ -18,7 +18,7 @@ function paintFusion(a, b) {
 const hasPerk = k => k === 'fusion' ? cells() > 0 && (!S.free || fusList().length > 0) : !!perk()[k], perkText = k => { const p = perk()[k]; return k === 'fusion' ? fusList().map(f => HEROES[FX(f.a, f.b)].name).join(', ') : !p ? '' : k === 'contract' || k === 'over' ? HEROES[p]?.name : k === 'pet' ? FOES[p].name : k === 'type' ? `${HEROES[p.hero]?.name}: ${p.to}` : 'On'; };
 function givePerk(o) {
   const p = { ...perk(), w:worldOf(S.step), ...o }; delete p.fusion; delete p.name; if (!o.fusion) { setPerk(p); return save(); }
-  const [a, b] = o.fusion, k = FX(a, b), t = four().filter(x => x !== a && x !== b); p.fus = [...fusList(), { a, b, n:o.name }]; p.cells = Math.max(p.cells || 0, p.fus.length);
+  const [a, b] = o.fusion, k = FX(a, b), OW = own(); OW.fuslog = OW.fuslog || []; if (!OW.fuslog.some(q => q[0] === a && q[1] === b)) OW.fuslog.push([a, b]); const t = four().filter(x => x !== a && x !== b); p.fus = [...fusList(), { a, b, n:o.name }]; p.cells = Math.max(p.cells || 0, p.fus.length);
   for (const q of ['contract', 'over']) if ([a, b].includes(p[q])) q === 'over' ? p.over = k : delete p.contract; if ([a, b].includes(p.type?.hero)) delete p.type;
   const R = S.run, hp = x => (R?.hp[x] ?? Battle.maxHp(x, R)) / Battle.maxHp(x, R); const half = R ? (hp(a) + hp(b)) / 2 : 1; if (R) R.bonus[k] = Math.round(((R.bonus[a] || 0) + (R.bonus[b] || 0)) / 2); setPerk(p); if (R) R.hp[k] = Math.round(Battle.maxHp(k, R) * half); S.team = [k, ...t].slice(0, 4); save();
 }

@@ -1,6 +1,19 @@
 FAL-125 REMAKE: WHAT CHANGED
 The newest version is at the top.
 
+VERSION R22 (CHALLENGES)
+- A new page in Freeplay: CHALLENGES. Your best scores stay in your own game.
+- CONFRONTING YOURSELF: your own team, in the dark. An entity hits its own dark copy much harder than the others do.
+- NEVER ENDING BATTLE: wave after wave, a boss in every 10th wave. It goes on after wave 50, and gets harder and harder.
+- BORROWED TEAM: eight entities by chance, choose four for every boss. After a win one of them goes home, and somebody new comes.
+- THE CASINO: you turn a wheel, and it decides the rule of the fight. A safe wheel (1 star) or a wild wheel (3 stars). You see all chances. There is no money and there are no chips.
+- FIVE EXTRA RULES to make the challenges and Boss Rush harder.
+- A FRIEND WANTS A TEST: after 6 boss fights together an entity can ask for a test, the other three against that one. Win, and it trusts you: 20 armor at the start of every fight and 8% stronger. You cannot lose anything.
+- WHOSE SHADOW IS THIS? A small game after eating in a resting room. You can skip it.
+- THE BOOK has two new pages: all fusions you made, and 27 badges.
+
+MADE UP BY CLAUDE IN R22: all names, rules and badges, and what an entity says after its test.
+
 VERSION R21 (SERPENTINE, AND PEOPLE WHO TALK)
 - SERPENTINE STAYS IN YOUR TEAM IN WORLD 7. In your first game she had her own rule in the Cult: she gets Drowsy, and she has to be kept awake. That is back. You choose the other three.
 - SLEEPY: every round she gets one step sleepier. When the count is full (5, later 4, later 3), she sleeps through a round and dreams 2 Sand. Waking Dream and Drop of Sand wake her completely. A Little Nap and healing moves from friends help a bit. With armor she does not get sleepier. Against the Open Eye her healing sometimes lands on somebody else, like in the first game.
@@ -305,7 +318,7 @@ MADE UP BY CLAUDE, NOT CANON YET (change anything)
 - The Warden's picture is temporary (drawn from the old placeholder).
 
 STILL MISSING
-- From the list of ideas: strange objects, extra rules, a challenger, fusion book, borrowed team, the mirror fight, Never Ending Battle, the rule casino, the shadow game, endings, badges.
+- From the list of ideas: strange objects and the secret fight, and a few different endings (they belong to World 10).
 - Attack and knocked-out pictures for Fuja. A real sprite for the Warden.
 - World 10.
 - Attack and knocked-out pictures for Mushroom, Sunshine, Nukasaurus and Sleepy.
