@@ -1,6 +1,6 @@
 /* FAL125 REMAKE: puts it all on the screen. engine.js decides what happens, this file shows it. */
 const $ = s => document.querySelector(s), app = $('#app'), KEY = 'fal125_remake_v1', Q = new URLSearchParams(location.search);
-const POSES = Object.fromEntries(ORDER.filter(k => !['fuja', 'gutter', 'eyeofsin', 'clownx2', 'smileywires', 'ghost', 'mushroom', 'sunshine', 'nukasaurus', 'sleepy'].includes(k)).map(k => [k, 1]));                       /* entities who have an attack and a knocked-out picture (img/<key>_atk.webp, img/<key>_ko.webp) */
+const POSES = Object.fromEntries(ORDER.filter(k => !['fuja', 'gutter', 'eyeofsin', 'clownx2', 'smileywires', 'ghost', 'mushroom', 'sunshine', 'nukasaurus', 'sleepy', 'nero', 'kasugu', 'nanenane'].includes(k)).map(k => [k, 1]));                       /* entities who have an attack and a knocked-out picture (img/<key>_atk.webp, img/<key>_ko.webp) */
 /* a fusion has the picture of its head. The part after # tells css to use the colours of its body (see paintFusion in rewards.js) */
 const pic = k => { if (k === 'mother') k = 'mothermushroom'; if (FOES[k]?.alt) return `img/${FOES[k].alt}.webp`; const f = fxParts(k); return f ? `img/${f[0]}${/_(atk|ko)$/.exec(k)?.[0] || ''}.webp#${FX(...f)}` : `img/${k}.webp`; }, colorOf = k => HEROES[k.replace('_h', '')]?.color;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -40,7 +40,7 @@ function refresh() {
   if (!B) return; const line = B.biteLine(), seen = B.seen(), f = B.hero('fuja'), pull = B.aliveH().find(h => h.s.pull);
   for (const u of [...B.heroes, ...B.foes]) {
     const e = els[u.id]; if (!e) continue; bars(e, u);
-    e.classList.toggle('imp', !!u.fake); e.classList.toggle('dbl', !!u.s.double); { const n = u.side === 'hero' ? u.s.shroom || 0 : 0; if ((e._sh || 0) !== n) { e._sh = n; e.querySelectorAll('.shcap').forEach(x => x.remove()); for (let i = 0; i < n; i++) { const m = document.createElement('img'); m.src = 'img/cap.webp'; m.className = 'shcap s' + i; e.querySelector('.idle').append(m); } e.classList.toggle('hived', n > 1); } } e.classList.toggle('pull', !!u.s.pull); e.classList.toggle('lit', !!u.s.lit); if (B.is(u, 'vor')) e.querySelector('.idle').style.scale = 1 + .05 * B.hero('vor').meter;
+    e.classList.toggle('imp', !!u.fake); e.classList.toggle('ghosty', !!u.s.lvdead); e.classList.toggle('dbl', !!u.s.double); { const n = u.side === 'hero' ? u.s.shroom || 0 : 0; if ((e._sh || 0) !== n) { e._sh = n; e.querySelectorAll('.shcap').forEach(x => x.remove()); for (let i = 0; i < n; i++) { const m = document.createElement('img'); m.src = 'img/cap.webp'; m.className = 'shcap s' + i; e.querySelector('.idle').append(m); } e.classList.toggle('hived', n > 1); } } e.classList.toggle('pull', !!u.s.pull); e.classList.toggle('lit', !!u.s.lit); if (B.is(u, 'vor')) e.querySelector('.idle').style.scale = 1 + .05 * B.hero('vor').meter;
     const me = B.heroes.find(h => h.id === sel); e.querySelector('.signs').innerHTML = (u.side === 'foe' && u.up ? chip(FOES[u.key].type, busy || !me ? 1 : typeHit(me.key, u.key)).replace('Animalistic', 'Animal') : '') + Object.keys(u.s).filter(k => SIGNS[k] && u.s[k]).map(k => `<span class="sign ${k}" title="${SIGNS[k][0]}: ${SIGNS[k][1]}"><img src="${Icons(k)}" alt="${SIGNS[k][0]}">${['rad', 'spore', 'armor', 'sin', 'prime', 'comfy'].includes(k) || (k === 'snake' && u.s[k] > 1) ? u.s[k] : ''}</span>`).join('');
     if (u.side === 'hero') { e.classList.toggle('acted', u.acted && u.up && acting !== u.id); e.classList.toggle('sel', sel === u.id && !busy); e.classList.toggle('aim', !!aim && u.up && (aim === 'ask' ? true : aim === 'bond' ? !mate && B.mates(me).includes(u) : MOVES[aim].target === 'ally')); continue; }
     e.classList.toggle('aim', !!aim && MOVES[aim].target === 'enemy' && u.up && (aim !== 'bond' || !!mate) && (aim !== 'cutit' || B.canCut(u)));
@@ -360,7 +360,9 @@ const souls = () => team().flatMap(k => fxParts(k) || [k]);
 /* the entities you meet while walking: { punchline:1, caspic:2, ... } = on which floor */
 const WAITING = Object.fromEntries(Object.entries(MAPS).flatMap(([f, m]) => Object.values(m.rooms).flatMap(q => (q.things || []).filter(t => t.k === 'recruit').map(t => [t.hero, +f]))));
 /* a save from before R5: everybody from the floors you already finished caught up with you */
-function catchUp() { if (S.met || S.free) return []; S.met = ORDER.filter(k => WAITING[k] && floorSteps(WAITING[k]).boss < Math.max(S.far || 0, S.run ? S.step : 0)); save(); return S.met; }
+/* entities that came into the game later, on floors that were there before (R23): whoever finished those floors gets them, too */
+const LATE = ['iris', 'reflux', 'anhero', 'nero', 'hounddog', 'kasugu', 'dethtech', 'doghunter', 'nanenane', 'izumi'];
+function catchUp() { if (S.free) return []; if (S.met && !S.v23) { S.v23 = 1; const l = LATE.filter(k => !S.met.includes(k) && floorSteps(WAITING[k]).boss < Math.max(S.far || 0, S.run ? S.step : 0)); S.met = [...S.met, ...l]; save(); return l; } S.v23 = 1; if (S.met) return []; S.met = ORDER.filter(k => WAITING[k] && floorSteps(WAITING[k]).boss < Math.max(S.far || 0, S.run ? S.step : 0)); save(); return S.met; }
 function join(k) { S.far = Math.max(S.far || 0, S.step); mode('fork'); B = null; Rooms.on(null, ({ sna:'pump', serpentine:'hollow', mothermushroom:'heart' })[k] || 'office'); teamSheet(`${HEROES[k].name} joins you`, `${HEROES[k].how} Four can go. To swap, tap someone to leave them behind, then tap who comes along. You can change this later on the selection screen.`, () => { S.step++; save(); play(); }, k); }
 const maxFloor = () => Math.max(0, ...STEPS.slice(0, Math.max(S.far || 0, S.step) + 1).map(s => s.floor || 0));
 function ending() {
@@ -379,7 +381,7 @@ function title() {
   $('#gang').innerHTML = crew.map(k => `<img src="${pic(k)}" alt="${HEROES[k].name}">`).join('');
   $('#start').innerHTML = `${at ? `<button class="btn main" id="cont">Continue <small>${at.n}</small></button>` : ''}<button class="btn${at ? '' : ' main'}" id="go">${at ? 'Choose a floor' : 'Play'}</button><button class="btn" id="freego">Freeplay <small>try anything</small></button><div class="twoh"><button class="btn" id="book">Book</button><button class="btn" id="opt">Settings</button></div>`;
   $('#book').onclick = () => { Sound.wake(); Sound.play('page'); shelf = 0; book(); };
-  if (at) $('#cont').onclick = () => { Sound.wake(); Sound.play('page'); const c = catchUp(); if (c.length) { S.met = null; return select(); } play(); };
+  if (at) $('#cont').onclick = () => { Sound.wake(); Sound.play('page'); const c = catchUp(); if (c.length) return select(c); play(); };
   $('#go').onclick = () => { Sound.wake(); Sound.play('page'); select(); }; $('#freego').onclick = () => { Sound.wake(); Sound.play('page'); freeplay(); }; $('#opt').onclick = () => { Sound.wake(); menu(); };
 }
 
@@ -389,10 +391,10 @@ const openTo = () => Math.max(1, chapterOf(Math.max(S.far || 0, S.run ? S.step :
 /* what the entities had with them when they first walked into chapter c (older saves: the first pages they picked) */
 function runAt(c) { if (S.starts?.[c]) return JSON.parse(JSON.stringify(S.starts[c])); const r = newRun(), f = floorAt(CHAPTERS[c].at); for (const k of ORDER) r.bonus[k] = 4 * (f - 1); pagesFor(r, souls(), 1, f); return r; }
 let picked = null, world = null;
-function select() {
+function select(pre) {
   Walk.stop();
   if (S.finished) { delete S.finished; S.far = Math.max(S.far || 0, joinAt('snavo')); }   /* saves from before the sewers existed */
-  const caught = catchUp();
+  const caught = Array.isArray(pre) && pre.length ? pre : catchUp();
   sceneNo++; B = null; closeSheet(); app.classList.remove('dark', 'foeTurn'); mode('select'); Rooms.on(null, 'office'); Sound.music('title');
   const st = STEPS[S.step], on = !!(S.run && st && !st.end), now = on ? chapterOf(S.step) : -1, open = openTo(); if (picked == null || picked > open) picked = on ? now : S.far ? open : 0;
   const far = Math.max(S.far || 0, on ? S.step : 0);
@@ -416,7 +418,7 @@ function select() {
   $('#back').onclick = title; $('#gear').onclick = () => { Sound.wake(); menu(); };
   $('#enter').onclick = () => { Sound.wake(); Sound.play('page'); if (mid) return play(); if (on && !here && S.step > CHAPTERS[now].at) return leaving(begin, now); begin(); };
   if ($('#again')) $('#again').onclick = () => { Sound.wake(); leaving(begin, now); };
-  if (caught.length) sheet(`<h2>They caught up with you</h2><p>These entities were waiting on floors you already finished. They heard the noise and followed you. From now on, you can meet new entities while you walk.</p><div class="enemies">${caught.map(k => `<div><img src="${pic(k)}" alt=""><b>${HEROES[k].name}</b>${chip(HEROES[k].type)}</div>`).join('')}</div><button class="btn main" id="ok">Choose the team</button><button class="btn alt" id="no">Later</button>`, { ok:() => teamSheet('Choose your team', '', select), no:() => {} });
+  if (caught.length) sheet(`<h2>They caught up with you</h2><p>These entities were waiting on floors you already finished. They heard the noise and followed you. </p><div class="enemies">${caught.map(k => `<div><img src="${pic(k)}" alt=""><b>${HEROES[k].name}</b>${chip(HEROES[k].type)}</div>`).join('')}</div><button class="btn main" id="ok">Choose the team</button><button class="btn alt" id="no">Later</button>`, { ok:() => teamSheet('Choose your team', '', select), no:() => {} });
   const cur = D.querySelector('.chap.on'), map = D.querySelector('.map'); if (cur && map.scrollWidth > map.clientWidth) map.scrollLeft = cur.offsetLeft - map.clientWidth / 2 + cur.offsetWidth / 2;
 }
 function leaving(f, now) { sheet(`<h2>Leave this fight behind?</h2><p>You are in the middle of ${CHAPTERS[now].n}. If you go on, that part starts again from its beginning. Everything you unlocked stays open.</p><button class="btn main" id="yes">Go</button><button class="btn alt" id="no">Stay</button>`, { yes:f, no:() => {} }); }

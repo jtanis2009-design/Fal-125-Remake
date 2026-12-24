@@ -1,6 +1,20 @@
 FAL-125 REMAKE: WHAT CHANGED
 The newest version is at the top.
 
+VERSION R23 (TEN FRIENDS)
+- TEN NEW ENTITIES, 65 now. Their roles, types and moves were chosen new, so that each one fits best and plays differently.
+- TANKS: IRIS (eats pieces of the enemies and wears them as armor), REFLUX (drinks from everybody, and stops the time), SKATEBORED (gets harder whenever a friend is hit).
+- DAMAGE: NERO (puts enemies on one chain: hit one, and all feel it), HOUND DOG (hunts one enemy, harder and harder), KASUGU (gets angry, and turns off all lights), REAPER (makes himself sick, takes the sickness of the team, and gives all of it to one enemy).
+- HEALERS: DOG HUNTER (shows where to bite, and everybody who bites there heals), NANE (breathes together with everybody who is hurt), LUV-4 (bites while she is alive, and heals better while she is dead).
+- WHERE THEY WAIT: Reaper on floor 2, Luv-4 on 8, Hound Dog on 11, Dog Hunter on 14, Skatebored on 15, Iris on 21, Nero on 24, Reflux on 30, Nane on 32, Kasugu on 42. If you finished those floors already, they come to you by themselves.
+- NINE NEW SPECIAL PAIRS from your Relationship Web, each with its own attack and secret scene: Gutter + Nero, Gutter + Iris, Iris + Nero, Nero + Ronin, Iris + Ronin, Kasugu + Reflux, Nane + Reflux, Kasugu + Nane, Dog Hunter + Hound Dog.
+- The lists of the best fusions were made again with all 65.
+
+MADE UP BY CLAUDE IN R23, NOT CANON YET (change anything)
+- How you meet the ten, what they say, the nine names of the pair attacks and the nine scenes.
+- Role and type changes: Dog Hunter is a Healer now. Kasugu is Virtual (because of his Digital Manipulation).
+- That Fal-125 still owes Nero money, and that Reflux was invited to the service.
+
 VERSION R22 (CHALLENGES)
 - A new page in Freeplay: CHALLENGES. Your best scores stay in your own game.
 - CONFRONTING YOURSELF: your own team, in the dark. An entity hits its own dark copy much harder than the others do.
@@ -28,7 +42,7 @@ VERSION R21 (SERPENTINE, AND PEOPLE WHO TALK)
 
 MADE UP BY CLAUDE IN R21, NOT CANON YET (change anything)
 - Everything the bosses and Serpentine say, the 12 secret scenes, and the lines in the waiting room (all in js/talk.js).
-- The goals. Ten entities have no file in the Story Archive yet, so their secret file is black: Mother Mushroom, Sna, Flick, Devic, Wugang, Cloak, Sunshine, Sevalio, Sleepy, Serpentine.
+- The goals. Some entities have no file in the Story Archive yet, so their secret file is black: Mother Mushroom, Sna, Flick, Devic, Wugang, Cloak, Sunshine, Sevalio, Sleepy, Serpentine.
 - That she dreams 2 Sand while she sleeps, and that friends can wake her.
 
 VERSION R20 (FIRE AND ECHO)
@@ -323,7 +337,7 @@ STILL MISSING
 - World 10.
 - Attack and knocked-out pictures for Mushroom, Sunshine, Nukasaurus and Sleepy.
 - Sprites for World 9: Capling, Puffball, Glowcap, Threadling, Grandfather Cap, The Weaver, The Trail Keeper, The Ring, The Extinct One, The Thousand Hands.
-- Attack and knocked-out pictures for Clown.x2, Smiley.wires and Ghost.
+- Attack and knocked-out pictures for Clown.x2, Smiley.wires, Ghost, Nero, Kasugu and Nane.
 - Sprites for World 8: T-Pose Husk, Missing Texture, Loading Icon, Dialogue Loop, Null Pointer, Corrupted Save, Invisible Wall, The Loading Bar, The Checkerboard King, The Clipper, The Console.
 - Attack and knocked-out pictures for Eye of Sin.
 - Sprites for World 7: Cult Scribe, The Hollowed, Echo Congregant, Eyelet, Glass Moth, Sand Hound, Vigil Kneeler, The Lidless, The Welcomer, Elder Sill, The Hallway Thing, The Third Sleeper, Elder Marrow, The Reflection, The Tongue, Elder Candle, The Schism.

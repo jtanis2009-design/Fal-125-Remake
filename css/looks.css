@@ -117,3 +117,4 @@
 @media(max-width:760px){.pick.lent{grid-template-columns:repeat(4,minmax(0,1fr))!important}.wheels{gap:8px}.disc b{font-size:9.5px;left:26%}.wheels .btn{flex-direction:column;gap:0;font-size:18px;padding:6px}.badges{grid-template-columns:1fr}.shadowg{height:170px}.shadowg img{height:150px}}
 @media(max-width:760px){.tabs.booktabs{flex-wrap:wrap}.tabs.booktabs button{flex:1 1 28%!important;min-height:38px;font-size:17px;white-space:nowrap}.tabs button{white-space:normal;font-size:16px!important}}
 .mirr #ask{display:none!important}
+.unit.ghosty .idle{opacity:.5;animation-duration:4.5s;translate:0 -8px}.unit.ghosty .pic{filter:drop-shadow(0 0 7px #b8a0ff)}

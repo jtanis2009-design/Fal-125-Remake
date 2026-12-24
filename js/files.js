@@ -3,6 +3,9 @@ const FILES = {
  "fuja": "Interviewer: Why do you stay in the cell?\nFuja: No matter how much good you try to do, sometimes in the end it doesn't even matter.\nInterviewer: You could leave whenever you want.\nFuja: I know.\nInterview terminated. The subject did not move for the rest of the session.",
  "parda": "Incident Report: during transfer, a security team opened fire. Every round came back. So did the tranquilliser darts, a thrown chair and, later, a truck.",
  "limit": "Incident Report: three guards were each pushed to the limit of what their genes could do. All three were found afterwards unharmed, extremely strong and in tears. The subject apologised to each of them.",
+ "iris": "Anything organic, dead or alive, can be consumed into her body, and enough of it becomes plating and weapons.",
+ "reflux": "Blood Sucking: the bite is slow, deliberate and apologised for afterwards, by no one.",
+ "anhero": "Incident Report: during a containment breach the subject sat in a doorway between eleven staff and a breached subject for forty minutes, on its board, yawning. It was hit nineteen times. It did not get up because it never sat down.",
  "lycion": "Incident Report: once it takes off its mask, it goes into its rage form. The face under it is a mouth of jagged teeth in a mane of fur. Nobody who has seen it describes it the same way twice.",
  "eyeofsin": "Interviewer: What do you see?\nEye of Sin: The future and the past. At once.\nInterviewer: What are your eyes for?\nEye of Sin: Seeing. And exploding.\nInterviewer: What happens after?\nEye of Sin: They fly back to me and regenerate.",
  "xainbow": "Incident Report: the subject was found in Rainbow Ripper's workshop, sitting among the grey people its maker had drained. Every colour they lost is stitched into it.",
@@ -31,6 +34,9 @@ const FILES = {
  "smileywires": "A grinning white sketch of a body held together with red error scribbles: FATAL ERROR down one arm, SYSTEM UNRESPONSIVE down the other, every ability reading 0%. Born August 20th 2024. Creator: [REDACTED].",
  "nukasaurus": "Interviewer: What are you?\nNukasaurus: Fal-125's attempt to create new life.\nInterviewer: Made from what?\nNukasaurus: Old dinosaur DNA mixed with living entities.\nInterviewer: Why?\nNukasaurus: A new weapon.\nInterviewer: Did it work?\nNukasaurus: Sort of.",
  "tomb": "Personnel Note: the floor of his cell is always slick. Staff are to wear boots with grip and carry nothing that can make a spark.",
+ "nero": "His torso actually cooks, courtesy of an old accident.",
+ "kasugu": "Digital Manipulation: screens in the cell change channel when the subject is bored. They have begun to change channel when it is not.",
+ "dethtech": "Incident Report: the subject drank a sample of every substance in Lab 3. Then it walked into the breach and the breach stopped. The subject asked afterwards if there was any more.",
  "soundemon": "Personnel Note: he can make anything out of sound: bursts, blades, things that walk, and anything that makes a sound answers to him. All interviews are now conducted in writing.",
  "radiant": "Interviewer: How did the ability form?\nRadiant: I saw Fuja go insane. I tried to find ways to turn him back.\nInterviewer: And when those failed?\nRadiant: Radioactive material. It was my final resort.\nInterviewer: What happened to you?\nRadiant: My flesh burned away. That's when the ability formed.",
  "copyright": "Incident Report: twelve identical copies of Corridor C were found at the end of Corridor C. Each corridor contained a copy of the subject. Each copy also asked to be credited.",
@@ -44,5 +50,8 @@ const FILES = {
  "ghost": "Save file: the subject can write a copy of a person. If that person is about to die, the copy is loaded and they stand back up exactly as they were when it was written. Nobody remembers falling. The subject keeps the tapes.",
  "blackbird": "Incident Report: not much is known about Blackbird. What is known is that it grieves the lives of its alternate versions after seeing them. They were the closest thing it ever had to a friend.",
  "mushroom": "A pale, bandaged boy with a black bowl-cut, huge unblinking eyes and a mouth packed solid with mushrooms. They grow from his hair, his shoulders and his hands, and they decided a long time ago who was in charge.",
+ "doghunter": "Incident Report: eleven hounds were found sitting perfectly still in Kennel B, unharmed, with their ears flat. The subject was found on the ceiling. It said it had asked them to wait.",
+ "nanenane": "Sound Blast: the shout is visible for about a second. Staff standing in it report that it was less loud than it looked.",
+ "izumi": "Incident Report: a staff member collapsed in Corridor F. By the time the medical team arrived he was sitting up, covered in blue butterflies, asking for water. Cameras show the subject standing over him. The subject was, at that moment, dead.",
  "eyianix": "Interviewer: Can you see through the eyes?\nEyianix: At all times.\nInterviewer: Can you send them away from you?\nEyianix: As drones.\nInterviewer: Can you use them to fight?\nEyianix: With energy."
 };
