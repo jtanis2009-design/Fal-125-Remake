@@ -1,6 +1,23 @@
 FAL-125 REMAKE: WHAT CHANGED
 The newest version is at the top.
 
+VERSION R21 (SERPENTINE, AND PEOPLE WHO TALK)
+- SERPENTINE STAYS IN YOUR TEAM IN WORLD 7. In your first game she had her own rule in the Cult: she gets Drowsy, and she has to be kept awake. That is back. You choose the other three.
+- SLEEPY: every round she gets one step sleepier. When the count is full (5, later 4, later 3), she sleeps through a round and dreams 2 Sand. Waking Dream and Drop of Sand wake her completely. A Little Nap and healing moves from friends help a bit. With armor she does not get sleepier. Against the Open Eye her healing sometimes lands on somebody else, like in the first game.
+- She talks on every floor of the Cult, when she nods off, and when she wakes up. All bosses there know her.
+- BOSSES REACT: when you break their red attack, when they fall, and when somebody special is in your team.
+- SECRET SCENES: every special pair of your Relationship Web has one small scene after a certain boss. 12 in total.
+- PERSONAL GOALS: every entity has one goal, for example "swallow 12 attacks". The reward is a star and their SECRET FILE in the book. The files are your own texts from the Story Archive.
+- FRESH FACES: every floor picks three entities you do not use often. Bring one, and after the boss you choose from four golden pages. You never lose anything if you do not.
+- FIXED FOUR, a challenge in the settings: your four stay together, and you cannot swap them.
+- THE WAITING ROOM: when you lose, you sit there for a moment, and somebody says something.
+- THE TITLE SCREEN shows the place where you are. After the end everybody stands there.
+
+MADE UP BY CLAUDE IN R21, NOT CANON YET (change anything)
+- Everything the bosses and Serpentine say, the 12 secret scenes, and the lines in the waiting room (all in js/talk.js).
+- The goals. Ten entities have no file in the Story Archive yet, so their secret file is black: Mother Mushroom, Sna, Flick, Devic, Wugang, Cloak, Sunshine, Sevalio, Sleepy, Serpentine.
+- That she dreams 2 Sand while she sleeps, and that friends can wake her.
+
 VERSION R20 (FIRE AND ECHO)
 - POLISH FOR THE MUSHROOM WORLD, after what the author said about it: there is a fire bird in Mother Mushroom, and a bat in Mushroom. The designs in the game are our own.
 - MOTHER MUSHROOM: when her shell opens, two burning wings come out, and the forest catches fire around you. New moves for this part. When she is on your side, her Hivemind throws burning spores.
@@ -288,6 +305,7 @@ MADE UP BY CLAUDE, NOT CANON YET (change anything)
 - The Warden's picture is temporary (drawn from the old placeholder).
 
 STILL MISSING
+- From the list of ideas: strange objects, extra rules, a challenger, fusion book, borrowed team, the mirror fight, Never Ending Battle, the rule casino, the shadow game, endings, badges.
 - Attack and knocked-out pictures for Fuja. A real sprite for the Warden.
 - World 10.
 - Attack and knocked-out pictures for Mushroom, Sunshine, Nukasaurus and Sleepy.

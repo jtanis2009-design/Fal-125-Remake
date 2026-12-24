@@ -700,13 +700,15 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     'And behind the line, somebody has left the light on, and the table is laid, and a banner says: WELCOME HOME.{dark}'] },
 
   /* ================= WORLD 7: THE CULT (10 floors, the author's wish). The Order of the Open Eye. Bosses, places, rules and many lines come from the author's first game. ================= */
-  { scene:"The Welcome Door", chapter:"World 7: The Cult", bg:"party", cast:["fuja", "eyianix", "welcomer"], lines:[
+  { scene:"The Welcome Door", chapter:"World 7: The Cult", bg:"party", cast:["fuja", "eyianix", "serpentine", "welcomer"], lines:[
     "Behind the line in the air there is a birthday party. It has been waiting for a very long time. The banner says: WELC0ME HOME.",
     "Nobody is smiling any more. Nobody offers you supper. The friendly town was only the front door. This is the house.",
     ["welcomer", "Everyone is welcomed. Everyone welcomed has always been here."],
     ["eyianix", "An eye that never closes. I do not care for the competition."],
     ["fuja", "The cake is still warm. No, Radiant. I am not going to."],
-    "Seven candles, and it is nobody's birthday. Behind you, very softly, the door is gone." ] },
+    "Seven candles, and it is nobody's birthday. Behind you, very softly, the door is gone.",
+    ["serpentine", "I am coming with you. All the way down. Not because I am brave. They want me in seven beds, and I want to see all of them empty."],
+    ["serpentine", "But I get sleepy here. If I stop talking: wake me up. Promise."] ] },
   { fight:["scribe", "eyelet", "scribe"], floor:31, tips:["The Order studies you. The same move twice in a row does 40% less. A new move does 20% more. Do not repeat yourself!"] },
   { floor:31, fork:[
     { n:"The gift room", d:"A mountain of presents. All of them have your name on them.", fight:["echoer", "scribe", "eyelet", "eyelet"], pages:2, bg:"party" },

@@ -42,9 +42,9 @@ function offerPages(run, who, o = {}) {
     const mv = better.map(m => 'm:' + m).filter(ok); add(mix(once)[0] && rnd() < .8 ? mix(once)[0] : fresh(mix(mv))); add(fresh(mix(mv).filter(id => !out.includes(id)))); add(mix(team)[0]);
   }
   /* the very end of the game: everything is at its highest level, so moves may go on up to level 10 */
-  const past = out.length < 3 && better.length < 6 ? mix(moves.filter(m => levelOf(run, 'm:' + m) >= MOVE_MAX && levelOf(run, 'm:' + m) < 10).map(m => 'm:' + m).filter(ok)) : [];
-  for (const id of [...mix(better.map(m => 'm:' + m).filter(ok)), ...mix(team).filter(t => !['t:hp', 't:pow', 't:care'].includes(t)), ...past, 't:hp', 't:pow', 't:care']) if (out.length < 3) add(id);
-  return out.slice(0, 3);
+  const N = o.n || 3, past = out.length < N && better.length < 6 ? mix(moves.filter(m => levelOf(run, 'm:' + m) >= MOVE_MAX && levelOf(run, 'm:' + m) < 10).map(m => 'm:' + m).filter(ok)) : [];
+  for (const id of [...mix(better.map(m => 'm:' + m).filter(ok)), ...mix(team).filter(t => !['t:hp', 't:pow', 't:care'].includes(t)), ...past, 't:hp', 't:pow', 't:care']) if (out.length < N) add(id);
+  return out.slice(0, N);
 }
 /* all = every entity in the game (their health is written down one by one) */
 function takePage(run, id, all) {
