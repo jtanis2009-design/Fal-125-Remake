@@ -332,9 +332,9 @@ const HEROES = {
     how:'Alive she bites, and her friends heal from it. Dead she heals much better, and nobody can catch her.',
     passive:'While she is dead, everybody heals 5% at the end of every round, and single attacks cannot find her.',
     moves:['emobite', 'butterflies', 'dyingluv'], ult:'deadalive' },
-  void: { type:'Cosmic', name:'Void', id:'0013', role:'Damage', title:'Hollow Weaver', color:'#c9c4ff', hp:128, atk:25, size:.96,
+  void: { type:'Cosmic', name:'Void', id:'0013', role:'Damage', title:'Hollow Weaver', color:'#c9c4ff', hp:142, atk:31, size:.96,
     meter:'Void', max:5,
-    how:'One of the strongest entities there are. She holds back all the time. And then, for one moment, she does not.',
+    how:'The strongest entity there is. She holds back all the time. And then, for one moment, she does not.',
     passive:'25 of 100 attacks on her fall into her and are gone. Each Void makes her hit 7% harder.',
     moves:['hollowtouch', 'gravwell', 'erase'], ult:'letgo' }
 };

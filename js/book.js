@@ -52,7 +52,7 @@ const STORY = {
   doghunter:'Round, spiky, and with very big eyes. He knows where every hound is, and he will not tell you how. Eleven of them once sat still for him, with their ears flat. He had only asked them to wait. Do not run near him. Walk.',
   nanenane:'A child with hair so long that nobody has seen her face for years. She can see sound. A quiet room is an empty room to her, so the guards were asked to hum. When she breathes together with somebody who is hurt, it stops hurting.',
   izumi:'She is dead for a part of every day. It is not a problem for her. It is a problem for the paperwork. She heals better when she is dead, and she asked everybody not to think too much about that. She always comes back, usually hungry.',
-  void:'She worked for Fal-125, and she wanted to help Fuja. His hunger saw her first. He spat her out again, but a piece of the black hole stayed in her. She does not hate him for it. She may be the strongest one of all, and she is more afraid of herself than of anybody else. So she keeps everybody away: whoever comes too close to her is gone.',
+  void:'She worked for Fal-125, and she wanted to help Fuja. His hunger saw her first. He spat her out again, but a piece of the black hole stayed in her. She does not hate him for it. Nobody in Fal-125 is stronger than her, nobody at all, and she is more afraid of herself than of anybody else. So she keeps everybody away: whoever comes too close to her is gone.',
   nobody:'Somebody stood here. You can still see where. There is no name on the file, and there is no file.',
   v_guard:'He guarded a door. The door is gone. Nobody has told him.',
   v_hound:'It had an owner, and a name, and a favourite stone. It still has the stone.',

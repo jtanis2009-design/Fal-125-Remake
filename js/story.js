@@ -1175,7 +1175,7 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     ["fuja", "No. It has been in ME. Since the day that I got this stomach. This is what it looks like from the outside."],
     "Far down in the nothing, somebody is sitting. She has long hair, and it does not move. She does not look up.",
     ["fuja", "...Oh no. Not her.{dark}"] ] },
-  /* ================= WORLD 10: THE VOID. The last boss is Void (the author). Canon: she worked with Fuja and Radiant and tried to help Fuja. His instincts tried to swallow her, he spat her out, and she had already turned. She does not hate him. NOBODY FORGOT HER: she wants everybody to stay away, because of the monster that she has turned into. She may be one of the strongest entities of the whole universe. Everything else here is by Claude. ================= */
+  /* ================= WORLD 10: THE VOID. The last boss is Void (the author). Canon: she worked with Fuja and Radiant and tried to help Fuja. His instincts tried to swallow her, he spat her out, and she had already turned. She does not hate him. NOBODY FORGOT HER: she wants everybody to stay away, because of the monster that she has turned into. Besides God and Satan, nobody in the universe is stronger than her. Everything else here is by Claude. ================= */
   { scene:"The Edge", chapter:"World 10: The Void", bg:"vcell", cast:["fuja", "radiant", "eyianix", "bearer"], lines:[
     "You climb down, and then there is no down any more.",
     "There is a corridor. You know it. It is the first one, with the cells and the yellow line. But there is no yellow. There is no red, either. When you look at your own hands, they are grey.",
@@ -1280,7 +1280,7 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     ["voidgirl", "I WANT to be alone! That is the only thing that I can still do for you! GO AWAY!{flash}"],
     "Behind her, the ring of light begins to turn faster. The floor runs towards her, like water.",
     ["voidgirl", "...Please. I am holding back as much as I can.{shake}"] ] },
-  { fight:['voidgirl'], floor:55, boss:1, tips:["She may be the strongest one there is, and she is still holding back. Press HOLD ON in every round."] },
+  { fight:['voidgirl'], floor:55, boss:1, tips:["Nobody here is stronger than her, and she is still holding back. Press HOLD ON in every round."] },
   { scene:"Three seconds", calm:1, bg:"vhole", cast:["voidgirl", "fuja", "radiant", "bearer"], lines:[
     "The ring stops turning. It gets very quiet. All of you are still there. She counts you. Then she counts you again.",
     ["voidgirl", "Nobody is gone. ...I let go of everything, and nobody is GONE."],
