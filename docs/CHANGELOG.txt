@@ -1,6 +1,21 @@
 FAL-125 REMAKE: WHAT CHANGED
 The newest version is at the top.
 
+VERSION R24 (THE TAPE)
+- STRETCHED PICTURES, fixed. Wide sprites were squeezed on the cards, on the team page and in the walking bar, some of them to half their width. And 71 attack and knocked-out pictures were bigger or smaller than the normal picture: now the body stays as big as it was.
+- WORLD 8 IS A HORROR TAPE AGAIN, like in your first game, but with a lot more. Everything is black and white, only your own team still has a colour. The rooms are places from the older worlds, the wrong way round, sometimes upside down. On the last floor the tape cannot hold a room any more.
+- FAL-125 ADVISORIES: warnings that fill the whole screen, at the start of a floor, in between, and before a boss.
+- THE COPIES warp, come closer, and talk: they say the friendly lines of your own entities, wrong.
+- IT FOLLOWS YOU while you walk. It only comes closer when you do not look at it.
+- SOMEBODY KNOCKS before every boss, with the voice of somebody in your team. Look at your team, count them, and then decide if you open the door.
+- When a copy takes one of yours down, the tape shows you who did it.
+- WORLD 9 IS HORROR FROM THE FIRST STEP. You see it through the camera of the people who went looking for the lost hikers: dark, with night vision in the deep parts, and the battery goes down. People stand between the trees, and every time you look there is one more. Missing posters with your own team on them. The Taken talk. The story was written again, much darker.
+- A VOICE IN THE FOREST before every boss of World 9. Is that still a person? If you are right, you save somebody, and that helps against the Mother.
+- New sounds, and the music down there gets slower and out of tune.
+- "Scary effects: Less" in the settings switches off the faces, the follower and the figures.
+
+MADE UP BY CLAUDE IN R24: all warnings, voices and new story lines (js/tape.js and js/story.js). Nothing is taken from The Mandela Catalogue, only the feeling.
+
 VERSION R23 (TEN FRIENDS)
 - TEN NEW ENTITIES, 65 now. Their roles, types and moves were chosen new, so that each one fits best and plays differently.
 - TANKS: IRIS (eats pieces of the enemies and wears them as armor), REFLUX (drinks from everybody, and stops the time), SKATEBORED (gets harder whenever a friend is hit).

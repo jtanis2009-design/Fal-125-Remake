@@ -15,9 +15,9 @@ const Walk = (() => {
   }
   function go(to, from) { const r = M.rooms[to], d = r.doors.find(q => q.to === from), px = !d ? .12 : d.side === 'L' ? .1 : d.side === 'R' ? .9 : d.x; Sound.play('page'); if (!calm && !quick()) $('#walk').animate([{ opacity:0 }, { opacity:1 }], { duration:260 }); show_(to, px); }
   function show_(k, px) {
-    id = k; room = M.rooms[k]; x = px; goal = want = null; dir = px > .5 ? -1 : 1; P().room = k; const fresh = !P().seen.includes(k); if (fresh) P().seen.push(k); Rooms.on(null, room.bg); $('#walk').dataset.w = worldOf(S.step); glitchy(); build(); save(); mini(); live = true; frame(0, 1); el('#rname').textContent = room.n;
+    id = k; room = M.rooms[k]; x = px; goal = want = null; dir = px > .5 ? -1 : 1; P().room = k; const fresh = !P().seen.includes(k); if (fresh) P().seen.push(k); Rooms.on(null, Tape.bg(P().f, k, room.bg)); $('#walk').dataset.w = worldOf(S.step); glitchy(); build(); save(); mini(); live = true; frame(0, 1); el('#rname').textContent = room.n;
     if (room.secret && fresh) { S.secrets = [...new Set([...(S.secrets || []), P().f])]; save(); }
-    talkNo++; if (k === 'b' && fixedOne() && SERP_WALK[P().f] && !P().said.includes('serp') && (!room.foe || done(k))) { P().said.push('serp'); save(); talk([['serpentine', SERP_WALK[P().f]], ...(room.say || []).filter(l => souls().includes(l[0]))], talkNo); P().said.push(k); return; } if (room.say && !P().said.includes(k) && (!room.foe || done(k))) P().said.push(k), talk(room.say.filter(l => souls().includes(l[0])), talkNo);
+    if (fresh) k === M.start ? Tape.floor(P().f) : Tape.room(k); talkNo++; if (k === 'b' && fixedOne() && SERP_WALK[P().f] && !P().said.includes('serp') && (!room.foe || done(k))) { P().said.push('serp'); save(); talk([['serpentine', SERP_WALK[P().f]], ...(room.say || []).filter(l => souls().includes(l[0]))], talkNo); P().said.push(k); return; } if (room.say && !P().said.includes(k) && (!room.foe || done(k))) P().said.push(k), talk(room.say.filter(l => souls().includes(l[0])), talkNo);
   }
   /* everything in the room you can use: x, what the button says, what it does */
   function build() {
@@ -29,7 +29,7 @@ const Walk = (() => {
       const o = { x:d.side === 'L' ? .03 : d.side === 'R' ? .97 : d.x, d, kind:'door', shut, boss, fresh:!boss && !P().seen.includes(d.to) };
       if (hid) { o.kind = 'crack'; o.x = d.side === 'D' ? d.x : .9; o.fresh = true; o.label = 'Look at the wall'; o.run = () => { P().open.push(key); Sound.play('broke'); hint('The wall moves. A hidden room!'); rebuild(); save(); }; add(o, `<img src="${Things('crack')}" alt="A crack in the wall">`, 'crack', 40, 2); continue; }
       o.label = shut ? 'Locked' : boss ? 'Go to the boss' : d.side === 'D' ? 'Go in' : 'Go on';
-      o.run = () => { if (shut) { Sound.play('miss'); return hint(`Locked. You have ${P().keys} of ${d.need}: ${M.key}. Look around in the other rooms.`); } if (boss) { S.step = floorSteps(P().f).boss - 1; P().x = x; live = false; save(); return play(); } go(d.to, id); };
+      o.run = () => { if (shut) { Sound.play('miss'); return hint(`Locked. You have ${P().keys} of ${d.need}: ${M.key}. Look around in the other rooms.`); } if (boss) return Tape.door(() => { S.step = floorSteps(P().f).boss - 1; P().x = x; live = false; save(); play(); }); go(d.to, id); };
       add(o, `<span class="lbl">${d.side === 'L' ? '&#9664; ' : ''}${shut ? `Locked ${P().keys}/${d.need}` : name}${d.side === 'R' ? ' &#9654;' : ''}</span>${d.side === 'D' ? '<i></i>' : ''}`, `door ${d.side}${shut ? ' shut' : ''}${boss ? ' boss' : ''}`, d.side === 'D' ? 30.5 : 34, 3);
     }
     (room.things || []).forEach((t, i) => {
@@ -85,7 +85,7 @@ const Walk = (() => {
       if (i && (cur < .02 || cur > .98)) cur = Math.max(.02, Math.min(.98, cur)); e.classList.toggle('go', !!mv || Math.abs(cur - (e._x ?? cur)) > .0008); e._x = ahead = cur; e.style.left = cur * 100 + '%'; e.firstChild.style.scale = `${dir < 0 ? -1 : 1} 1`;
     });
     w.querySelectorAll('.talk').forEach(b => { const e = speaker(b.dataset.k); if (!e) b.remove(); else { const half = Math.min(150, g.w / 2 - 16), px = Math.max(-cam + half + 10, Math.min(-cam + g.w - half - 10, e._x * g.W)); b.style.left = px + 'px'; } });
-    const n = nearest(), a = el('#act'); a.className = n && !busyNow ? 'on' : ''; if (n) a.textContent = n.label; items.forEach(o => o.el.classList.toggle('near', o === n)); act = n;
+    if (!still) Tape.follow(x, dir, mv, dt); const n = nearest(), a = el('#act'); a.className = n && !busyNow ? 'on' : ''; if (n) a.textContent = n.label; items.forEach(o => o.el.classList.toggle('near', o === n)); act = n;
   }
   let act = null;
   function start() {

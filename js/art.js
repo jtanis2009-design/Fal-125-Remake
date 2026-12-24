@@ -479,7 +479,7 @@ const Rooms = (() => {
     requestAnimationFrame(draw); if (!run.cv || ms - run.last < 66 || document.hidden) return; run.last = ms;
     const c = run.cv.getContext('2d');
     if (!cache[run.name]) { const k = document.createElement('canvas'); k.width = W; k.height = H; ctx = k.getContext('2d'); paint[run.name](); cache[run.name] = k; }
-    ctx = c; c.drawImage(cache[run.name], 0, 0); live[run.name](run.still ? 1 : ms / 1000); if (run.dread || run.look) horror(run.still ? 4 : ms / 1000, run.dread || 0);
+    ctx = c; c.drawImage(cache[run.name], 0, 0); live[run.name](run.still ? 1 : ms / 1000); if (run.ext) run.ext(c, run.still ? 13 : ms / 1000, W, H, G); if (run.dread || run.look) horror(run.still ? 4 : ms / 1000, run.dread || 0);
   }
   /* one painted mushroom: foot at x, y, R = how wide the hat is. Bent stem, gills, light from the left, spots. */
   function cap9(x, y, R, c, dot = '#f2dcc0') {

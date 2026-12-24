@@ -24,3 +24,18 @@ for k in keys:
             a = max(j for j in range(i) if ramp[j]); b = min(j for j in range(i + 1, N) if ramp[j]); t = (i - a) / (b - a); ramp[i] = tuple(ramp[a][j] * (1 - t) + ramp[b][j] * t for j in range(3))
     out[k] = [[round(c[j] / 255, 2) for c in ramp] for j in range(3)]
 open(os.path.join(ROOT, 'js', 'palettes.js'), 'w').write('/* made by tools/make_palettes.py: from dark to light, [red, green, blue] */\nconst PALETTE = {\n' + ',\n'.join(f"  {k}:{str(v).replace(' ', '')}" for k, v in out.items()) + '\n};\n')
+
+"""POSE_FIT: attack and knocked-out pictures were drawn in other sizes than the normal one. This makes the body as big as it was."""
+import math
+def body(f):
+    im = Image.open(f).convert('RGBA'); a = im.getchannel('A').histogram(); return sum(a[90:]) / im.height ** 2
+fit = {}
+for k in keys:
+    base = body(os.path.join(ROOT, 'img', k + '.webp'))
+    for q in ('_atk', '_ko'):
+        f = os.path.join(ROOT, 'img', k + q + '.webp')
+        if os.path.exists(f):
+            v = min(1.22, max(.68, math.sqrt(base / body(f))))
+            if abs(v - 1) > .05: fit[k + q] = round(v, 2)
+with open(os.path.join(ROOT, 'js', 'palettes.js'), 'a') as o: o.write('const POSE_FIT = ' + repr(fit).replace("'", '"') + ';\n')
+print(len(fit), 'poses get another size')
