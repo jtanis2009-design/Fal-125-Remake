@@ -11,23 +11,23 @@ class Battle {
     this.view = view || (() => {}); this.rnd = rng || Math.random; this.run = run; this.floor = floor; this.round = 0; this.over = null; this.uid = 0;
     this.heroes = party.map(k => {
       const h = HEROES[k], max = Battle.maxHp(k, run);
-      return { side:'hero', key:k, id:k, name:h.name, max, hp:Math.max(1, Math.min(max, run.hp[k] ?? max)), atk:h.atk, meter:0, cd:{}, s:{}, acted:false, up:true, regrow:['eyianix', 'toon'].some(x => k === x || h.souls?.includes(x)), souls:h.souls, m:h.souls && Object.fromEntries(h.souls.map(x => [x, 0])) };
+      return { side:'hero', key:k, id:k, name:h.name, max, hp:Math.max(1, Math.min(max, run.hp[k] ?? max)), atk:h.atk, meter:0, cd:{}, s:{}, acted:false, up:true, regrow:['eyianix', 'toon', 'mothermushroom'].some(x => k === x || h.souls?.includes(x)), souls:h.souls, m:h.souls && Object.fromEntries(h.souls.map(x => [x, 0])) };
     });
     this.perk = run.perk || {}; this.soulBox = {}; this.pairs = run.bonds || []; this.paired = false; this.together = run.build === 'friends' ? 2 : 1; this.build = run.build || ''; this.paint = 0; this.met = [...foes];
     const b = this.hero('bearer'); if (b && this.has('b1')) b.meter = 4;
     const r = this.hero('radiant'); if (r) r.meter = 20;
     const sn = this.hero('snavo'); if (sn) sn.meter = 4; if (this.has('n3') && this.hero('sna')) for (const h of this.heroes) h.s.armor = 15; this.spare = this.has('t8');
     for (const [k, n] of [['caspic', this.has('c1') ? 5 : 2], ['stitchheart', this.has('h2') ? 3 : 0], ['chaser', this.has('k1') ? 2 : 0], ['tulu', this.has('u1') ? 1 : 0]]) if (this.hero(k)) this.hero(k).meter = n;
-    if (floor >= ECHO) setAlts([...party.flatMap(k => HEROES[k].souls || [k]), ...(run.friends || ORDER)], floor);   /* World 8: the copies are made after your own team */
+    if (floor >= ECHO && floor < HIVE) setAlts([...party.flatMap(k => HEROES[k].souls || [k]), ...(run.friends || ORDER)], floor);   /* World 8: the copies are made after your own team */
     this.foes = foes.map(k => this.makeFoe(k));
     if (sn && this.has('s3')) for (let i = 0; i < 2; i++) this.latch(this.foes[i % this.foes.length]);
-    this.breach = Math.min(100, (run.breach || 0) + (this.has('t7') ? 25 : 0)); if (run.full || this.perk.battery) this.breach = 100; this.first = true; this.bit = new Set(); this.best = 0; if (this.hero('claire') && this.has('cl1')) this.hero('claire').meter = 3; if (this.hero('cloak') && this.has('ck1')) for (const f of this.foes) f.s.prime = 2; for (const [k, n] of [['gutter', this.has('gt1') ? 3 : 1], ['marrowline', this.has('ml1') ? 3 : 1], ['glitch', this.has('gl2') ? 3 : 0], ['serpentine', this.has('sp1') ? 3 : 1], ['eyeofsin', this.has('eo1') ? 3 : 0], ['xainbow', this.has('xa1') ? 3 : 0], ['rainbowripper', this.has('rr1') ? 5 : 2], ['envival', this.has('ev1') ? 2 : 0], ['smileywires', this.has('sw1') ? 3 : 0], ['seam', this.has('se1') ? 2 : 0]]) if (this.hero(k)) this.hero(k).meter = n;
+    this.breach = Math.min(100, (run.breach || 0) + (this.has('t7') ? 25 : 0)); if (run.full || this.perk.battery) this.breach = 100; this.first = true; this.bit = new Set(); this.best = 0; if (this.hero('claire') && this.has('cl1')) this.hero('claire').meter = 3; if (this.hero('cloak') && this.has('ck1')) for (const f of this.foes) f.s.prime = 2; for (const [k, n] of [['gutter', this.has('gt1') ? 3 : 1], ['marrowline', this.has('ml1') ? 3 : 1], ['glitch', this.has('gl2') ? 3 : 0], ['serpentine', this.has('sp1') ? 3 : 1], ['eyeofsin', this.has('eo1') ? 3 : 0], ['xainbow', this.has('xa1') ? 3 : 0], ['rainbowripper', this.has('rr1') ? 5 : 2], ['envival', this.has('ev1') ? 2 : 0], ['smileywires', this.has('sw1') ? 3 : 0], ['seam', this.has('se1') ? 2 : 0], ['mothermushroom', this.has('mm1') ? 2 : 0], ['mushroom', this.has('mu1') ? 3 : 0]]) if (this.hero(k)) this.hero(k).meter = n;
     if (this.hero('dollion') && this.has('dl1')) for (const f of this.foes) f.s.doll = 1;
     this.saved = 0; this.order = this.floor >= ORDERS && this.floor < SMILE ? run.order && DIRECTIVES[run.order] ? run.order : this.pick(Object.keys(DIRECTIVES)) : '';
     if (this.has('g1')) for (const f of this.foes) f.s.sin = 2;
     if (this.hero('clownx2') && this.has('cw2')) this.hero('clownx2').s.double = 3; if (this.hero('ghost') && this.has('gh1')) [...this.heroes].sort((a, b) => a.hp - b.hp)[0].s.saved = 1;
     /* World 8: in most fights somebody in your team is swapped for a copy, in round 2 or 3 */
-    this.fakeAt = this.floor >= ECHO && this.heroes.length > 1 && (run.sureFake || this.rnd() < .7) ? 2 + (this.rnd() < .4) : 0; this.asked = 0;
+    this.fakeAt = this.floor >= ECHO && this.floor < HIVE && this.heroes.length > 1 && (run.sureFake || this.rnd() < .7) ? 2 + (this.rnd() < .4) : 0; this.asked = 0; this.cutAt = 0; this.saves = 0; if (this.hero('tomb') && this.has('to1')) for (const f of this.foes) f.s.soak = 2;
     this.up = 1; const vest = 12 * this.lv('t:vest'); if (vest) for (const h of this.heroes) h.s.armor = (h.s.armor || 0) + vest; if (this.has('g:flash')) for (const f of this.foes) f.s.mark = 1; if (this.has('g:stash')) for (const h of this.heroes) h.hp = Math.min(h.max, Math.round(h.hp + h.max * .25)); this.types = new Set(party.flatMap(k => typesOf(k))).size;
     if (this.build === 'wall') for (const h of this.heroes) h.s.armor = (h.s.armor || 0) + 18; if (this.build === 'classic') this.breach = Math.min(100, this.breach + 25);
   }
@@ -61,11 +61,11 @@ class Battle {
   latch(t) { const h = this.hero('snavo'); if (h && h.meter > 0 && t && t.up) { h.meter--; t.s.snake = (t.s.snake || 0) + 1; return true; } }
   unlatch(f) { const h = this.hero('snavo'); if (h && f.s.snake) h.meter = Math.min(4, h.meter + f.s.snake); delete f.s.snake; }
   /* how hard an enemy move hits, before luck. The paper above its head uses this too. */
-  power(f, m) { return f.atk * (m.hit || 0) * DIFF[this.run.diff || 'normal'].dmg * Math.max(.6, 1 - .1 * (this.run.help || 0)) * (this.anger || 1) * (f.s.rage ? 1.35 : 1) * (this.flood && m.fx === 'zap' ? 1.4 : 1) * (f.s.grip ? .5 : 1) * (f.s.blur ? .5 : 1) * (f.s.smile ? 1.3 : 1) * (f.s.fore ? .65 : 1) * (f.s.hacked ? this.has('sw2') ? .55 : .7 : 1) * (this.perk.curse ? 1.2 : 1) * (this.order === 'line' ? 1.3 : this.order === 'power' ? 1.15 : 1); }
+  power(f, m) { return f.atk * (m.hit || 0) * DIFF[this.run.diff || 'normal'].dmg * Math.max(.6, 1 - .1 * (this.run.help || 0)) * (this.anger || 1) * (f.s.rage ? 1.35 : 1) * (this.flood && m.fx === 'zap' ? 1.4 : 1) * (f.s.grip ? .5 : 1) * (f.s.blur ? .5 : 1) * (f.s.smile ? 1.3 : 1) * (f.s.fore ? .65 : 1) * (f.s.oily === this.round ? .85 : 1) * (f.s.hacked ? this.has('sw2') ? .55 : .7 : 1) * (this.perk.curse ? 1.2 : 1) * (this.order === 'line' ? 1.3 : this.order === 'power' ? 1.15 : 1); }
   /* what makes an entity hit harder right now */
   /* the general bonuses are ADDED to each other (not multiplied), so a lot of pages stays fair */
   sum(h) { return .04 * (this.run.pow || 0) + (h.hp < h.max / 2 ? .14 * this.lv('t:grudge') : 0) + (this.round === 1 ? .25 * this.lv('t:ambush') : 0) + (this.has('g:parade') ? .06 * this.types : 0) + (this.has('g:stand') ? .35 * this.heroes.filter(x => !x.up).length : 0) + (h.souls ? .1 * this.lv('t:glue') : 0); }
-  might(h) { return (1 + this.sum(h)) * (h.s.lit ? 1.3 : 1) * (this.perk.curse ? 1.4 : 1) * (this.order === 'line' || this.order === 'form' ? 1.3 : 1) * (this.is(h, 'vor') ? 1 + .07 * this.hero('vor').meter : 1) * (this.is(h, 'redwalker') ? 1 + .25 * this.hero('redwalker').meter : 1) * (h.s.push ? 1.6 : 1) * (this.is(h, 'limit') ? 1 + .06 * this.hero('limit').meter : 1) * (h.s.mask ? 1.5 : 1) * (this.is(h, 'gloom') && this.calm() ? 1.15 : 1) * (this.is(h, 'ronin') ? 1 + .05 * this.hero('ronin').meter : 1) * (h.s.wheel ? 1.4 : 1) * (this.is(h, 'eyeofsin') ? 1 + .04 * this.hero('eyeofsin').meter : 1) * (this.is(h, 'envival') ? 1 + .06 * this.hero('envival').meter : 1) * (this.build === 'storm' ? 1.15 : 1); }
+  might(h) { return (1 + this.sum(h)) * (h.s.lit ? 1.3 : 1) * (this.perk.curse ? 1.4 : 1) * (this.order === 'line' || this.order === 'form' ? 1.3 : 1) * (this.is(h, 'vor') ? 1 + .07 * this.hero('vor').meter : 1) * (this.is(h, 'redwalker') ? 1 + .25 * this.hero('redwalker').meter : 1) * (h.s.push ? 1.6 : 1) * (this.is(h, 'limit') ? 1 + .06 * this.hero('limit').meter : 1) * (h.s.mask ? 1.5 : 1) * (this.is(h, 'gloom') && this.calm() ? 1.15 : 1) * (this.is(h, 'ronin') ? 1 + .05 * this.hero('ronin').meter : 1) * (h.s.wheel ? 1.4 : 1) * (this.is(h, 'eyeofsin') ? 1 + .04 * this.hero('eyeofsin').meter : 1) * (this.is(h, 'nukasaurus') ? 1 + .05 * this.hero('nukasaurus').meter : 1) * (this.is(h, 'envival') ? 1 + .06 * this.hero('envival').meter : 1) * (this.build === 'storm' ? 1.15 : 1); }
   /* who an enemy can choose: nobody sees Flick */
   inSight() { const l = this.aliveH(), v = l.filter(h => !this.is(h, 'flick') || h.s.dare); return v.length ? v : l; }
   calm() { return this.has('gm1') || ['ano', 'lycion'].some(k => this.hero(k)?.up); }
@@ -88,7 +88,9 @@ class Battle {
     for (const f of this.aliveF()) { delete f.s.smile; delete f.s.grip; delete f.s.taken; delete f.s.forgot; delete f.s.guard; delete f.s.mirror; if (f.s.wall) { delete f.s.wall; f.s.guard = 1; } this.plan(f); }
     const dv = this.hero('devic'); if (dv && dv.up && dv.meter) await this.armor(dv, 3 * dv.meter); const cw = this.hero('clownx2'); if (cw) cw.dodged = 0;
     if (this.fakeAt && this.round >= this.fakeAt) { const l = this.aliveH().filter(h => !h.s.lock); if (l.length > 1) { this.fakeAt = 0; const h = this.pick(l); h.fake = 1; await this.v('imp', { u:h }); } }
+    for (const h of [...this.aliveH()]) if (h.s.shroom >= 3 && this.aliveH().length > 1) await this.called(h);
     if (this.allies) await this.assist();
+    if (!this.over && this.aliveH().length && this.aliveH().every(h => h.acted)) return this.endTurn();
     if (this.over) return;
     if (this.floor >= SMILE && this.floor < SMILE + 5) { const l = this.aliveF(); if (l.length > 1 || this.round % 2 === 0) this.pick(l).s.smile = 1; }
     this.anger = this.round > 9 ? 1 + .1 * (this.round - 9) : 1;
@@ -128,7 +130,7 @@ class Battle {
     return '';
   }
   wild(h) { return h.hp < h.max * (this.has('q2') ? .15 : .35); }
-  targets(k) { const t = MOVES[k].target; return t === 'enemy' ? this.aliveF() : t === 'ally' ? this.aliveH() : []; }
+  targets(k) { const t = MOVES[k].target; if (k === 'cutit') return this.aliveF().filter(f => this.canCut(f)); return t === 'enemy' ? this.aliveF() : t === 'ally' ? this.aliveH() : []; }
 
   /* ---------- entity moves ---------- */
   async act(h, k, t, mate) {
@@ -142,9 +144,10 @@ class Battle {
     await this.v('move', { u:h, k, t, tangled });
     if (t && t.side === 'foe' && k !== 'bond' && this.is(h, 'gloom') && !this.calm() && this.aliveF().length > 1 && this.rnd() < .25) { t = this.pick(this.aliveF().filter(x => x !== t)); await this.v('joke', { u:h, t:'He does not listen!' }); }
     const again = this.has('g:echoes') && this.moved1 !== this.round && k !== 'bond' && k !== 'curse' && !m.ult; this.moved1 = this.round; const b0 = this.boost;
+    this.mine = 1;   /* healing that a move does removes mushrooms */
     if (m.parts) await this.fused(h, m, t); else { this.up = this.better(k); this.boost *= this.up; await this['m_' + k](h, t); }
     if (again && h.up && this.aliveF().length) { this.boost = b0 / 3; this.up = 1 / 3; const to = t && t.up ? t : MOVES[k].target === 'enemy' ? this.aliveF()[0] : MOVES[k].target === 'ally' ? this.hurt() : t; if (m.parts) await this.fused(h, m, to); else if (!m.need) await this['m_' + k](h, to); }
-    this.up = 1;
+    this.up = 1; this.mine = 0;
     for (const x of pushed) if (x === h || k === 'bond') delete x.s.push;
     if (k === 'curse') h.acted = false; else if (h.again && h.up) { h.again = false; h.acted = false; await this.v('again', { u:h }); }
     if (this.run.full) this.breach = 100; this.boost = 1; await this.v('moved', { u:h, k });
@@ -157,11 +160,27 @@ class Battle {
     f = RAW(f); f.fake = 0; const t = this.aliveH().filter(h => RAW(h) !== f).sort((a, b) => a.hp / a.max - b.hp / b.max)[0]; await this.v('betray', { u:f, t }); if (t) { const n = Math.min(t.hp - 1, Math.round(t.max * .26)); if (n > 0) await this.lose(t, n, 'copy'); } await this.v('realone', { u:f });
   }
   /* you point at somebody: "That is not them!" Costs no move, once per round. */
-  canAsk() { return this.floor >= ECHO && !this.over && this.asked !== this.round && this.aliveH().length > 1; }
+  canAsk() { return this.floor >= ECHO && this.floor < HIVE && !this.over && this.asked !== this.round && this.aliveH().length > 1; }
   async accuse(t) {
     t = RAW(t); if (!this.canAsk() || !t.up) return false; this.asked = this.round;
     if (t.fake) { t.fake = 0; this.caught = (this.caught || 0) + 1; await this.v('caught', { u:t }); await this.heal(t, t.max * .2, 1); this.fill(30); for (const f of this.aliveF()) if (f.s.mark == null) f.s.mark = 1; await this.v('sign', { u:this.aliveF()[0], k:'mark' }); return true; }
     this.breach = Math.max(0, this.breach - 15); await this.v('wrong', { u:t }); await this.lose(t, Math.min(t.hp - 1, t.max * .08), 'sad'); return true;
+  }
+  /* ---------- World 9: the hive ---------- */
+  /* cut somebody loose. Only once per round, only below half health, costs 20 Breach. The healthier they are, the better the chance that they live (the author: most die when the link is cut). */
+  canCut(f) { return this.floor >= HIVE && !this.over && this.cutAt !== this.round && this.breach >= 20 && f && f.up && !f.boss && FOES[f.key].taken && f.hp <= f.max / 2; }
+  chance(f) { return Math.min(90, Math.round(25 + f.hp / f.max * 120)); }
+  async cut(f) {
+    if (!this.canCut(f)) return false; this.cutAt = this.round; this.breach -= 20; const live = this.rnd() * 100 < this.chance(f); this.breach = Math.max(0, this.breach);
+    await this.v('cut', { u:f, live }); f.hp = 0; if (live) { this.saves++; this.run.saved = (this.run.saved || 0) + 1; f.up = false; f.s = {}; await this.v('freed', { u:f }); for (const h of this.aliveH()) await this.heal(h, h.max * .06, 1); } else await this.fall(f, 'cut'); await this.checkEnd(); return true;
+  }
+  /* mushrooms on your own team: a small present every round. At 3, the Mother calls. */
+  async grow(t, n = 1) { t = RAW(t); if (!t.up || t.side !== 'hero' || this.is(t, 'mushroom') || this.is(t, 'mothermushroom')) return; t.s.shroom = Math.min(3, (t.s.shroom || 0) + n); await this.v('sign', { u:t, k:'shroom' }); }
+  async called(h) { delete h.s.shroom; h.acted = true; const t = this.aliveH().filter(x => x !== h).sort((a, b) => b.hp / b.max - a.hp / a.max)[0]; await this.v('called', { u:h, t }); if (t) { const n = Math.min(t.hp - 1, Math.round(t.max * .2)); if (n > 0) await this.lose(t, n, 'copy'); } }
+  /* the Mother takes one of your own team as her new shell */
+  async wear(u) {
+    const l = this.aliveH(), h = this.pick(l); this.worn = h; h.up = false; h.s = {}; const d = HEROES[h.souls ? h.souls[0] : h.key], fx = 'claw', m = d.moves.map(q => MOVES[q].n);
+    u.wears = h.key; u.name = 'Mother ' + (h.souls ? h.name : d.short || d.name); u.moves = [{ n:m[0] + ', with too many fingers', hit:1.35, fx }, { n:m[1], hit:.8, who:'two', put:'shroom', fx }, { n:MOVES[d.ult].n.toUpperCase(), charge:.1, hit:1.3, who:'all', fx:'burst' }]; await this.v('wear', { u, h });
   }
   /* the last part of the last fight: everybody you ever met comes to help */
   async assist() { const own = this.heroes.flatMap(h => h.souls || [h.key]), l = (this.run.friends || ORDER).filter(k => !own.includes(k) && HEROES[k] && !HEROES[k].souls); this.came = this.came || []; for (let i = 0; i < 3 && !this.over; i++) { const left = l.filter(k => !this.came.includes(k)), k = this.pick(left.length ? left : l), t = this.aliveF().find(f => f.boss) || this.aliveF()[0]; if (!k || !t) return; this.came.push(k); await this.v('assist', { k, t }); await this.hit({ side:'hero', key:k, id:'pet', name:HEROES[k].name, atk:t.max * .05, s:{}, up:true, hp:1, max:1 }, t, 1, { fx:'slash', flat:1 }); await this.checkEnd(); } if (!this.over) for (const h of this.aliveH()) await this.heal(h, h.max * .05, 1); }
@@ -309,6 +328,41 @@ class Battle {
   async m_machine(h) { const n = h.meter; h.meter = 0; for (const x of this.aliveH()) await this.heal(x, x.max * (.05 + .05 * n), 1); }
   async m_everycolour(h) { for (const x of this.aliveH()) await this.heal(x, x.max * .35, 1); for (const f of this.aliveF()) { await this.hit(h, f, 1.2, { fx:'burst', quick:1 }); await this.put(f, 'blur'); } h.meter = 5; }
   /* World 8 */
+  /* World 9 */
+  async thread(t) { if (t.up) { t.s.thread = 1; await this.v('sign', { u:t, k:'thread' }); } }
+  async hiveHit(n) { for (const f of this.aliveF().filter(x => x.s.thread)) { if (!f.up) continue; const o = this.aliveF().filter(x => x !== f), t = o.length ? this.pick(o) : f, b = this.boost; await this.hit({ side:'hero', key:f.key, id:f.id, name:f.name, atk:Math.max(f.atk * .8, 1), s:{}, up:true, hp:1, max:1 }, t, (o.length ? 1.3 : .8) * n, { fx:'spore', flat:1, quick:1 }); await this.hit(this.hero('mothermushroom'), t.up ? t : this.pick(this.aliveF()), .75 * n, { fx:'spore', quick:1 }); this.boost = b; } }
+  async m_mclaw(h, t) { await this.hit(h, t, 1.05, { fx:'claw' }); await this.thread(t); this.gain(h, 1); }
+  async m_capwall(h) { h.s.dare = 1; RAW(h).cover = this.round; await this.v('sign', { u:h, k:'dare' }); await this.heal(h, h.max * (.08 + .03 * h.meter)); }
+  async m_hivemind(h) { if (!this.aliveF().some(f => f.s.thread)) await this.thread(this.pick(this.aliveF())); await this.hiveHit(1); }
+  async m_onemind(h) { for (const f of this.aliveF()) f.s.thread = 1; await this.v('refresh', {}); await this.hiveHit(1.1); if (this.aliveF().length) await this.hiveHit(1.1); for (const f of this.aliveF()) if (!f.boss) await this.stun(f); this.gain(h, 5); }
+  async m_riposte(h, t) { const n = h.meter; h.meter = 0; await this.hit(h, t, .9 + .32 * n, { fx:'claw' }); }
+  async m_parry(h) { h.s.dare = 1; h.s.parry = 2; await this.v('sign', { u:h, k:'parry' }); }
+  async m_coverparry(h, t) { t.s.parry = (t.s.parry || 0) + 1; await this.v('sign', { u:t, k:'parry' }); }
+  async m_giveback(h) { const n = h.meter; h.meter = 0; for (const f of this.aliveF()) await this.hit(h, f, 1.5 + .25 * n, { fx:'claw', quick:1 }); h.s.parry = 5; h.s.dare = 1; }
+  fresh(t) { return t.bitten === this.round ? 1 : this.has('su1') ? 1.7 : 1.35; }
+  async sun(h, t, n, o) { const was = t.up; await this.hit(h, t, n * this.fresh(t), o); if (was && !t.up && this.has('su2') && h.sunny !== this.round) { h.sunny = this.round; RAW(h).again = true; } }
+  async m_serrated(h, t) { await this.sun(h, t, 1.08, { fx:'bite' }); }
+  async m_tailwhip(h, t) { const l = this.aliveF(), i = l.indexOf(t), o = l[i + 1] || l[i - 1]; await this.sun(h, t, .9, { fx:'claw' }); if (o && o.up) await this.sun(h, o, .75, { fx:'claw', quick:1 }); }
+  async m_sunrise(h, t) { await this.sun(h, t, 1.65, { fx:'blade', cut:1 }); }
+  async m_daybreak(h) { for (const f of this.aliveF()) { f.bitten = 0; await this.sun(h, f, 1.75, { fx:'blade', cut:1, quick:1 }); } }
+  async irr(h, t, n) { if (!t.up) return; t.s.rad = Math.max(t.s.rad || 0, n + (this.has('nu1') ? 2 : 0)); this.gain(h, 1); await this.v('sign', { u:t, k:'rad' }); }
+  async m_toxicmaw(h, t) { await this.hit(h, t, .95, { fx:'rad' }); await this.irr(h, t, 3); }
+  async m_nuke(h, t) { const l = this.aliveF(), i = l.indexOf(t), o = l[i + 1] || l[i - 1]; await this.hit(h, t, 1.15, { fx:'rad' }); await this.irr(h, t, 3); if (o && o.up) { await this.hit(h, o, .7, { fx:'rad', quick:1 }); await this.irr(h, o, 3); } }
+  async m_nukefield(h) { h.meter = Math.max(0, h.meter - 3); for (const f of this.aliveF()) if (f.s.rad) { const n = f.s.rad; delete f.s.rad; await this.hit(h, f, (.55 + .3 * Math.min(5, n)) * (this.has('nu2') ? 1.35 : 1), { fx:'burst', quick:1 }); } }
+  async m_domain(h) { for (const f of this.aliveF()) await this.irr(h, f, 3); for (const f of this.aliveF()) await this.hit(h, f, 2.1, { fx:'burst', quick:1 }); }
+  async wet(t, n) { if (t.up) { t.s.soak = Math.min(5, (t.s.soak || 0) + n); await this.v('sign', { u:t, k:'soak' }); } }
+  async m_splash(h, t) { await this.hit(h, t, .95, { fx:'claw' }); await this.wet(t, 2); }
+  async m_pool(h) { for (const f of this.aliveF()) { await this.wet(f, 1); f.s.oily = this.round; await this.hit(h, f, .22, { fx:'spore', quick:1 }); } }
+  async m_lightit(h) { for (const f of this.aliveF()) if (f.s.soak) { const n = f.s.soak; f.s.soak = this.has('to2') ? 2 : 0; if (!f.s.soak) delete f.s.soak; await this.hit(h, f, .3 + .36 * n, { fx:'burst', quick:1 }); } else await this.hit(h, f, .25, { fx:'burst', quick:1 }); }
+  async m_allburns(h) { for (const f of this.aliveF()) await this.hit(h, f, 2.15, { fx:'burst', quick:1 }); }
+  async m_cough(h, t) { await this.hit(h, t, .95, { fx:'spore' }); if (t.up) t.s.spore = 3; this.gain(h, 1); await this.v('refresh', {}); }
+  async m_capbloom(h, t) { await this.heal(t, t.max * (.17 + .03 * h.meter)); this.gain(h, 1); }
+  async m_fruiting(h) { const n = h.meter; h.meter = 0; for (const x of this.aliveH()) await this.heal(x, x.max * (.06 + .03 * n), 1); for (const f of this.aliveF()) f.s.spore = 3; await this.v('refresh', {}); }
+  async m_takeover9(h) { for (const x of this.aliveH()) await this.heal(x, x.max * .35, 1); for (const f of this.aliveF()) { await this.hit(h, f, 1.4, { fx:'spore', quick:1 }); if (f.up) f.s.spore = 4; } this.gain(h, 3); }
+  async m_mothrake(h, t) { const n = await this.hit(h, t, 1, { fx:'claw' }), x = this.hurt(); if (x) await this.heal(x, Math.min(x.max * .16, n * .6)); }
+  async m_lullaby(h, t) { await this.heal(t, t.max * .24); await this.put(t, 'brace'); if (this.has('sl2')) for (const s of ['rad', 'spore', 'tangle', 'mark', 'lock', 'comfy', 'blur']) delete t.s[s]; }
+  async m_sleeppowder(h, t) { if (this.has('sl1')) { RAW(h).cd.sleeppowder = 2; if (t.up) await this.put(t, 'mark'); } await this.stun(t); }
+  async m_deepsleep(h) { for (const f of this.aliveF()) await this.stun(f); for (const x of this.aliveH()) await this.heal(x, x.max * .28, 1); }
   part(n = 1) { const e = this.hero('envival'); if (!e || !e.up) return; this.gain(e, n); return this.heal(e, e.max * (this.has('ev2') ? .18 : .1), 1); }
   async m_bclaws(h, t) { const low = t.hp < t.max / 2; await this.hit(h, t, 1.05, { fx:'claw' }); if (low) await this.part(); }
   async m_wmantle(h) { h.s.dare = 1; RAW(h).cover = this.round; await this.v('sign', { u:h, k:'dare' }); for (const x of this.aliveH()) if (RAW(x) !== RAW(h)) await this.armor(x, 12); }
@@ -335,7 +389,7 @@ class Battle {
   async m_deadair(h, t) { await this.hit(h, t, 1, { fx:'zap' }); if (t.up) await this.put(t, 'blur'); this.gain(h, 1); }
   async m_savefile(h, t) { await this.heal(t, t.max * .14); t.s.saved = 1; await this.v('sign', { u:t, k:'saved' }); this.gain(h, 1); }
   async m_rewind(h, t) { this.gain(h, -2); await this.heal(t, t.max * .1); if (RAW(t) !== RAW(h)) { RAW(t).acted = false; await this.v('again', { u:t }); } }
-  async m_lastsave(h) { for (const x of this.heroes) { if (!x.up) { x.up = true; x.s = {}; x.hp = 1; await this.v('rise', { u:x }); } const n = x.max * .65 - x.hp; if (n > 0) await this.heal(x, n, 1); } this.gain(h, 3); }
+  async m_lastsave(h) { for (const x of this.heroes) { if (x === this.worn) continue; if (!x.up) { x.up = true; x.s = {}; x.hp = 1; await this.v('rise', { u:x }); } const n = x.max * .65 - x.hp; if (n > 0) await this.heal(x, n, 1); } this.gain(h, 3); }
   flock(h) { return 1 + .06 * (this.aliveH().length - 1); }
   async m_mosswhip(h, t) { await this.hit(h, t, .95, { fx:'leaf' }); const x = this.hurt(); if (x) await this.heal(x, x.max * (this.has('bb2') ? .15 : .09) * this.flock(h)); }
   async m_mossin(h, t) { await this.hit(h, t, .7, { fx:'leaf' }); if (t.up) { t.s.mossy = 3; await this.v('sign', { u:t, k:'mossy' }); } }
@@ -479,6 +533,7 @@ class Battle {
       const cas = this.is(t, 'caspic') && this.hero('caspic');
       if (cas && cas.meter > 0) { cas.meter--; await this.v('safe', { u:t, cancel:1 }); if (this.has('c2') && a.up) await this.hit(t, a, .9, { fx:'slash', quick:1, flat:1 }); return 0; }
       if (this.is(t, 'tulu') && o.fx === 'zap') { d *= .5; this.gain(this.hero('tulu'), 1); } if (t.s.thin) d *= .5; if (this.is(t, 'glitch')) d *= 1 - .06 * this.hero('glitch').meter; if (this.is(t, 'vor')) d *= 1 - .05 * this.hero('vor').meter; if (this.is(t, 'limit')) d *= 1 - .05 * this.hero('limit').meter; if (RAW(t).cover === this.round) d *= .75; if (this.is(t, 'xainbow')) d *= 1 - .05 * this.hero('xainbow').meter; if (this.is(t, 'eyeofsin')) d *= 1 - .04 * this.hero('eyeofsin').meter; if (this.is(t, 'envival')) d *= 1 - .05 * this.hero('envival').meter;
+      if ((t.s.parry || this.is(t, 'parda') && this.rnd() < (this.has('pa1') ? .3 : .1)) && !o.veiled) { if (t.s.parry && --t.s.parry <= 0) delete t.s.parry; const pd = this.hero('parda'); this.gain(pd, 1); await this.v('safe', { u:t, par:1 }); if (a.up) await this.lose(a, Math.min(d * .5, (pd ? pd.atk : 16) * 2.2) * (this.has('pa2') ? 1.6 : 1), 'mirror'); return 0; }
       if (t.s.double && !t.dodged && !o.quick) { t.dodged = 1; await this.v('safe', { u:t, dbl:1 }); return 0; }
     }
     const ty = o.echoed ? 1 : o.fx?.startsWith('demon') ? typeHit('bearer', t.key) : typeHit(a.key, t.key); d *= ty > 1 && a.side === 'hero' && this.build === 'kind' ? 1.55 : ty; let lucky = 0;
@@ -486,6 +541,7 @@ class Battle {
     if (this.is(a, 'ano') && a.side === 'hero' && typesOf(t.key).includes('Machine')) d *= 1.6;
     if (t.s.smile && a.side === 'hero') { d *= 1.5; delete t.s.smile; await this.v('unsmile', { u:t }); }
     if (a.side === 'hero' && t.s.hacked && this.is(a, 'smileywires')) d *= 1.25; if (a.side === 'hero' && t.s.sewn && this.aliveF().length < 2) d *= 1.25;
+    if (a.side === 'hero' && t.s.soak) d *= 1 + .05 * t.s.soak;
     const marked = !!t.s.mark; if (marked) { d *= 1.5; if (--t.s.mark <= 0) delete t.s.mark; }
     if (a.side === 'hero') a.woke = true;
     if (t.s.guard && !o.cut) d *= .5; if (t.s.brace) { d *= .5; delete t.s.brace; } if (o.swallow) d *= .5;
@@ -496,6 +552,7 @@ class Battle {
     if (t.side === 'hero') this.fill(3);
     let broke = false;
     if (t.plan && t.plan.need && !t.plan.broken && a.side === 'hero') { t.plan.got += d * (o.cut ? 2 : 1) * (1 + .25 * this.lv('t:whistle')); broke = t.plan.got >= t.plan.need; if (broke) t.plan.broken = true; }
+    if (a.side === 'hero') t.bitten = this.round;
     await this.v('hit', { a, t, d, ty, block, marked, broke, lucky, ...o });
     if (a.side === 'hero' && a.id !== 'pet' && real > 0 && this.lv('t:straw') && a.up && a.max > 1) { const n = Math.min(a.max - a.hp, Math.round(real * .04 * this.lv('t:straw'))); if (n > 0) a.hp += n; }
     if (a.side === 'foe' && real > 0 && a.up && this.lv('t:glass')) await this.lose(a, real * .15 * this.lv('t:glass'), 'mirror');
@@ -528,11 +585,13 @@ class Battle {
   async halfway(u) {
     const h = u.side === 'foe' && FOES[u.key].half; if (!h || u.second || u.hp > u.max / 2) return;
     u.second = true; u.moves = h.moves; u.step = 0; u.plan = { m:{ n:h.wait || 'Losing his temper', wait:1 }, need:0, hold:1 };
-    const sk = u.s.snake; u.s = sk ? { snake:sk } : {}; await this.v('half', { u, say:h.say });
+    const sk = u.s.snake; u.s = sk ? { snake:sk } : {}; if (u.key === 'mother') u.hp = Math.max(1, Math.round(u.hp - u.max * Math.min(24, this.run.saved || 0) / 100));   /* everybody you saved in World 9 pulls at her threads */
+    await this.v('half', { u, say:h.say });
   }
-  async heal(u, n, quick) { u = RAW(u); if (!u.up) return; if (this.half) n *= this.half; if (u.side === 'hero') n *= this.up; if (u.side === 'hero' && this.build === 'hospital') n *= 1.25; if (u.side === 'hero' && this.foes.some(f => f.up && f.key === 'thetongue')) n *= .75; if (this.order === 'form') n *= .5; if (u.side === 'hero') n *= 1 + .06 * (this.run.care || 0); const d = Math.min(Math.round(n), u.max - u.hp); u.hp += Math.max(0, d); await this.v('heal', { u, d:Math.max(0, d), quick }); }
+  async heal(u, n, quick) { u = RAW(u); if (!u.up) return; if (this.half) n *= this.half; if (u.side === 'hero') n *= this.up; if (u.side === 'hero' && this.build === 'hospital') n *= 1.25; if (u.side === 'hero' && this.foes.some(f => f.up && f.key === 'thetongue')) n *= .75; if (this.order === 'form') n *= .5; if (u.side === 'hero') n *= 1 + .06 * (this.run.care || 0); const d = Math.min(Math.round(n), u.max - u.hp); u.hp += Math.max(0, d); if (u.s.shroom && quick !== 'grow' && this.mine) { if (quick) { if (--u.s.shroom <= 0) delete u.s.shroom; } else delete u.s.shroom; } await this.v('heal', { u, d:Math.max(0, d), quick }); }
   async put(u, k, n = 1) {
     u = RAW(u);
+    if (k === 'shroom') return this.grow(u);
     if (!u.up || (k === 'tangle' && u.side === 'hero' && (this.has('t6') || this.is(u, 'tulu')))) return;
     if (k === 'tangle' && this.is(u, 'chaser') && this.hero('chaser').meter) { this.hero('chaser').meter = 0; await this.v('crash', { u }); }
     if (k === 'rad' && this.is(u, 'radiant')) { this.gain(this.hero('radiant'), 15); return this.v('charge', { u }); }
@@ -541,16 +600,16 @@ class Battle {
   async fall(u, how) {
     u = RAW(u);
     if (!u.up) return; u.hp = 0;
-    if (u.regrow) { const tn = this.is(u, 'toon'); u.regrow = false; u.hp = Math.round(u.max * (tn ? this.has('tn2') ? .7 : .3 : .5)); u.s = u.s.mask ? { mask:1 } : {}; return this.v('regrow', { u, toon:tn }); }
+    if (u.regrow) { const tn = this.is(u, 'toon'); u.regrow = false; u.hp = Math.round(u.max * (tn ? this.has('tn2') ? .7 : .3 : this.is(u, 'mothermushroom') && this.has('mm2') ? .8 : .5)); u.s = u.s.mask ? { mask:1 } : {}; return this.v('regrow', { u, toon:tn }); }
     if (u.side === 'hero' && u.s.saved) { u.hp = Math.round(u.max * (this.has('gh2') ? .8 : .45)); u.s = {}; return this.v('regrow', { u, spare:1, saved:1 }); }
-    if (u.side === 'foe' && FOES[u.key].last && !u.last) { const L = FOES[u.key].last; u.last = true; u.hp = Math.round(u.max * L.hp); u.s = {}; u.moves = L.moves; u.step = 0; this.foes = this.foes.filter(x => x.up); this.allies = true; await this.v('notover', { u, say:L.say }); for (const h of this.heroes) { h.fake = 0; if (!h.up) { h.up = true; h.s = {}; h.hp = 1; await this.v('rise', { u:h }); } h.s = h.s.mask ? { mask:1 } : {}; await this.heal(h, h.max * .5, 1); } this.breach = 100; u.plan = { m:{ n:'Is not responding', wait:1 }, need:0, hold:1 }; return this.v('refresh', {}); }
+    if (u.side === 'foe' && FOES[u.key].last && !u.last) { const L = FOES[u.key].last; u.last = true; u.hp = Math.round(u.max * L.hp); u.s = {}; u.moves = L.moves; u.step = 0; this.foes = this.foes.filter(x => x.up); if (!L.wear) this.allies = true; await this.v(L.wear ? 'leaves' : 'notover', { u, say:L.say }); for (const h of this.heroes) { h.fake = 0; if (!h.up) { h.up = true; h.s = {}; h.hp = 1; await this.v('rise', { u:h }); } h.s = h.s.mask ? { mask:1 } : {}; await this.heal(h, h.max * .5, 1); } this.breach = 100; if (L.wear) await this.wear(u); u.plan = { m:{ n:L.wear ? 'Is getting used to it' : 'Is not responding', wait:1 }, need:0, hold:1 }; return this.v('refresh', {}); }
     if (u.side === 'hero' && this.has('g:badge') && !this.badge) { this.badge = 1; u.hp = 1; return this.v('regrow', { u, spare:1 }); }
     if (u.side === 'hero' && this.spare) { this.spare = false; u.hp = Math.round(u.max * .25); u.s = {}; return this.v('regrow', { u, spare:1 }); }
     if (u.side === 'foe') this.unlatch(u); if (this.is(u, 'snavo')) { for (const f of this.foes) this.unlatch(f); } if (this.is(u, 'stitchheart')) for (const x of this.heroes) delete x.s.tie;
     u.up = false; u.s = {}; await this.v('fall', { u, how });
     if (u.side === 'foe' && FOES[u.key].pop && how !== 'eaten' && how !== 'left') { await this.v('burst', { u }); for (const h of this.aliveH()) await this.hit(u, h, FOES[u.key].pop, { fx:'spore', quick:1 }); }
     if (u.side === 'foe' && this.has('g:domino') && how !== 'left') { const n = u.max * .25; for (const f of this.aliveF()) await this.lose(f, Math.min(n, f.boss ? f.max * .06 : n), 'mirror'); }
-    if (u.side === 'foe') { const g = this.hero('gutter'); if (g && g.up) this.gain(g, 1); if (FOES[u.key].alt && this.hero('blackbird')?.up) for (const h of this.aliveH()) await this.heal(h, h.max * .05, 1); const rr = this.hero('rainbowripper'); if (rr && rr.up) this.gain(rr, 1); const b = this.hero('bearer'); if (b && b.up && this.has('b3')) this.gain(b, 2); this.fill(5); }
+    if (u.side === 'foe') { const g = this.hero('gutter'); if (g && g.up) this.gain(g, 1); { const mm = this.hero('mothermushroom'); if (mm && mm.up) this.gain(mm, 1); } if (FOES[u.key].alt && this.hero('blackbird')?.up) for (const h of this.aliveH()) await this.heal(h, h.max * .05, 1); const rr = this.hero('rainbowripper'); if (rr && rr.up) this.gain(rr, 1); const b = this.hero('bearer'); if (b && b.up && this.has('b3')) this.gain(b, 2); this.fill(5); }
     if (u.side === 'hero' || how !== 'left') await this.part();
   }
 
@@ -561,7 +620,7 @@ class Battle {
     for (const f of [...this.foes]) {
       if (this.over) break; if (!f.up) continue;
       const p = f.plan; if (!p) continue; if (!p.hold) f.step++;
-      if (p.broken) { await this.v('stunned', { u:f }); continue; }
+      if (p.broken) { await this.v('stunned', { u:f }); if (this.hero('sleepy')?.up) { const x = this.hurt(); if (x) await this.heal(x, x.max * .1, 1); } continue; }
       await this.foeMove(f, p); await this.checkEnd();
     }
     if (!this.over) await this.endRound();
@@ -604,8 +663,10 @@ class Battle {
     const ch = this.hero('chaser'); if (ch && ch.up && ch.meter) { this.boost = 1; for (let i = 0; i < ch.meter; i++) { const l = this.aliveF(); if (l.length) await this.hit(ch, this.pick(l), .32 * (this.has('k2') ? 1.5 : 1), { fx:'slash', quick:1 }); } await this.checkEnd(); if (this.over) return; }
     const r = this.hero('radiant');
     if (r && r.up && r.meter >= this.leakAt()) { await this.v('leak', { u:r }); for (const f of this.aliveF()) await this.lose(f, r.atk * (r.meter >= 90 ? .65 : .45), 'rad'); }
-    for (const u of [...this.aliveH(), ...this.aliveF()]) for (const k of ['rad', 'spore']) if (u.up && u.s[k]) { await this.lose(u, u.max * (u.boss ? .02 : .06), k); if (u.up && u.s[k] && --u.s[k] <= 0) delete u.s[k]; }
+    for (const u of [...this.aliveH(), ...this.aliveF()]) for (const k of ['rad', 'spore']) if (u.up && u.s[k]) { const mus = k === 'spore' && u.side === 'foe' && this.hero('mushroom'); await this.lose(u, u.max * (u.boss ? .02 : .06), k); if (mus && mus.up) { const x = this.hurt(); if (x) await this.heal(x, x.max * (this.has('mu2') ? .09 : .05), 1); } if (u.up && u.s[k] && --u.s[k] <= 0) delete u.s[k]; }
     for (const h of [...this.aliveH()]) { if (h.fake) { await this.betray(h); } if (h.s.mossed) { await this.heal(h, h.max * .06, 1); if (--h.s.mossed <= 0) delete h.s.mossed; } if (h.s.double && --h.s.double <= 0) delete h.s.double; } for (const f of this.aliveF()) for (const k of ['sewn', 'hacked', 'mossy']) if (f.s[k] && --f.s[k] <= 0) delete f.s[k];
+    if (this.floor >= HIVE) { for (const h of this.aliveH()) if (h.s.shroom) await this.heal(h, h.max * .04 * h.s.shroom, 'grow'); const l = this.aliveH().filter(h => !this.is(h, 'mushroom') && !this.is(h, 'mothermushroom')); if (l.length) await this.grow(this.pick(l)); }
+    const mom = this.hero('mothermushroom'); if (mom && mom.up && mom.meter) await this.heal(mom, mom.max * .02 * mom.meter, 1); const slp = this.hero('sleepy'); if (slp && slp.up) await this.heal(slp, slp.max * .03, 1);
     const mar = this.hero('marrowline'); if (mar && mar.up) this.gain(mar, 1); const ser = this.hero('serpentine'); if (ser && ser.up) this.gain(ser, 1);
     for (const h of this.aliveH()) if (h.s.wheel && --h.s.wheel <= 0) delete h.s.wheel;
     if (this.has('g:leak')) { for (const f of this.aliveF()) await this.lose(f, f.max * (f.boss ? .015 : .04), 'spore'); await this.checkEnd(); if (this.over) return; } if (this.lv('t:soup')) for (const h of this.aliveH()) await this.heal(h, h.max * .02 * this.lv('t:soup'), 1);
@@ -624,7 +685,7 @@ class Battle {
   }
   async checkEnd() {
     if (this.over) return;
-    if (!this.aliveF().length) this.over = 'win'; else if (!this.aliveH().length) this.over = 'lose'; else return;
+    if (!this.aliveF().length) { if (this.worn) { const h = this.worn; this.worn = null; h.up = true; h.hp = Math.round(h.max * .5); await this.v('unworn', { u:h }); } this.over = 'win'; } else if (!this.aliveH().length) this.over = 'lose'; else return;
     this.run.breach = this.breach; if (this.over === 'win') this.run.help = 0; if (this.over === 'win') for (const h of this.heroes) this.run.hp[h.key] = h.hp;
     await this.v('over', { how:this.over });
   }

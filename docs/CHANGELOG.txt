@@ -1,6 +1,26 @@
 FAL-125 REMAKE: WHAT CHANGED
 The newest version is at the top.
 
+VERSION R19 (THE MUSHROOM WORLD)
+- WORLD 9, THE MUSHROOM WORLD: The Hiking Trail, The Ring, The Lost Camp, The Mycelium and The Mother. A real forest outside, first friendly, then beautiful, then not friendly at all. In the notes you find the diary of the researcher, day by day.
+- MUSHROOMS GROW ON YOUR TEAM. Each one heals a bit every round. With three, the Mother calls, and that entity follows her for one round. Healing somebody takes them off.
+- CUT THE THREAD. People who were taken hang on threads. Below half health you can cut them loose for 20 Breach. The number shows the chance that they live: the healthier, the better. Everybody you save pulls at her threads in the last fight.
+- MOTHER MUSHROOM, the boss, in three parts. First the shell. Then what is inside. And then she needs a new shell, and takes one of YOUR team. You have to win your friend back.
+- WHEN YOU BEAT HER, SHE JOINS YOU, as you wished. Her Hivemind makes enemies hit each other.
+- SEVEN NEW ENTITIES, 55 now. Tanks: MOTHER MUSHROOM, PARDA (parries everything and gives it back). Damage: SUNSHINE (the first bite is the worst), NUKASAURUS (fills enemies with radiation and sets it off), TOMB (black gasoline, and then he lights it). Healers: MUSHROOM (feeds your team with spores), SLEEPY (puts enemies to sleep).
+- NEW SPECIAL PAIR from your Relationship Web: Nukasaurus + Sunshine.
+- THE CARRIER, a small enemy, is made from the little creature on your drawing of Mushroom.
+
+MADE UP BY CLAUDE IN R19, NOT CANON YET (change anything)
+- WHY she collects powers: there is something under the roots, every thread that touches it is gone, and she is afraid of it. (Your notes say that this is not decided yet.)
+- That Radiant signed her paper, the duck cup, the nine coffees, the present for Radiant, and all pages of her diary. Her name is never told: it is always black.
+- That the mushroom came from the ice, eleven thousand years old, and that she brought a glass with it to the camp.
+- The real Mother Mushroom is as big as a thumb.
+- That somebody still knocks inside of Mushroom.
+- That the people you cut loose can be saved (your canon: most of them die. A few live, and they remember almost nothing).
+- The four other bosses, how the seven are found, and somebody who sits in the Void at the end (meant as your character Void).
+- The pictures of the enemies are temporary drawings, except for the Carrier.
+
 VERSION R18 (THE CLIMAX)
 - WORLD 8, THE CLIMAX, is here, with five floors from your first game: The Loading Screen, Missing Textures, Out of Bounds, The Debug Room and The Climax. It looks like an old tape. The end of the Cult saga.
 - THE ENEMIES ARE COPIES OF YOUR OWN TEAM, with your own moves, a bit wrong. Their names are a bit wrong, too. Every one of your four gets a turn as a floor boss: a faint copy, a copy, a close copy and a perfect copy.
@@ -258,7 +278,9 @@ MADE UP BY CLAUDE, NOT CANON YET (change anything)
 
 STILL MISSING
 - Attack and knocked-out pictures for Fuja. A real sprite for the Warden.
-- Worlds 9 and 10.
+- World 10.
+- Attack and knocked-out pictures for Mushroom, Sunshine, Nukasaurus and Sleepy.
+- Sprites for World 9: Capling, Puffball, Glowcap, Threadling, Grandfather Cap, The Weaver, The Trail Keeper, The Ring, The Extinct One, The Thousand Hands.
 - Attack and knocked-out pictures for Clown.x2, Smiley.wires and Ghost.
 - Sprites for World 8: T-Pose Husk, Missing Texture, Loading Icon, Dialogue Loop, Null Pointer, Corrupted Save, Invisible Wall, The Loading Bar, The Checkerboard King, The Clipper, The Console.
 - Attack and knocked-out pictures for Eye of Sin.

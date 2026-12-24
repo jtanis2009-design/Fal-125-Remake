@@ -3,7 +3,7 @@
    From floor 1 on, the fights before the boss are not played in a row: you find them by walking through the floor (js/maps.js).
    scene lines:  'Narration'   or   ['Who', 'What they say', face]     tags inside a line: {flash} {shake} {dark}
    cast = who stands on the screen, left to right. fuja_h and radiant_h are the human ones. */
-const NAMES = { amalgam:'The Amalgam', altb1:'Fuja?', altb2:'Bearer?', altb3:'Radiant?', altb4:'Eyianix?', seam:'Seam', ghost:'Ghost', blackbird:'Blackbird', fuja:'Fuja', fuja_h:'Fuja', radiant:'Radiant', radiant_h:'Radiant', eyianix:'Eyianix', bearer:'Bearer', colonel:'The Colonel', intercom:'Intercom', warden:'The Warden',
+const NAMES = { mothermushroom:'Mother Mushroom', stag:'The Trail Keeper', fairyring:'The Ring', specimen:'The Extinct One', rootchoir:'The Thousand Hands', amalgam:'The Amalgam', altb1:'Fuja?', altb2:'Bearer?', altb3:'Radiant?', altb4:'Eyianix?', seam:'Seam', ghost:'Ghost', blackbird:'Blackbird', fuja:'Fuja', fuja_h:'Fuja', radiant:'Radiant', radiant_h:'Radiant', eyianix:'Eyianix', bearer:'Bearer', colonel:'The Colonel', intercom:'Intercom', warden:'The Warden',
   kennel:'Kennel Master', matron:'Mirror Matron', choir:'Static Choir', foreman:'Reactor Foreman', snavo:'Snavo', stranger:'???', sna:'Sna', ratking:'The Rat King', sludgemother:'Sludge Mother', eelqueen:'Voltaic Queen', mothermold:'Mother Mold', drownedking:'The Drowned King', houndmaster:'The Houndmaster', sharded:'The Sharded Man', warden2:'What Wears the Warden', foreman2:'The Last Checkpoint', gatekeeper:'The Gatekeeper', greeter:'The Greeter', cook:'The Cook', nightnurse:'Sister Goodnight', gardener:'The Gardener', thehost:'The Host', neighbor:'Friendly Neighbor', recoverychief:'The Recovery Chief', protozero:'Prototype Zero', announcer:'The Announcer', accountant:'The Accountant', fal125:'FAL-125', serpentine:'Serpentine', deaconhale:'Deacon Hale', marigold:'Sister Marigold', hallwalker:'The Hallwalker', thedreamer:'The Dreamer', shepherd:'The Shepherd', welcomer:'The Welcomer', eldersill:'Elder Sill', hallwaything:'The Hallway Thing', thirdsleeper:'The Third Sleeper', eldermarrow:'Elder Marrow', reflection:'The Reflection', thetongue:'The Tongue', eldercandle:'Elder Candle', theschism:'The Schism', openeye:'The Open Eye', guard:'Guard' };
 
 const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bearer', Fh = 'fuja_h', Rh = 'radiant_h'; return [
@@ -1023,6 +1023,132 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     ["serpentine", "Someone left the first two lines blank."],
     ["radiant", "Not blank. Crossed out. By somebody who was here long before us."],
     "Out of the crack, in the last bit of white light, comes something small and soft. It is a mushroom. It smells like rain. It turns its hat towards you.{dark}" ] },
+
+  /* ================= WORLD 9: THE MUSHROOM WORLD. Canon of the author: the researcher EID_0004, the shell, the hive, most people die when their thread is cut, everybody who is taken loses all memories. ================= */
+  { scene:"The Hiking Trail", bg:"trail", cast:["fuja", "radiant", "eyianix", "bearer"], lines:[
+    "The little mushroom hops through the crack. You go after it, and suddenly there is grass under your feet.",
+    "Trees. Wind. A wooden sign: HIKING TRAIL, 6 KM. STAY ON THE PATH.",
+    ["radiant", "The sky is not painted. I checked. I threw a stone at it."],
+    ["eyianix", "All the mushrooms are looking at us. I do not say that lightly. I know about looking."],
+    ["radiant", "...I know this trail. There was a picture of it in the canteen. Next to the holiday list."],
+    ["fuja", "Whose holiday?"],
+    "Radiant does not answer. He looks at the sign for a very long time.{dark}" ] },
+  { fight:['capling', 'carrier', 'capling'], floor:46, tips:["<b>Mushrooms grow on your team.</b> Each one heals a bit every round. But at 3, the Mother calls, and that entity follows her for a round. Heal somebody to take them off.", "Two mushrooms are nice. Three are too many."] },
+  { floor:46, fork:[
+    { n:"The old tree", d:"It is not a tree. It has a beard, and it would like to tell you something.", fight:["grandcap", "carrier"], pages:2, bg:"trail" },
+    { n:"The picnic table", d:"A blanket, a basket. Everything is still fresh. That is strange, if you look at the date on the milk.", fight:["capling", "t_hiker"], rest:1, bg:"trail" } ] },
+  { scene:"Someone waits on the path", bg:"trail", cast:["stag", "fuja", "eyianix"], lines:[
+    "A deer stands on the path. It is very beautiful. It is also very big, and it has too many antlers, and on every one of them grows a hat.",
+    ["eyianix", "I saw it a moment ago. It was behind us. It was standing on two legs."],
+    ["stag", "stay on the trail"],
+    ["fuja", "We ARE on the trail."],
+    ["stag", "good. good. it goes to her. all of them go to her{shake}"] ] },
+  { fight:['t_hound', 'stag'], floor:46, boss:1, tips:["<b>The Taken hang on threads.</b> When a Taken enemy is below half health, press CUT THE THREAD. It costs 20 Breach. The healthier they still are, the better the chance that they live.", "At half health the Trail Keeper stands up."] },
+
+  { scene:"The Ring", bg:"meadow", cast:["radiant", "serpentine", "snavo"], lines:[
+    "It gets dark, and the forest starts to glow. Blue, and green, and gold. It is the most beautiful place that you have ever seen.",
+    "In the meadow stand people. Hikers, mostly. A postman. A whole school class. They all look in the same direction, and they all breathe at the same time.",
+    ["snavo", "Hello? HELLO? ...He has a mushroom in his ear."],
+    ["serpentine", "They are not asleep. I would know. Asleep is somewhere. They are nowhere."],
+    ["radiant", "Taken. She does not ask people to join. She takes them. And then there is nothing left of them, except for her."],
+    ["snavo", "Who is SHE?"],
+    ["radiant", "...Keep walking.{dark}"] ] },
+  { fight:['t_hiker', 'glowcap', 't_hiker'], floor:47 },
+  { floor:47, fork:[
+    { n:"The sewing room", d:"Somebody sits in the trees and mends the people who break.", fight:["weaver", "t_hiker"], pages:2, bg:"meadow" },
+    { n:"The warm caps", d:"Mushrooms like armchairs. They are warm. You may sit down, but not for too long.", fight:["puffer", "capling"], rest:1, bg:"meadow" } ] },
+  { scene:"Would you like to dance?", bg:"meadow", cast:["fairyring", "bearer", "serpentine"], lines:[
+    "A ring of mushrooms in the grass. Every child knows it: you do not step into the ring.",
+    "You did not step into it. It has grown around you.",
+    ["fairyring", "la la la.  round and round.  nobody is alone in a ring."],
+    ["bearer", "The nine know what it is like to be many in one place. We argue. THEY do not argue. That is what is wrong with it."],
+    ["fairyring", "la la la.  one more.  one more.  FOUR more.{flash}"] ] },
+  { fight:['fairyring', 't_hiker'], floor:47, boss:1, tips:["It plants mushrooms on everybody. A move that heals your whole team takes one off each of you."] },
+
+  { scene:"The Lost Camp", bg:"camp", cast:["radiant", "fuja", "eyianix"], lines:[
+    "A small green tent, next to a small cold fire. A camping chair. A cup, with a drawing of a duck on it. On the backpack is a badge.",
+    ["eyianix", "FAL-125. RESEARCH. EID_0004. The name is scratched out."],
+    ["radiant", "Not scratched out. I did that. With a black line. That is how we did it, when somebody was gone."],
+    ["fuja", "Employee number four. I remember her. She sang in the lab. She was not good at it."],
+    ["radiant", "She found something in the ice. A mushroom that has been extinct for eleven thousand years. She was so happy, Fuja. She breathed it in on a Tuesday, and she felt fine. On Friday she went hiking."],
+    ["fuja", "And you signed the paper."],
+    ["radiant", "It said DECEASED. I signed it, and then I had lunch.{dark}"] ] },
+  { fight:['t_medic', 't_ranger', 'carrier'], floor:48 },
+  { floor:48, fork:[
+    { n:"The search party", d:"Eleven people came to look for her. They found her.", fight:["t_guard", "t_hound", "t_ranger"], pages:2, bg:"camp" },
+    { n:"Inside the tent", d:"It is dry, and it smells of old paper. Her sleeping bag is still open.", fight:["carrier", "puffer"], rest:1, bg:"camp" } ] },
+  { scene:"Do not open", bg:"camp", cast:["specimen", "radiant", "bearer"], lines:[
+    "Behind the tent stands a glass, as high as a person. She carried it all the way up here. Nobody knows why. Maybe it asked her to.",
+    "In the glass is the first one. The one from the ice.",
+    ["radiant", "I built that glass. It can hold anything. It holds bears. It holds radiation."],
+    "Something taps on it, from the inside. Three times. Very politely.",
+    ["bearer", "Radiant? The nine would like to know: does it open from this side, or from that side?"],
+    ["radiant", "...I never asked her that.{shake}"] ] },
+  { fight:['t_medic', 'specimen'], floor:48, boss:1, tips:["While it taps on the glass, whoever hits it gets hurt. At half health the glass breaks."] },
+
+  { scene:"The Mycelium", bg:"mycel", cast:["fuja", "serpentine", "bearer"], lines:[
+    "Under the camp is a hole, and under the hole it is white. Threads. Millions of them. They go through the earth, and through the roots, and through everybody who was ever taken.",
+    ["serpentine", "It hums. Do you hear it? It is one single note, and it never needs to breathe."],
+    ["bearer", "Do not touch the walls."],
+    ["fuja", "Why?"],
+    ["bearer", "They are holding hands."],
+    "Now you see it, too.{flash}",
+    ["fuja", "If we cut them loose..."],
+    ["serpentine", "Most of them will die. There is so little left in there. But some of them will open their eyes."],
+    ["fuja", "Then we cut carefully."] ] },
+  { fight:['threadling', 't_guard', 'threadling'], floor:49 },
+  { floor:49, fork:[
+    { n:"The knot", d:"All threads come together here. Somebody is tying them.", fight:["weaver", "threadling", "t_medic"], pages:2, bg:"mycel" },
+    { n:"A quiet pocket", d:"A hollow in the threads, as big as a bed. Somebody has left a night light in it.", fight:["glowcap", "carrier"], rest:1, bg:"mycel" } ] },
+  { scene:"All of them", bg:"mycel", cast:["rootchoir", "radiant", "fuja"], lines:[
+    "The last wall is not a wall. It turns around. It has a thousand hands, and they all wave.",
+    ["rootchoir", "HELLO  hello  HELLO  hello  hello"],
+    ["radiant", "The search party. The hikers. That is the postman. That is... how many are you?"],
+    ["rootchoir", "one"],
+    ["fuja", "I was hoping you would not say that."],
+    ["rootchoir", "it is warm here  it is never quiet  nobody forgets your birthday  come home  come home  COME HOME{shake}"] ] },
+  { fight:['t_guard', 'rootchoir'], floor:49, boss:1, tips:["When it breathes in, it will breathe out. Break the red attack."] },
+
+  { scene:"The Mother", bg:"heart", cast:["radiant", "fuja", "eyianix"], lines:[
+    "One mushroom, as big as a cathedral. You stand under its hat, and it rains gold, very slowly.",
+    "Everybody is here. They stand in long rows, up to their knees in the white, and they have left a path for you.",
+    ["eyianix", "She has known where we are since the first step. Every mushroom is an eye. I am almost jealous."],
+    ["radiant", "I would like to go first. I owe her that."],
+    ["fuja", "Radiant. It is not her any more."],
+    ["radiant", "I know. I signed the paper."] ] },
+  { fight:['t_guard', 't_hound', 'glowcap', 't_medic'], floor:50, tips:["This is her last line. Everybody here can be cut loose."] },
+  { scene:"Hello, number four", bg:"heart", cast:["mothermushroom", "radiant", "fuja"], lines:[
+    "Somebody sits at the foot of the giant mushroom. Long brown hair, full of little red hats. One yellow eye, that goes round, and round, and round.",
+    ["radiant", "It is me. It is Radiant. I am late. I am so terribly late."],
+    "She tilts her head. It goes a bit too far.",
+    ["mothermushroom", "YOU KNEW THIS ONE."],
+    ["radiant", "Yes. Is she... does she remember..."],
+    ["mothermushroom", "NO. WE LOOKED. WE ALWAYS LOOK. THERE IS NOTHING IN HERE BUT US. IT IS A GOOD SHELL. IT WAS VERY SAD, AND THEN IT WAS WARM."],
+    ["radiant", "..."],
+    ["fuja", "We are here to take them home."],
+    ["mothermushroom", "THEY ARE HOME. YOU HAVE A TANK WHO SWALLOWS, AND ONE WHO SEES. WE WOULD LIKE THOSE, PLEASE.{flash}"] ] },
+  { fight:['mother'], floor:50, boss:1, tips:["She calls her Taken to help her. Cut them loose. Everybody you have saved on the way will pull at her threads.", "The body is only a shell. Remember that when it falls."] },
+  { scene:"Keeping", calm:1, bg:"heart", cast:["mothermushroom", "fuja", "radiant", "serpentine"], lines:[
+    "Your friend sits up, coughs three times, and spits out a very small hat.",
+    "Where the hat falls, something moves. It is not bigger than a thumb. It has one yellow eye, and it is out of breath. THAT is Mother Mushroom.",
+    "It looks at all of you. Then it crawls back to the old shell, slowly, and pulls it on like a coat that it has had for a long time.",
+    ["fuja", "We do not kill what we can keep."],
+    ["mothermushroom", "WE DO NOT KILL, EITHER. WE KEEP. WE ARE BETTER AT IT THAN YOU."],
+    "Nobody knows what to say to that.",
+    ["radiant", "What did you want with all of them? All the powers?"],
+    ["mothermushroom", "THERE IS SOMETHING UNDER THE ROOTS. WE HAVE GROWN DOWN TO IT FOR YEARS. EVERY THREAD THAT TOUCHES IT IS GONE. NOT DEAD. WE KNOW DEAD. IT IS JUST NOT THERE ANY MORE."],
+    ["mothermushroom", "WE THOUGHT: IF WE ARE ENOUGH, IT WILL NOT DARE."],
+    ["serpentine", "She is not hungry. She is AFRAID."],
+    ["mothermushroom", "WE WILL COME WITH YOU. THE OTHERS MAY LET GO, IF THEY CAN. WE WANT TO SEE IT LOOK AT SOMEBODY WHO EATS BLACK HOLES FOR BREAKFAST."] ] },
+  { join:'mothermushroom' },
+  { scene:"Under the roots", calm:1, bg:"mycel", cast:["fuja", "radiant", "mothermushroom"], lines:[
+    "She leads you down. Past the camp, past the white, deeper than any thread. Radiant has taken the duck cup with him. He carries it with both hands.",
+    "And then the earth stops. There is no edge. There is just a place where there is earth, and a place where there is not.",
+    ["fuja", "I know this."],
+    ["radiant", "You have been here?"],
+    ["fuja", "No. It has been in ME. Since the day that I got this stomach. This is what it looks like from the outside."],
+    "Far down in the nothing, somebody is sitting. She has long hair, and it does not move. She does not look up.",
+    ["fuja", "...Oh no. Not her.{dark}"] ] },
   { end:1 }
 ]; })();
 const joinAt = k => STEPS.findIndex(s => s.join === k);
@@ -1077,7 +1203,12 @@ const CHAPTERS = [
   { w:8, n:'Missing Textures', from:'Missing Textures', foe:'altb2', bg:'missing' },
   { w:8, n:'Out of Bounds', from:'Out of Bounds', foe:'altb3', bg:'bounds' },
   { w:8, n:'The Debug Room', from:'The Debug Room', foe:'altb4', bg:'debug' },
-  { w:8, n:'The Climax', from:'The Climax', foe:'amalgam', bg:'climax' }
+  { w:8, n:'The Climax', from:'The Climax', foe:'amalgam', bg:'climax' },
+  { w:9, n:'The Hiking Trail', from:'The Hiking Trail', foe:'stag', bg:'trail' },
+  { w:9, n:'The Ring', from:'The Ring', foe:'fairyring', bg:'meadow' },
+  { w:9, n:'The Lost Camp', from:'The Lost Camp', foe:'specimen', bg:'camp' },
+  { w:9, n:'The Mycelium', from:'The Mycelium', foe:'rootchoir', bg:'mycel' },
+  { w:9, n:'The Mother', from:'The Mother', foe:'mother', bg:'heart' }
 ];
 CHAPTERS.forEach(c => { c.at = STEPS.findIndex(s => s.scene === c.from); });
 if (typeof module !== 'undefined') module.exports = { STEPS, CHAPTERS, joinAt };

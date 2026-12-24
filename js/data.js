@@ -244,10 +244,46 @@ const HEROES = {
     meter:null, max:0,
     how:'Its moss heals everybody, again and again. It just wants friends.',
     passive:'Its healing is 6% stronger for every friend still standing. When a copy falls, it is sad, and everybody heals 5%.',
-    moves:['mosswhip', 'mossin', 'mossspray'], ult:'everyone' }
+    moves:['mosswhip', 'mossin', 'mossspray'], ult:'everyone' },
+  /* World 9 */
+  mothermushroom: { type:'Hybrid', name:'Mother Mushroom', short:'Mother M.', id:'0140', role:'Tank', title:'Hivemind', color:'#b8542a', hp:160, atk:15, size:1.06,
+    meter:'Threads', max:5,
+    how:'Puts threads into enemies. Then the whole hive moves at once, and they hit each other.',
+    passive:'Every enemy that falls gives 1 Thread, and each Thread heals her 2% every round. The body is only a shell: once per fight she stands up again with half health.',
+    moves:['mclaw', 'capwall', 'hivemind'], ult:'onemind' },
+  parda: { type:'Animalistic', name:'Parda', id:'0120', role:'Tank', title:'Parry', color:'#8a8ac8', hp:142, atk:16, size:1,
+    meter:'Parries', max:5,
+    how:'Parries everything. Bullets, trucks, everything. And then it gives all of it back.',
+    passive:'One of ten attacks on it is parried even when it does not look.',
+    moves:['riposte', 'parry', 'coverparry'], ult:'giveback' },
+  sunshine: { type:'Animalistic', name:'Sunshine', id:'0033', role:'Damage', title:'Killer Sunrise', color:'#d8402a', hp:102, atk:22, size:.78,
+    meter:null, max:0,
+    how:'Strikes without warning. The first bite is the worst one.',
+    passive:'Hits 35% harder on an enemy that nobody has hit yet in this round.',
+    moves:['serrated', 'tailwhip', 'sunrise'], ult:'daybreak' },
+  nukasaurus: { type:'Animalistic', name:'Nukasaurus', short:'Nuka', id:'0038', role:'Damage', title:'Poison Nuke', color:'#7ad03a', hp:100, atk:20, size:.72,
+    meter:'Fallout', max:5,
+    how:'Infects enemies with radiation, and then sets all of it off at once.',
+    passive:'Every enemy that it irradiates gives 1 Fallout, and each Fallout makes it hit 5% harder.',
+    moves:['toxicmaw', 'nuke', 'nukefield'], ult:'domain' },
+  tomb: { type:'Human', name:'Tomb', id:'0116', role:'Damage', title:'Black Gasoline', color:'#c8483a', hp:106, atk:20, size:.98,
+    meter:null, max:0,
+    how:'Pours black gasoline over the enemies. And then he lights it.',
+    passive:'Everybody hits a Soaked enemy 5% harder for each Soak.',
+    moves:['splash', 'pool', 'lightit'], ult:'allburns' },
+  mushroom: { type:'Hybrid', name:'Mushroom', id:'0066', role:'Healer', title:'Host Body', color:'#c4423a', hp:112, atk:13, size:.94,
+    meter:'Bloom', max:5,
+    how:'The mushrooms run his body. They eat enemies from the inside, and feed your team with it.',
+    passive:'Whenever spores hurt an enemy, the most hurt friend heals 5%. Every move gives 1 Bloom.',
+    moves:['cough', 'capbloom', 'fruiting'], ult:'takeover9' },
+  sleepy: { type:'Animalistic', name:'Sleepy', id:'0036', role:'Healer', title:'Sleep Powder', color:'#a83a4a', hp:102, atk:14, size:.92,
+    meter:null, max:0,
+    how:'Moth dust. Friends sleep well, and enemies sleep right now.',
+    passive:'Whenever an enemy loses its turn, the most hurt friend heals 10%. She heals 3% every round.',
+    moves:['mothrake', 'lullaby', 'sleeppowder'], ult:'deepsleep' }
 };
 /* from the front of the team to the back */
-const ORDER = ['fuja', 'limit', 'lycion', 'eyeofsin', 'xainbow', 'sna', 'stitchheart', 'vor', 'glitch', 'dollion', 'flick', 'envival', 'devic', 'goodbye', 'weepingangel', 'caspic', 'redwalker', 'snavo', 'bearer', 'wugang', 'chaser', 'tulu', 'renku', 'gutter', 'demure', 'claire', 'cloak', 'marrowline', 'gloom', 'toon', 'ronin', 'clownx2', 'smileywires', 'soundemon', 'radiant', 'copyright', 'ano', 'sevalio', 'punchline', 'hush', 'lovesick', 'painter', 'rainbowripper', 'seam', 'ghost', 'blackbird', 'serpentine', 'eyianix'], START = ['fuja', 'bearer', 'radiant', 'eyianix'];
+const ORDER = ['fuja', 'mothermushroom', 'parda', 'limit', 'lycion', 'eyeofsin', 'xainbow', 'sna', 'stitchheart', 'vor', 'glitch', 'dollion', 'flick', 'envival', 'devic', 'goodbye', 'weepingangel', 'caspic', 'redwalker', 'snavo', 'bearer', 'wugang', 'chaser', 'tulu', 'renku', 'gutter', 'demure', 'claire', 'cloak', 'marrowline', 'gloom', 'toon', 'ronin', 'clownx2', 'smileywires', 'sunshine', 'nukasaurus', 'tomb', 'soundemon', 'radiant', 'copyright', 'ano', 'sevalio', 'punchline', 'hush', 'lovesick', 'painter', 'rainbowripper', 'seam', 'ghost', 'blackbird', 'mushroom', 'sleepy', 'serpentine', 'eyianix'], START = ['fuja', 'bearer', 'radiant', 'eyianix'];
 
 /* target: enemy, ally, self, all */
 const MOVES = {
@@ -395,6 +431,35 @@ const MOVES = {
   givec:    { n:'Give Colour', a:'glow', target:'ally', need:1, d:'Uses 1 Colour. Heals a friend 28%.' },
   machine:  { n:'Rainbow Machine', a:'glow', target:'all', need:2, d:'Needs 2 Colours and uses all of them: everybody heals 5%, and 5% more for each.' },
   everycolour:{ n:'Every Colour at Once', a:'glow', ult:1, target:'all', d:'Everybody heals 35%. Every enemy goes grey and gets hit. The machine is full.' },
+  cutit:    { n:'Cut the thread', target:'enemy', cd:0, d:'World 9: cuts somebody loose from the hive. Costs 20 Breach.' },
+  mclaw:    { n:'Old Claws', a:'hit', target:'enemy', d:'Hits an enemy and puts a thread into it. +1 Thread.' },
+  capwall:  { n:'Wall of Caps', a:'glow', target:'self', cd:2, d:'All single attacks go to her this round, and do 25% less. She heals 8%, and 3% more for each Thread.' },
+  hivemind: { n:'Hivemind', a:'wave', target:'all', cd:2, d:'Every enemy with a thread hits another enemy with its own strength. An enemy alone hits itself.' },
+  onemind:  { n:'One Mind', a:'wave', ult:1, target:'all', d:'Threads into everybody. All enemies hit each other twice, and normal enemies lose their turn.' },
+  riposte:  { n:'Riposte', a:'hit', target:'enemy', d:'Uses all Parries: hits harder for each one.' },
+  parry:    { n:'Parry', a:'glow', target:'self', cd:1, d:'All single attacks go to Parda. The next 2 attacks on it do nothing, and come back. +1 Parry each.' },
+  coverparry:{ n:'Cover Parry', a:'glow', target:'ally', cd:1, d:'The next attack on a friend does nothing, and comes back.' },
+  giveback: { n:'Return to Sender', a:'wave', ult:1, target:'all', d:'Everything it ever parried, at once. Hits every enemy, and it parries the next 5 attacks.' },
+  serrated: { n:'Serrated Bite', a:'hit', target:'enemy', d:'A fast, strong bite.' },
+  tailwhip: { n:'Tail Whip', a:'hit', target:'enemy', cd:1, d:'Hits an enemy and the one next to it.' },
+  sunrise:  { n:'Killer Sunrise', a:'hit', target:'enemy', cd:2, d:'A huge hit that no shield can stop.' },
+  daybreak: { n:'Daybreak', a:'wave', ult:1, target:'all', d:'She is suddenly everywhere. One bite for every enemy, all of them without warning.' },
+  toxicmaw: { n:'Toxic Maw', a:'hit', target:'enemy', d:'Hits an enemy and irradiates it.' },
+  nuke:     { n:'Poison Nuke', a:'bolt', target:'enemy', cd:2, d:'Hits an enemy and the one next to it. Both are irradiated for 3 rounds.' },
+  nukefield:{ n:'Nuke Field', a:'wave', target:'all', cd:1, need:3, d:'Needs 3 Fallout. Every irradiated enemy blows up, harder for each round of radiation.' },
+  domain:   { n:'Domain Expansion', a:'wave', ult:1, target:'all', d:'There is no way out. Irradiates every enemy, and then all of them blow up.' },
+  splash:   { n:'Splash', a:'hit', target:'enemy', d:'Hits an enemy. +2 Soak.' },
+  pool:     { n:'Gasoline Pool', a:'wave', target:'all', cd:1, d:'Every enemy gets +1 Soak and hits 15% weaker this round.' },
+  lightit:  { n:'Light It', a:'wave', target:'all', cd:1, d:'Every Soaked enemy burns, harder for each Soak. Uses all Soak.' },
+  allburns: { n:'Until It Is Bone', a:'wave', ult:1, target:'all', d:'Fills the whole room and lights it. Every enemy burns as if it had 5 Soak.' },
+  cough:    { n:'Spore Cough', a:'hit', target:'enemy', d:'Hits an enemy and leaves spores in it for 3 rounds.' },
+  capbloom: { n:'Cap Bloom', a:'glow', target:'ally', d:'Caps grow over a wound: heals 17%, and 3% more for each Bloom.' },
+  fruiting: { n:'Fruiting Body', a:'glow', target:'all', cd:2, need:3, d:'Needs 3 Bloom and uses all of it: everybody heals 6%, and 3% more for each. Spores in every enemy.' },
+  takeover9:{ n:'He Is Not Here Now', a:'wave', ult:1, target:'all', d:'The mushrooms take over completely. Everybody heals 35%, and every enemy gets hit and is full of spores.' },
+  mothrake: { n:'Moth Rake', a:'hit', target:'enemy', d:'Hits an enemy, and heals the most hurt friend for 60% of the damage.' },
+  lullaby:  { n:'Lullaby Scales', a:'glow', target:'ally', cd:1, d:'Heals a friend 24%. The next hit on them does half damage.' },
+  sleeppowder:{ n:'Sleep Powder', a:'wave', target:'enemy', cd:3, d:'An enemy falls asleep and loses its turn. A boss only hits half as hard.' },
+  deepsleep:{ n:'Deep Sleep', a:'wave', ult:1, target:'all', d:'All enemies fall asleep. Your whole team heals 28%.' },
 bclaws:   { n:'Borrowed Claws', a:'hit', target:'enemy', d:'Claws that used to be someone else\'s. Below half health, he takes a Part: +1.' },
   wmantle:  { n:'Wing Mantle', a:'glow', target:'self', cd:2, d:'All single attacks go to Envival this round, and do 25% less. Everybody else gets 12 armor.' },
   takeit:   { n:"Take What's Theirs", a:'hit', target:'enemy', cd:2, d:'Tears something off: a strong hit, heals him 14%, and marks the enemy. +1 Part.' },
@@ -483,6 +548,10 @@ const SIGNS = {
   mask:  ['No mask', 'Hits 50% harder and bites back. Loses 2 Rage every round.'],
   fore:  ['Foreseen', 'Its next attack does 35% less, and Eye of Sin hits back.'],
   wheel: ['Goblin drives', 'Hits 40% harder, and Iaido cuts twice.'],
+  thread:['Thread', 'Mother Mushroom can make it hit its own friends.'],
+  parry: ['Parry', 'The next attacks do nothing and come back.'],
+  soak:  ['Soaked', 'Takes 5% more damage for each Soak. Burns when Tomb lights it.'],
+  shroom:['Mushrooms', 'Each one heals 4% at the end of the round. At 3, the Mother calls: this entity follows her for one round. Healing somebody removes the mushrooms.'],
   sewn:  ['Sewn together', 'Feels 40% of every hit on the others. Alone, it takes 25% more damage.'],
   hacked:['Hacked', 'Hits 30% weaker. Smiley.wires hits it 25% harder.'],
   mossy: ['Moss inside', 'When it hits somebody, that one heals and it gets hurt.'],
@@ -660,7 +729,34 @@ const FOES = {
     half:{ wait:'It is counting you. One. Two. Three. Four.', say:'It opens. Inside are all the faces it has ever had. Yours are in front.',
       moves:[{ n:'Wears your face', borrow:1, hit:1.45, fx:'claw' }, { n:'DIGITAL DEATH TOLL', charge:.09, hit:1.4, who:'all', fx:'zap' }, { n:'Wears your face, too', borrow:1, hit:.75, who:'two', drain:.25, fx:'claw' }, { n:'Somebody climbs out', call:'altA' }] },
     last:{ hp:.55, say:'Everybody you have ever met is here. Hold on. They hit it for you, every round.',
-      moves:[{ n:'WE ARE YOU', hit:.75, who:'all', fx:'burst' }, { n:'Wears every face', borrow:1, hit:1.5, fx:'claw' }, { n:'DO NOT DELETE US', charge:.12, hit:1.45, who:'all', fx:'burst' }] } }
+      moves:[{ n:'WE ARE YOU', hit:.75, who:'all', fx:'burst' }, { n:'Wears every face', borrow:1, hit:1.5, fx:'claw' }, { n:'DO NOT DELETE US', charge:.12, hit:1.45, who:'all', fx:'burst' }] } },
+
+  /* ----- WORLD 9: THE MUSHROOM WORLD ----- taken = somebody who was taken by the hive. Below half health you can cut their thread. */
+  carrier:{ type:'Animalistic', name:'Carrier', hp:70, atk:11, size:.72, moves:[{ n:'Bites your ankle', hit:1, fx:'claw' }, { n:'Carries it over', hit:.6, put:'shroom', fx:'spore' }] },
+  capling:{ type:'Hybrid', name:'Capling', hp:78, atk:10, size:.76, moves:[{ n:'Headbutt', hit:1, fx:'bash' }, { n:'Puff', hit:.4, who:'all', fx:'spore' }] },
+  puffer:{ type:'Hybrid', name:'Puffball', hp:62, atk:9, size:.8, pop:.7, moves:[{ n:'Swells up', wait:1 }, { n:'Leaks', hit:.45, who:'all', put:'spore', fx:'spore' }] },
+  glowcap:{ type:'Hybrid', name:'Glowcap', hp:84, atk:9, size:.96, moves:[{ n:'Glows for them', heal:.24 }, { n:'Look at it', hit:.8, put:'shroom', fx:'eye' }] },
+  threadling:{ type:'Anomaly', name:'Threadling', hp:88, atk:11, size:.94, moves:[{ n:'Holds your feet', hit:.8, put:'tangle', fx:'zap' }, { n:'Pulls you down', hit:1.3, fx:'claw' }] },
+  t_hiker:{ type:'Human', name:'Taken Hiker', taken:1, hp:92, atk:10, size:.92, moves:[{ n:'"Are you lost?"', hit:1, fx:'bash' }, { n:'"The view is lovely."', hit:.7, put:'shroom', fx:'spore' }] },
+  t_ranger:{ type:'Human', name:'Taken Ranger', taken:1, hp:104, atk:11, size:.94, moves:[{ n:'"Stay on the trail."', squad:'guard' }, { n:'Wrench', hit:1.25, fx:'bash' }] },
+  t_hound:{ type:'Animalistic', name:'Taken Hound', taken:1, hp:78, atk:12, size:.86, moves:[{ n:'Bite', hit:1, fx:'claw' }, { n:'Smells the weakest', hit:1.35, who:'weak', fx:'claw' }] },
+  t_guard:{ type:'Human', name:'Taken Guard', taken:1, hp:124, atk:11, size:1, moves:[{ n:'Bash', hit:1.05, fx:'bash' }, { n:'Forgets the shield', hit:1.4, fx:'bash' }] },
+  t_medic:{ type:'Human', name:'Taken Researcher', taken:1, hp:88, atk:10, size:.94, moves:[{ n:'Takes notes', heal:.2 }, { n:'Takes a sample', hit:1.1, put:'shroom', drain:.4, fx:'claw' }] },
+  grandcap:{ type:'Hybrid', name:'Grandfather Cap', hp:380, atk:11, size:1.3, moves:[{ n:'Tells a very old story', hit:.55, who:'all', put:'tangle', fx:'spore' }, { n:'Drops a capling', call:'capling' }, { n:'FALLS OVER', charge:.15, hit:2.3, fx:'bash' }] },
+  weaver:{ type:'Anomaly', name:'The Weaver', hp:360, atk:13, size:1.26, moves:[{ n:'Sews you to the floor', hit:1.1, who:'two', put:'tangle', fx:'claw' }, { n:'Mends its friends', heal:.2 }, { n:'ALL THE THREADS', charge:.15, hit:1.2, who:'all', put:'shroom', fx:'claw' }] },
+  stag:{ type:'Animalistic', name:'The Trail Keeper', boss:1, hp:900, atk:12, size:1.62, moves:[{ n:'Looks at you, for a long time', hit:.5, put:'mark', fx:'eye' }, { n:'Lowers its head', hit:1.6, fx:'claw' }, { n:'THE WOODS RUN', charge:.1, hit:1.25, who:'all', fx:'bash' }],
+    half:{ wait:'It was standing on two legs the whole time', say:'The Trail Keeper stands up. It is not wearing the antlers. The antlers are wearing it.', moves:[{ n:'Walks like a person', hit:1.4, put:'shroom', fx:'bash' }, { n:'"STAY ON THE TRAIL"', charge:.1, hit:1.35, who:'all', fx:'burst' }, { n:'Calls the hounds', call:'t_hound' }] } },
+  fairyring:{ type:'Hybrid', name:'The Ring', boss:1, hp:920, atk:11.5, size:.8, moves:[{ n:'Come and dance', hit:.55, who:'all', put:'shroom', fx:'spore' }, { n:'Round and round', hit:1, who:'two', fx:'spore' }, { n:'NOBODY LEAVES THE RING', charge:.1, hit:1.2, who:'all', put:'tangle', fx:'burst' }],
+    half:{ say:'All the caps turn around. On the other side, they have faces. One of them says your name.', moves:[{ n:'Sings with your voice', hit:1.35, put:'shroom', fx:'eye' }, { n:'Somebody new for the ring', call:'t_hiker' }, { n:'THE LAST DANCE', charge:.1, hit:1.3, who:'all', fx:'burst' }] } },
+  specimen:{ type:'Anomaly', name:'The Extinct One', boss:1, hp:960, atk:12, size:1.52, moves:[{ n:'Taps on the glass', self:'mirror' }, { n:'Remembers the ice', hit:.65, who:'all', put:'tangle', fx:'eye' }, { n:'THE GLASS BREAKS', charge:.1, hit:2, fx:'burst' }],
+    half:{ say:'The glass is gone. It was never in there to protect it from you.', moves:[{ n:'Grows where you stand', hit:1.1, who:'two', put:'shroom', fx:'spore' }, { n:'Eleven thousand years of hunger', hit:1.3, drain:.8, fx:'claw' }, { n:'NOT EXTINCT', charge:.1, hit:1.4, who:'all', fx:'burst' }] } },
+  rootchoir:{ type:'Anomaly', name:'The Thousand Hands', boss:1, hp:990, atk:12, size:1.6, moves:[{ n:'Everybody reaches for you', hit:.7, who:'two', put:'tangle', fx:'claw' }, { n:'They all breathe in', self:'rage' }, { n:'THEY ALL BREATHE OUT', charge:.1, hit:1.3, who:'all', put:'spore', fx:'spore' }],
+    half:{ say:'A thousand mouths open. They do not scream. They hum, all the same note.', moves:[{ n:'Hold my hand', hit:1.2, put:'lock', fx:'claw' }, { n:'One of them lets go', call:'t_guard' }, { n:'WE ARE HOME', charge:.1, hit:1.35, who:'all', put:'shroom', fx:'burst' }] } },
+  mother:{ type:'Hybrid', name:'Mother Mushroom', boss:1, hp:900, atk:12.5, size:1.6,
+    moves:[{ n:'Old claws', hit:1.3, put:'shroom', fx:'claw' }, { n:'Hivemind', call:'t_guard' }, { n:'We remember this one', hit:.6, who:'all', put:'mark', fx:'spore' }, { n:'EVERYBODY AT ONCE', charge:.1, hit:1.25, who:'all', fx:'burst' }],
+    half:{ wait:'The shell opens', say:'Her back opens like a coat. What comes out of it is not a woman, and it never was. "THE BODY WAS ONLY COLD WITHOUT US."',
+      moves:[{ n:'The whole hat falls on you', hit:1.7, fx:'bash' }, { n:'Rain of spores', hit:.6, who:'all', put:'shroom', fx:'spore' }, { n:'Hivemind', call:'t_hound' }, { n:'THE FOREST STANDS UP', charge:.09, hit:1.4, who:'all', fx:'burst' }] },
+    last:{ wear:1, hp:.42, say:'She needs a new shell, and she has found one. It is one of you. Get your friend back.', moves:[{ n:'Tries on your hands', hit:1, fx:'claw' }] } }
 };
 
 /* ---------- the copies of World 8 ---------- */
@@ -749,6 +845,13 @@ const PAGES = {
   ro1:{ who:'ronin', n:'Small print', d:'The goblin drives for 3 rounds instead of 2.' }, ro2:{ who:'ronin', n:'Sharp katana', d:'Iaido hits 25% harder.' },
   rr1:{ who:'rainbowripper', n:'Full tank', d:'The machine starts with 5 Colours.' }, rr2:{ who:'rainbowripper', n:'Vibrant', d:'Give Colour also gives 14 armor.' },
   pt1:{ who:'painter', n:'Bigger brush', d:"Painter's Dream paints out 3 hits instead of 2." }, pt2:{ who:'painter', n:'Second coat', d:'Paint Over heals 32% instead of 24%.' },
+  mm1:{ who:'mothermushroom', n:'Deep roots', d:'She starts every fight with 2 Threads.' }, mm2:{ who:'mothermushroom', n:'A better shell', d:'She stands up again with 80% health.' },
+  pa1:{ who:'parda', n:'It saw that', d:'It parries 3 of 10 attacks without looking.' }, pa2:{ who:'parda', n:'Louder, please', d:'Parried attacks come back 60% harder.' },
+  su1:{ who:'sunshine', n:'Before the sun', d:'The first bite of a round hits 70% harder instead of 35%.' }, su2:{ who:'sunshine', n:'Red sky', d:'When she makes an enemy fall, she may move again.' },
+  nu1:{ who:'nukasaurus', n:'Long half-life', d:'Its radiation lasts 2 rounds longer.' }, nu2:{ who:'nukasaurus', n:'Chain reaction', d:'Nuke Field hits 35% harder.' },
+  to1:{ who:'tomb', n:'Slippery floor', d:'Every enemy starts with 2 Soak.' }, to2:{ who:'tomb', n:'Good matches', d:'Light It leaves 2 Soak on every enemy.' },
+  mu1:{ who:'mushroom', n:'Already growing', d:'He starts every fight with 3 Bloom.' }, mu2:{ who:'mushroom', n:'Well fed', d:'Spores heal the most hurt friend 9% instead of 5%.' },
+  sl1:{ who:'sleepy', n:'Thick dust', d:'Sleep Powder is ready one round sooner, and the enemy is Marked.' }, sl2:{ who:'sleepy', n:'Good pillow', d:'Lullaby Scales also makes the friend safe from bad things.' },
   ev1:{ who:'envival', n:'Still warm', d:'He starts every fight with 2 Parts.' }, ev2:{ who:'envival', n:'It fits perfectly', d:'Taking a Part heals him 18% instead of 10%.' },
   dv1:{ who:'devic', n:'Thicker thread', d:'Sewn enemies feel 60% instead of 40%.' }, dv2:{ who:'devic', n:'Double weld', d:'Weld gives armor to the whole team.' },
   cw1:{ who:'clownx2', n:'Better understudy', d:'The double repeats attacks at 75%.' }, cw2:{ who:'clownx2', n:'The show goes on', d:'He starts every fight with his double.' },
@@ -774,8 +877,8 @@ const beats = (a, b) => { const i = TYPES.findIndex(t => t[0] === a); return i >
 const typeHit = (a, b) => Math.max(...typesOf(a).map(x => Math.min(...typesOf(b).map(y => beats(x, y) ? 1.3 : beats(y, x) ? .8 : 1))));
 
 const DIFF = { easy:{ n:'Easy', dmg:.55 }, normal:{ n:'Normal', dmg:1 }, hard:{ n:'Hard', dmg:1.5 } };
-const FLOOR_NAMES = ['Breakout', 'Cell Block', 'Laboratory', 'Ventilation', 'Reactor Core', "Warden's Office", 'Storm Drain', 'Second Cell Block', 'Pump Station', 'Spore Garden', 'Drowned Cathedral', 'The Fence', 'Dead Forest', 'The Empty Village', 'Last Checkpoint', 'The Gate', 'Welcome Street', 'The Dining Hall', 'The Sleeping House', 'The Garden', 'The Last Door', 'The Alarm Hall', 'The Recovery Wing', 'The Broadcast Tower', 'The Ledger Hall', 'The Core', 'Pleasant Hollow', 'The Open House', 'The Yellow Halls', 'The Dream Wing', 'The Congregation', 'The Welcome Door', 'The Confession Booth', 'The Endless Hallway', 'The Rainbow Room', 'The Dream Circle', 'The Day Without Mirrors', "The Tongue's Road", 'The Candle Vigil', 'The Schism', 'The Seventh Night', 'The Loading Screen', 'Missing Textures', 'Out of Bounds', 'The Debug Room', 'The Climax'];
-const FLOOR_BG = ['cell', 'cell', 'lab', 'vent', 'reactor', 'office', 'drain', 'block', 'pump', 'spore', 'church', 'fence', 'forest', 'village', 'road', 'gate', 'welcome', 'dining', 'sleep', 'garden', 'stairs', 'alarm', 'recovery', 'tower', 'ledger', 'core', 'hollow', 'openhouse', 'yellow', 'dreamwing', 'pews', 'party', 'booth', 'zero', 'rainbow', 'circle', 'tiles', 'tongue', 'vigil', 'schism', 'night', 'loading', 'missing', 'bounds', 'debug', 'climax'];
+const FLOOR_NAMES = ['Breakout', 'Cell Block', 'Laboratory', 'Ventilation', 'Reactor Core', "Warden's Office", 'Storm Drain', 'Second Cell Block', 'Pump Station', 'Spore Garden', 'Drowned Cathedral', 'The Fence', 'Dead Forest', 'The Empty Village', 'Last Checkpoint', 'The Gate', 'Welcome Street', 'The Dining Hall', 'The Sleeping House', 'The Garden', 'The Last Door', 'The Alarm Hall', 'The Recovery Wing', 'The Broadcast Tower', 'The Ledger Hall', 'The Core', 'Pleasant Hollow', 'The Open House', 'The Yellow Halls', 'The Dream Wing', 'The Congregation', 'The Welcome Door', 'The Confession Booth', 'The Endless Hallway', 'The Rainbow Room', 'The Dream Circle', 'The Day Without Mirrors', "The Tongue's Road", 'The Candle Vigil', 'The Schism', 'The Seventh Night', 'The Loading Screen', 'Missing Textures', 'Out of Bounds', 'The Debug Room', 'The Climax', 'The Hiking Trail', 'The Ring', 'The Lost Camp', 'The Mycelium', 'The Mother'];
+const FLOOR_BG = ['cell', 'cell', 'lab', 'vent', 'reactor', 'office', 'drain', 'block', 'pump', 'spore', 'church', 'fence', 'forest', 'village', 'road', 'gate', 'welcome', 'dining', 'sleep', 'garden', 'stairs', 'alarm', 'recovery', 'tower', 'ledger', 'core', 'hollow', 'openhouse', 'yellow', 'dreamwing', 'pews', 'party', 'booth', 'zero', 'rainbow', 'circle', 'tiles', 'tongue', 'vigil', 'schism', 'night', 'loading', 'missing', 'bounds', 'debug', 'climax', 'trail', 'meadow', 'camp', 'mycel', 'heart'];
 const ORDERS = 21;   /* World 5 (floors 21 to 25): Fal-125 gives one order in every fight. Each one is good for you AND bad for you. */
 const DIRECTIVES = {
   line:{ n:'Stand in line', d:'Everybody hits 30% harder. You and them.' }, form:{ n:'Fill in the form', d:'All healing is halved. Your team hits 30% harder.' },
@@ -785,7 +888,8 @@ const HAVEN = 16;   /* World 4 (floors 16 to 20): tea heals everybody, but who d
 const SMILE = 26;   /* World 6 (floors 26 to 30): every round one enemy smiles, and hides what it plans */
 const STUDY = 31;   /* World 7 (floors 31 to 40): the Order learns. The same move twice in a row is 40% weaker, a new move is 20% stronger */
 const ECHO = 41;   /* World 8 (floors 41 to 45): one of your own team may be a copy. Point at it before it moves. */
-const WORLD_END = [5, 10, 15, 20, 25, 30, 40, 45];   /* the last floor of every world */
+const HIVE = 46;   /* World 9 (floors 46 to 50): mushrooms grow on your team, and the enemies hang on threads that you can cut */
+const WORLD_END = [5, 10, 15, 20, 25, 30, 40, 45, 50];   /* the last floor of every world */
 /* TEAM BUILDS: what kind of team you have, and the small bonus for it. A team has ONE build at a time (the player chooses if more than one fits). */
 const BUILDS = {
   classic:{ n:'The Classic', need:'A Tank, a Damage and a Healer.', d:'The Breach bar starts every fight 25% full.', how:'Good against everything. The best start for a new boss.' },
@@ -798,9 +902,9 @@ const BUILDS = {
 /* which builds fit this team. pairs = how many bonds are in it */
 const buildsOf = (t, pairs) => { const n = r => t.filter(k => HEROES[k].role.includes(r)).length, ty = {}; for (const k of t) for (const x of typesOf(k)) ty[x] = (ty[x] || 0) + 1; const ok = { friends:pairs >= 2, kind:Math.max(...Object.values(ty)) >= 3, storm:n('Damage') >= 3, wall:n('Tank') >= 2, hospital:n('Healer') >= 2, classic:n('Tank') && n('Damage') && n('Healer') }; return Object.keys(ok).filter(k => ok[k]); };
 const WET = 6;   /* from this floor on, the water rises every 3rd round */
-const FLOOR_HP = [.72, 1.15, 1.45, 1.75, 2.1, 2.4, 2.4, 2.5, 2.65, 2.8, 2.95, 3.05, 3.15, 3.25, 3.35, 3.45, 3.55, 3.65, 3.75, 3.85, 3.95, 4.05, 4.15, 4.25, 4.35, 4.45, 4.5, 4.6, 4.7, 4.8, 4.9, 4.95, 5, 5.05, 5.1, 5.15, 5.2, 5.25, 5.3, 5.35, 5.4, 5.45, 5.5, 5.55, 5.6, 5.7];    /* how much health normal enemies have on each floor (bosses have their own number) */
-const FLOOR_ATK = [.85, 1.9, 2.5, 2.7, 3, 3.1, 3.2, 3.3, 3.4, 3.55, 3.7, 3.75, 3.85, 3.95, 4.05, 4.15, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5, 5.1, 5.35, 5.45, 5.6, 5.7, 5.85, 5.9, 5.95, 6.1, 6.2, 6.3, 6.4, 6.45, 6.55, 6.65, 6.8, 6.85, 6.9, 7, 7.1, 7.2];   /* how hard enemies hit on each floor */
+const FLOOR_HP = [.72, 1.15, 1.45, 1.75, 2.1, 2.4, 2.4, 2.5, 2.65, 2.8, 2.95, 3.05, 3.15, 3.25, 3.35, 3.45, 3.55, 3.65, 3.75, 3.85, 3.95, 4.05, 4.15, 4.25, 4.35, 4.45, 4.5, 4.6, 4.7, 4.8, 4.9, 4.95, 5, 5.05, 5.1, 5.15, 5.2, 5.25, 5.3, 5.35, 5.4, 5.45, 5.5, 5.55, 5.6, 5.7, 5.75, 5.8, 5.85, 5.9, 6];    /* how much health normal enemies have on each floor (bosses have their own number) */
+const FLOOR_ATK = [.85, 1.9, 2.5, 2.7, 3, 3.1, 3.2, 3.3, 3.4, 3.55, 3.7, 3.75, 3.85, 3.95, 4.05, 4.15, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5, 5.1, 5.35, 5.45, 5.6, 5.7, 5.85, 5.9, 5.95, 6.1, 6.2, 6.3, 6.4, 6.45, 6.55, 6.65, 6.8, 6.85, 6.9, 7, 7.1, 7.2, 7.25, 7.3, 7.35, 7.4, 7.5];   /* how hard enemies hit on each floor */
 /* the enemies grow along with the pages (js/pages.js). Made by tools/tune.js, which plays the whole story again and again until the fights are not too short and not too easy */
-const GROW_HP = /*GH*/[1, 1, 1, 1, 0.98, 0.97, 0.96, 0.94, 0.96, 1.01, 1.11, 1.22, 1.29, 1.32, 1.35, 1.43, 1.56, 1.68, 1.74, 1.78, 1.88, 2.04, 2.16, 2.17, 2.18, 2.32, 2.56, 2.76, 2.85, 2.89, 2.98, 3.18, 3.41, 3.64, 3.87, 4.04, 4.16, 4.22, 4.18, 4.12, 4.05, 5.6, 6.2, 6.4, 6.7, 6.8]/*END*/, GROW_ATK = /*GA*/[1, 1, 1, 1, 1.2, 1.33, 1.46, 1.55, 1.56, 1.54, 1.6, 1.74, 1.87, 1.91, 1.96, 2.1, 2.29, 2.43, 2.46, 2.42, 2.38, 2.4, 2.49, 2.5, 2.46, 2.51, 2.68, 2.82, 2.84, 2.84, 2.98, 3.16, 3.23, 3.18, 3.13, 3.15, 3.23, 3.28, 3.25, 3.2, 3.15, 4.2, 4.4, 4.3, 4.2, 3.9]/*END*/;
+const GROW_HP = /*GH*/[1, 1, 1, 1, 0.98, 0.97, 0.96, 0.94, 0.96, 1.01, 1.11, 1.22, 1.29, 1.32, 1.35, 1.43, 1.56, 1.68, 1.74, 1.78, 1.88, 2.04, 2.16, 2.17, 2.18, 2.32, 2.56, 2.76, 2.85, 2.89, 2.98, 3.18, 3.41, 3.64, 3.87, 4.04, 4.16, 4.22, 4.18, 4.12, 4.05, 5.6, 6.2, 6.4, 6.7, 6.8, 8.6, 8.2, 8.6, 7.7, 7.8]/*END*/, GROW_ATK = /*GA*/[1, 1, 1, 1, 1.2, 1.33, 1.46, 1.55, 1.56, 1.54, 1.6, 1.74, 1.87, 1.91, 1.96, 2.1, 2.29, 2.43, 2.46, 2.42, 2.38, 2.4, 2.49, 2.5, 2.46, 2.51, 2.68, 2.82, 2.84, 2.84, 2.98, 3.16, 3.23, 3.18, 3.13, 3.15, 3.23, 3.28, 3.25, 3.2, 3.15, 4.2, 4.4, 4.3, 4.2, 3.9, 5.2, 4.9, 5.3, 4.6, 4.6]/*END*/;
 const BOSS_HP = 1.35, BOSS_ATK = 1.2;
-if (typeof module !== 'undefined') module.exports = { TYPES, SWAP, typesOf, typeOf, beats, typeHit, HEROES, ORDER, START, WET, LIGHT, HAVEN, ORDERS, SMILE, STUDY, ECHO, wrongMove, setAlts, setAlt, ALT_SLOTS, WORLD_END, BUILDS, buildsOf, DIRECTIVES, MOVES, SIGNS, FOES, PAGES, DIFF, FLOOR_NAMES, FLOOR_BG, FLOOR_HP, FLOOR_ATK, GROW_HP, GROW_ATK, BOSS_HP, BOSS_ATK };
+if (typeof module !== 'undefined') module.exports = { TYPES, SWAP, typesOf, typeOf, beats, typeHit, HEROES, ORDER, START, WET, LIGHT, HAVEN, ORDERS, SMILE, STUDY, ECHO, HIVE, wrongMove, setAlts, setAlt, ALT_SLOTS, WORLD_END, BUILDS, buildsOf, DIRECTIVES, MOVES, SIGNS, FOES, PAGES, DIFF, FLOOR_NAMES, FLOOR_BG, FLOOR_HP, FLOOR_ATK, GROW_HP, GROW_ATK, BOSS_HP, BOSS_ATK };
