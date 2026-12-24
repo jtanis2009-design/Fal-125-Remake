@@ -10,7 +10,7 @@ const Dread = (() => {
   function set(room) {
     const on = ['battle', 'walk', 'story'].includes(app.dataset.mode), f = on ? floorNow() : 0, free = on && app.dataset.mode === 'battle' && fight?.free && !fight.rush ? FLOOR_BG.indexOf(room) : -1;
     let v = room === 'nightmare' && on ? 10 : room === 'night' ? 0 : f >= ECHO ? 0 : f >= STUDY ? Math.min(9, f - STUDY) : free >= ECHO ? 0 : free >= STUDY ? Math.min(9, free - STUDY) : 0; if (step().calm && app.dataset.mode === 'story') v = Math.min(v, 2); if (S.set.scare === 'less') v = Math.min(v, 2);
-    L = v; Rooms.run.dread = v; Rooms.run.lights = S.set.scare === 'less' || calm ? 0 : 1; const tp = typeof Tape === 'undefined' ? 0 : Tape.set(on ? (f >= ECHO ? f : free >= ECHO ? free : 0) : 0, room, step().calm && app.dataset.mode === 'story'); Sound.dread(Math.max(v, tp)); app.dataset.dread = v; app.classList.toggle('dread', v > 3); 
+    L = v; Rooms.run.dread = v; Rooms.run.lights = S.set.scare === 'less' || calm ? 0 : 1; const tp = typeof Tape === 'undefined' ? 0 : Tape.set(on ? (f >= ECHO ? f : free >= ECHO ? free : 0) : 0, room, step().calm && app.dataset.mode === 'story'); if (typeof voidOn !== 'undefined') voidOn(on ? f || (free > 0 ? free : 0) : 0, room); Sound.dread(Math.max(v, tp)); app.dataset.dread = v; app.classList.toggle('dread', v > 3); 
   }
   const one = l => l[(B?.round || 0) % l.length];
   return { set, get L() { return L; }, tip:() => IDLE[L]?.length ? one(IDLE[L]) : typeof Tape === 'undefined' ? '' : Tape.tip(), move:() => MOVE[L] && B && B.round % 2 === 0 ? MOVE[L] : '', lost:() => L || floorNow() >= STUDY && floorNow() < ECHO ? LOST[L] : '' };

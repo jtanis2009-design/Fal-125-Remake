@@ -3,7 +3,7 @@
    From floor 1 on, the fights before the boss are not played in a row: you find them by walking through the floor (js/maps.js).
    scene lines:  'Narration'   or   ['Who', 'What they say', face]     tags inside a line: {flash} {shake} {dark}
    cast = who stands on the screen, left to right. fuja_h and radiant_h are the human ones. */
-const NAMES = { mothermushroom:'Mother Mushroom', stag:'The Trail Keeper', fairyring:'The Ring', specimen:'The Extinct One', rootchoir:'The Thousand Hands', amalgam:'The Amalgam', altb1:'Fuja?', altb2:'Bearer?', altb3:'Radiant?', altb4:'Eyianix?', seam:'Seam', ghost:'Ghost', blackbird:'Blackbird', fuja:'Fuja', fuja_h:'Fuja', radiant:'Radiant', radiant_h:'Radiant', eyianix:'Eyianix', bearer:'Bearer', colonel:'The Colonel', intercom:'Intercom', warden:'The Warden',
+const NAMES = { mothermushroom:'Mother Mushroom', v_warden:'The Warden?', v_host:'The Host?', v_fal:'FAL-125?', v_all:'The Forgotten', voidgirl:'Void', void:'Void', stag:'The Trail Keeper', fairyring:'The Ring', specimen:'The Extinct One', rootchoir:'The Thousand Hands', amalgam:'The Amalgam', altb1:'Fuja?', altb2:'Bearer?', altb3:'Radiant?', altb4:'Eyianix?', seam:'Seam', ghost:'Ghost', blackbird:'Blackbird', fuja:'Fuja', fuja_h:'Fuja', radiant:'Radiant', radiant_h:'Radiant', eyianix:'Eyianix', bearer:'Bearer', colonel:'The Colonel', intercom:'Intercom', warden:'The Warden',
   kennel:'Kennel Master', matron:'Mirror Matron', choir:'Static Choir', foreman:'Reactor Foreman', snavo:'Snavo', stranger:'???', sna:'Sna', ratking:'The Rat King', sludgemother:'Sludge Mother', eelqueen:'Voltaic Queen', mothermold:'Mother Mold', drownedking:'The Drowned King', houndmaster:'The Houndmaster', sharded:'The Sharded Man', warden2:'What Wears the Warden', foreman2:'The Last Checkpoint', gatekeeper:'The Gatekeeper', greeter:'The Greeter', cook:'The Cook', nightnurse:'Sister Goodnight', gardener:'The Gardener', thehost:'The Host', neighbor:'Friendly Neighbor', recoverychief:'The Recovery Chief', protozero:'Prototype Zero', announcer:'The Announcer', accountant:'The Accountant', fal125:'FAL-125', serpentine:'Serpentine', deaconhale:'Deacon Hale', marigold:'Sister Marigold', hallwalker:'The Hallwalker', thedreamer:'The Dreamer', shepherd:'The Shepherd', welcomer:'The Welcomer', eldersill:'Elder Sill', hallwaything:'The Hallway Thing', thirdsleeper:'The Third Sleeper', eldermarrow:'Elder Marrow', reflection:'The Reflection', thetongue:'The Tongue', eldercandle:'Elder Candle', theschism:'The Schism', openeye:'The Open Eye', guard:'Guard' };
 
 const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bearer', Fh = 'fuja_h', Rh = 'radiant_h'; return [
@@ -1175,6 +1175,132 @@ const STEPS = (() => { const F = 'fuja', R = 'radiant', E = 'eyianix', B = 'bear
     ["fuja", "No. It has been in ME. Since the day that I got this stomach. This is what it looks like from the outside."],
     "Far down in the nothing, somebody is sitting. She has long hair, and it does not move. She does not look up.",
     ["fuja", "...Oh no. Not her.{dark}"] ] },
+  /* ================= WORLD 10: THE VOID. The last boss is Void (the author). Canon: she worked with Fuja and Radiant and tried to help Fuja. His instincts tried to swallow her, he spat her out, and she had already turned. She does not hate him. Everything else here is by Claude. ================= */
+  { scene:"The Edge", chapter:"World 10: The Void", bg:"vcell", cast:["fuja", "radiant", "eyianix", "bearer"], lines:[
+    "You climb down, and then there is no down any more.",
+    "There is a corridor. You know it. It is the first one, with the cells and the yellow line. But there is no yellow. There is no red, either. When you look at your own hands, they are grey.",
+    ["radiant", "It is not dark. It is just... not anything."],
+    ["eyianix", "I look at what comes next, and there is nothing. I do not mean that I cannot see it. I can see it very well."],
+    ["bearer", "One of the nine has just asked me who I am."],
+    ["fuja", "Stay close. Say each other's names. If you cannot remember one, say it LOUD.{dark}"] ] },
+  { fight:['nobody', 'v_guard'], floor:51, tips:["<b>Your entities FADE here.</b> Somebody who fades hits softer, and after 2 rounds they are gone. Press REMEMBER: it costs no move, once per round.", "The Void has taken the colours. Whoever has them is at the end of this floor."] },
+  { floor:51, fork:[
+    { n:"The full cell", d:"All the others are empty. In this one, a lot of people are standing with their faces to the wall.", fight:["nobody", "v_hound", "nobody"], pages:2, bg:"vcell" },
+    { n:"An empty room", d:"There is no one here.", fight:["noone"], rest:1, bg:"canteen" } ] },
+  { scene:"Keys", bg:"vcell", cast:["v_warden", "bearer", "fuja"], lines:[
+    "At the end of the corridor somebody walks up and down, and touches every door. There are no doors.",
+    ["v_warden", "One. Two. Three. Four. Somebody is missing. Somebody is always missing."],
+    ["fuja", "That is the Warden. That is what is left of him. After we went away, nobody thought about him any more."],
+    ["bearer", "I hated him. I forgot that I hated him. That is worse, isn't it?"],
+    ["v_warden", "I have your colours. They were lying around. You may not have them. They are the only thing in here that is warm.{shake}"] ] },
+  { fight:['v_warden'], floor:51, boss:1, tips:["He makes you fade. Press REMEMBER every round."] },
+
+  { scene:"The Quiet Street", bg:"vstreet", cast:["snavo", "radiant", "serpentine"], lines:[
+    "It comes back all at once: the blue of Fuja, the green of Radiant, the terrible yellow of the Bearer's eyes. Snavo cries a little, with three of four heads.",
+    "Behind the last door lies a street with little houses. No birds on the tape. No tape.",
+    ["snavo", "Welcome Street. I had a room here. With a lamp. I liked that lamp."],
+    ["radiant", "Look at them. I cannot read them any more. I always know what somebody is going to do. Here, I only see that they are going to do something."],
+    ["serpentine", "I know this kind of quiet. It is when somebody is awake in the next room, and does not want you to know it."] ] },
+  { fight:['v_neighbor', 'nobody', 'v_neighbor'], floor:52, tips:["<b>The Void has taken their plans.</b> You only see what an enemy will do after somebody has hit it in this round."] },
+  { floor:52, fork:[
+    { n:"The house with the light", d:"There is still a lamp on. Everybody who is lost has seen it.", fight:["v_singer", "v_guard", "v_neighbor"], pages:2, bg:"vdining" },
+    { n:"Snavo's old room", d:"It is warm in here. Somebody must be thinking of it.", fight:["nobody"], rest:1, bg:"house" } ] },
+  { scene:"We will be right back", bg:"vdining", cast:["v_host", "eyianix", "radiant"], lines:[
+    "A stage. A hundred empty chairs. In the light stands a man with a television instead of a head, and his smile has a hole in it.",
+    ["v_host", "And we are BACK! We are... back. How long were we away? Do not tell me."],
+    ["eyianix", "He is still on air. There has been nobody in front of the screen for years."],
+    ["v_host", "I know everybody's plans. I have them all here, on my little cards! It is so good to know what comes next. Nothing comes next, you see. NOTHING comes next.{flash}"] ] },
+  { fight:['v_neighbor', 'v_host'], floor:52, boss:1, tips:["Hit an enemy to see its plan."] },
+
+  { scene:"The Last Button", bg:"vcore", cast:["fuja", "radiant", "bearer"], lines:[
+    "The cards fly through the air, and suddenly you can read all of them again.",
+    "Then the street stops, and you stand in the Core, where it all ended the last time.",
+    ["radiant", "We won here. I remember it. I remember that I remember it."],
+    ["fuja", "Radiant. What did she look like?"],
+    ["radiant", "Who?"],
+    ["fuja", "Her. She sat next to you for two years. She put the sign on the coffee machine."],
+    "Radiant opens his mouth. He closes it again. It is the first time that you have ever seen him afraid.{dark}" ] },
+  { fight:['v_scribe', 'v_hound', 'v_scribe'], floor:53, tips:["<b>The Void has taken the big moves.</b> The Breach bar does nothing here. But all of you are angry about it, and hit 15% harder."] },
+  { floor:53, fork:[
+    { n:"The archive of nobody", d:"Shelves and shelves of files, and every page is white.", fight:["v_scribe", "nobody", "v_scribe"], pages:2, bg:"vcore" },
+    { n:"The coffee machine", d:"It is still on. It smells of the worst coffee in the world.", fight:["nobody"], rest:1, bg:"archive" } ] },
+  { scene:"File not found", bg:"vcore", cast:["v_fal", "radiant", "fuja"], lines:[
+    ["v_fal", "DIRECTOR. DIRECTOR. PLEASE IDENTIFY YOURSELF. I CANNOT FIND YOUR FILE."],
+    ["fuja", "I burnt it."],
+    ["v_fal", "I CANNOT FIND MY FILE. AM I STILL HERE? PLEASE CONFIRM."],
+    ["radiant", "There was one more. Directors one and two, and one more, who sat between us. Tell me her number."],
+    ["v_fal", "FILE 0013. NAME: BLACK LINE. STATUS: BLACK LINE. NOTE: 'IT WAS NOT HIS FAULT.' SIGNED BY: BLACK LINE."],
+    ["radiant", "Thirteen. ...VOID. Her desk was always clean. She laughed at my notebook. Fuja, how could I FORGET that?"],
+    ["fuja", "Because she wanted us to.{shake}"] ] },
+  { fight:['v_fal'], floor:53, boss:1, tips:["No big moves here. Save your strong moves for its red attack."] },
+
+  { scene:"Nowhere", bg:"vnone", cast:["fuja", "eyianix", "mothermushroom"], lines:[
+    "After that there are no rooms any more. There is a line, where the floor might be. There is one chair.",
+    ["mothermushroom", "OUR THREADS STOP HERE. WE DO NOT LIKE IT. IT IS SO QUIET. IS IT ALWAYS THIS QUIET, TO BE ONE?"],
+    ["eyianix", "Yes. You get used to it. No. You do not."],
+    ["fuja", "It was a Tuesday. I had only had the stomach for a week, and I was so hungry that I ate the door. Everybody ran. She did not."],
+    ["fuja", "She came in and she sat down. She said: you are still in there, I will wait. And then the hole opened, and I was not fast enough. It was not even me. It was only hunger."],
+    ["fuja", "I spat her out. After three seconds. She looked at me, and there was nothing in her eyes any more. And do you know what she said? She said: it is all right.{dark}"] ] },
+  { fight:['nobody', 'v_hiker', 'v_singer', 'nobody'], floor:54, tips:["There is nothing here to hold on to, except for each other. Remember."] },
+  { floor:54, fork:[
+    { n:"A line in the nothing", d:"People stand in line. Nobody knows for what.", fight:["v_hiker", "v_guard", "v_hound"], pages:2, bg:"vnone" },
+    { n:"A tent, with a light in it", d:"It cannot be here. Somebody has thought of it very, very hard.", fight:["noone"], rest:1, bg:"tentin" } ] },
+  { scene:"Everybody who was left behind", bg:"vnone", cast:["v_all", "radiant", "snavo"], lines:[
+    "The horizon stands up. It is made of people.",
+    ["v_all", "we were in the first building"],
+    ["v_all", "you had a hundred of us and then you started again and you took so few"],
+    ["snavo", "I know that one! And that one! He had the cell next to mine! I forgot his... I forgot his name."],
+    ["radiant", "I have a list. I always have a list. It says: and everybody who was left behind. I never wrote down who."],
+    ["v_all", "SHE remembers us. she sits with us. she knows every name. you may not take her away.{shake}"] ] },
+  { fight:['v_all'], floor:54, boss:1, tips:["They do not hate you. Break their red attack: they want you to say one name."] },
+
+  { scene:"Void", bg:"vhole", cast:["fuja", "radiant"], lines:[
+    "They let you through. Some of them wave. Radiant writes, and writes, and asks everybody how it is spelled.",
+    "And then there is only the hole. It is as big as the sky, and it turns, very slowly, and around it runs a thin ring of light.",
+    "In front of it sits somebody with long hair. She holds the edge with both hands, like you would hold a door against the wind.",
+    ["fuja", "That is what is in my stomach."],
+    ["radiant", "That is what is in your stomach, when nobody holds it shut.{dark}"] ] },
+  { fight:['nobody', 'v_scribe', 'v_hiker'], floor:55, tips:["Here, somebody fades in EVERY round."] },
+  { scene:"It is all right", bg:"vhole", cast:["voidgirl", "fuja", "radiant"], lines:[
+    ["voidgirl", "You should not be here. I made it so difficult. I made it so sad. Why did you not turn around?"],
+    ["fuja", "Hello, Void."],
+    "She does not turn her head. White tears run down her face, and they run upwards.",
+    ["voidgirl", "I felt it grow. The piece of it that stayed in me. It wanted to be with the rest. So I came here, and I hold it shut. It is all right. It only eats what nobody thinks about."],
+    ["radiant", "And you. It eats you."],
+    ["voidgirl", "I made you forget me first. So that it would not hurt."],
+    ["fuja", "It hurt. I just did not know what it was."],
+    ["voidgirl", "...Please go home, Fuja. I am so tired. And when I am tired, it uses my hands.{flash}"] ] },
+  { fight:['voidgirl'], floor:55, boss:1, tips:["Fight the hole, not her. Remember everybody, every round."] },
+  { scene:"Three seconds", calm:1, bg:"vhole", cast:["voidgirl", "fuja", "radiant", "bearer"], lines:[
+    "The hole is as big as a plate. Then as big as a coin. Then Fuja opens his mouth, very politely, and it is gone.",
+    ["fuja", "It tastes of nothing. As always."],
+    "She sits on the floor. There IS a floor. She has her hands in her lap, and looks at them, as if they were new.",
+    ["voidgirl", "I hated that day. I never hated you."],
+    ["fuja", "I know. That is what made it so bad."],
+    ["radiant", "I have kept your desk. I did not know why. I thought that it was a table for the plant."],
+    "Nobody says anything for a while. It is a good kind of quiet. Somebody is breathing in it.",
+    { ask:"What do you want to say to her?", who:"voidgirl", opts:[["home", "Come home with us."], ["stay", "May we sit with you for a while?"], ["free", "You can go wherever you want now."]] },
+    { on:"home", l:["fuja", "Come home. There is a room. The door opens from the inside. Radiant makes coffee. You will hate it."] },
+    { on:"home", l:["voidgirl", "I already hate it. It is still a crime, Radiant."] },
+    { on:"home", l:"She gets up. Her knees are shaking. The Bearer holds out one hand, and then eight more, just in case." },
+    { on:"stay", l:["fuja", "We do not have to go anywhere. May we sit down?"] },
+    { on:"stay", l:"She moves a bit to the side. Fuja sits down, and Radiant, and the Bearer, and then everybody else, until there is a long, long row of you, on the edge of nothing." },
+    { on:"stay", l:["voidgirl", "...It looks different when somebody sits next to you. It looks like a sky."] },
+    { on:"stay", l:"You stay until the first star comes out. It is a small one. She says that it is new." },
+    { on:"free", l:["fuja", "Nobody will lock you up. Nobody will come and get you. You can go wherever you want."] },
+    { on:"free", l:"She thinks about it for a long time. Then she walks away, along the line where the floor is, and does not turn around. Radiant wants to say something. Fuja shakes his head." },
+    { on:"free", l:"Nine days later, somebody knocks. Three times. Everybody in the canteen is suddenly very quiet." },
+    { on:"free", l:"\"Count your team,\" says a tired voice behind the door. \"I think that there is one missing.\"" } ] },
+  { join:'void' },
+  { scene:"We do not kill what we can keep", calm:1, bg:"day", cast:["fuja", "radiant"], lines:[
+    "It is raining. It is real rain, it gets into your collar. Behind you stands an old building with a hole in its side.",
+    "Radiant has a new notebook. On the first page is a list. It begins at 0001, and there are no black lines in it.",
+    ["radiant", "I have everybody. The ones from the first building, too. It took me four pens."],
+    ["fuja", "And at the end? What does it say at the end?"],
+    ["radiant", "Nothing. I left it open. In case somebody else comes."],
+    "Fuja looks at the page for a while. Then he takes the pen, and crosses out one single word in the old rule at the top.",
+    ["radiant", "...'We do not kill what we can MEET'?"],
+    ["fuja", "I was hungry when I wrote the first one."] ] },
   { end:1 }
 ]; })();
 const joinAt = k => STEPS.findIndex(s => s.join === k);
@@ -1234,7 +1360,12 @@ const CHAPTERS = [
   { w:9, n:'The Ring', from:'The Ring', foe:'fairyring', bg:'meadow' },
   { w:9, n:'The Lost Camp', from:'The Lost Camp', foe:'specimen', bg:'camp' },
   { w:9, n:'The Mycelium', from:'The Mycelium', foe:'rootchoir', bg:'mycel' },
-  { w:9, n:'The Mother', from:'The Mother', foe:'mother', bg:'heart' }
+  { w:9, n:'The Mother', from:'The Mother', foe:'mother', bg:'heart' },
+  { w:10, n:'The Edge', from:'The Edge', foe:'v_warden', bg:'vcell' },
+  { w:10, n:'The Quiet Street', from:'The Quiet Street', foe:'v_host', bg:'vstreet' },
+  { w:10, n:'The Last Button', from:'The Last Button', foe:'v_fal', bg:'vcore' },
+  { w:10, n:'Nowhere', from:'Nowhere', foe:'v_all', bg:'vnone' },
+  { w:10, n:'Void', from:'Void', foe:'voidgirl', bg:'vhole' }
 ];
 CHAPTERS.forEach(c => { c.at = STEPS.findIndex(s => s.scene === c.from); });
 if (typeof module !== 'undefined') module.exports = { STEPS, CHAPTERS, joinAt };

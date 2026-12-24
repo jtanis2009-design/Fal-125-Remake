@@ -37,6 +37,7 @@ const FILES = {
  "nero": "His torso actually cooks, courtesy of an old accident.",
  "kasugu": "Digital Manipulation: screens in the cell change channel when the subject is bored. They have begun to change channel when it is not.",
  "dethtech": "Incident Report: the subject drank a sample of every substance in Lab 3. Then it walked into the breach and the breach stopped. The subject asked afterwards if there was any more.",
+ "void": "Fused with a piece of Fuja's black hole.",
  "soundemon": "Personnel Note: he can make anything out of sound: bursts, blades, things that walk, and anything that makes a sound answers to him. All interviews are now conducted in writing.",
  "radiant": "Interviewer: How did the ability form?\nRadiant: I saw Fuja go insane. I tried to find ways to turn him back.\nInterviewer: And when those failed?\nRadiant: Radioactive material. It was my final resort.\nInterviewer: What happened to you?\nRadiant: My flesh burned away. That's when the ability formed.",
  "copyright": "Incident Report: twelve identical copies of Corridor C were found at the end of Corridor C. Each corridor contained a copy of the subject. Each copy also asked to be credited.",

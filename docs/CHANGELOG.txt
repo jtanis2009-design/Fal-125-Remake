@@ -1,6 +1,23 @@
 FAL-125 REMAKE: WHAT CHANGED
 The newest version is at the top.
 
+VERSION R25 (THE VOID)
+- WORLD 10, THE VOID, the last world: The Edge, The Quiet Street, The Last Button, Nowhere, and Void. All ten main worlds are playable now, 55 floors.
+- EVERY FLOOR TAKES SOMETHING AWAY: the colours, the plans of the enemies, the big moves, the rooms. The boss of the floor has it, and you get it back.
+- YOUR ENTITIES FADE. Somebody who fades hits softer, and after 2 rounds they are gone. The new button REMEMBER brings them back. It costs no move, once in every round.
+- The rooms are old places that nobody thinks about any more: only lines are left, and one single thing with a colour. The resting rooms are warm.
+- NEW ENEMIES: Nobody, and what is left of a guard, a hound, a neighbor, a song, a list and a hiker. And one room where really no one is there.
+- BOSSES: what is left of the Warden, of the Show and of FAL-125, and The Forgotten.
+- VOID IS THE FINAL BOSS, as you wished, because of Fuja and Radiant. She does not want to fight. She holds the hole shut. When she is at zero, nothing happens: the game takes your buttons away, one after the other, until everything is black. Then there is one button: Remember. Every press brings one of YOUR entities back, first the ones that you used the least.
+- THREE ENDINGS. You decide what you say to her. All three are in the badges. In every ending she becomes your friend: VOID (0013) is entity number 66, Damage, Cosmic, with her own pictures.
+- TWO NEW SPECIAL PAIRS from your Relationship Web: Fuja + Void, Radiant + Void.
+
+MADE UP BY CLAUDE IN R25, NOT CANON YET (change anything)
+- That Void made everybody forget her, and that she went down there to hold the hole shut.
+- What Fuja tells about that day (that it was a Tuesday, that she sat down and waited, the three seconds, "it is all right"). Your canon says only: she tried to help him, he tried to swallow her, he spat her out, she had already turned, she does not hate him.
+- That her desk is still there, the sign on the coffee machine, the tuning fork, and that she was a colleague of Fuja and Radiant.
+- All bosses except Void, all three endings, and the last scene in the rain.
+
 VERSION R24 (THE TAPE)
 - STRETCHED PICTURES, fixed. Wide sprites were squeezed on the cards, on the team page and in the walking bar, some of them to half their width. And 71 attack and knocked-out pictures were bigger or smaller than the normal picture: now the body stays as big as it was.
 - WORLD 8 IS A HORROR TAPE AGAIN, like in your first game, but with a lot more. Everything is black and white, only your own team still has a colour. The rooms are places from the older worlds, the wrong way round, sometimes upside down. On the last floor the tape cannot hold a room any more.
@@ -347,9 +364,8 @@ MADE UP BY CLAUDE, NOT CANON YET (change anything)
 - The Warden's picture is temporary (drawn from the old placeholder).
 
 STILL MISSING
-- From the list of ideas: strange objects and the secret fight, and a few different endings (they belong to World 10).
+- From the list of ideas: the strange objects and the secret fight.
 - Attack and knocked-out pictures for Fuja. A real sprite for the Warden.
-- World 10.
 - Attack and knocked-out pictures for Mushroom, Sunshine, Nukasaurus and Sleepy.
 - Sprites for World 9: Capling, Puffball, Glowcap, Threadling, Grandfather Cap, The Weaver, The Trail Keeper, The Ring, The Extinct One, The Thousand Hands.
 - Attack and knocked-out pictures for Clown.x2, Smiley.wires, Ghost, Nero, Kasugu and Nane.

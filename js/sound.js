@@ -54,6 +54,10 @@ const Sound = (() => {
     ring:{ bpm:150, b:[33, 45, 45, 28, 44, 44, 29, 41, 41, 28, 40, 40], t:[76, 0, 72, 75, 0, 71, 77, 0, 72, 76, 74, 71, 69, 0, 72, 68, 0, 71, 65, 0, 69, 68, 71, 76], d:2, w:'square' },
     mother:{ bpm:140, b:[28, 28, 40, 28, 29, 29, 41, 29, 28, 28, 40, 28, 27, 27, 39, 35], t:[76, 0, 0, 77, 0, 76, 0, 71, 77, 0, 0, 79, 0, 77, 0, 72, 76, 0, 0, 83, 0, 82, 0, 76, 75, 0, 78, 0, 71, 0, 70, 0], d:2, w:'sawtooth' },
     shell:{ bpm:164, b:[28, 40, 28, 40, 31, 43, 31, 43, 29, 41, 29, 41, 35, 47, 34, 33], t:[88, 0, 83, 88, 0, 87, 83, 0, 86, 0, 83, 79, 0, 78, 79, 0, 77, 0, 81, 84, 0, 83, 81, 0, 83, 82, 81, 80, 79, 78, 77, 75], d:2, w:'sawtooth' },
+    /* World 10: three notes and a lot of nothing. Then her own song: the title song, backwards. */
+    void:{ bpm:46, b:[33, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 28, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], t:[0, 0, 0, 0, 76, 0, 0, 0, 0, 0, 0, 72, 0, 0, 0, 0, 0, 0, 0, 0, 71, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], w:'sine' },
+    lost:{ bpm:126, b:[33, 0, 33, 45, 0, 33, 40, 0, 31, 0, 31, 43, 0, 31, 38, 0, 29, 0, 29, 41, 0, 29, 36, 0, 28, 0, 28, 40, 0, 32, 35, 0], t:[76, 0, 0, 75, 0, 0, 71, 0, 74, 0, 0, 0, 67, 0, 0, 0, 72, 0, 0, 71, 0, 0, 69, 0, 68, 0, 0, 0, 0, 0, 64, 0], w:'sine', d:1 },
+    voidgirl:{ bpm:132, b:[33, 33, 45, 33, 29, 29, 41, 29, 36, 36, 48, 36, 28, 28, 40, 32], t:[64, 0, 68, 0, 71, 0, 0, 72, 0, 69, 0, 65, 0, 0, 0, 69, 0, 72, 0, 75, 0, 0, 76, 0, 72, 0, 69, 0, 76, 75, 72, 71], w:'triangle', d:1 },
     boss:{ bpm:148, b:[26, 26, 38, 26, 26, 38, 27, 39, 26, 26, 38, 26, 32, 31, 30, 29], t:[74, 0, 0, 77, 0, 75, 74, 0, 69, 0, 0, 72, 0, 71, 69, 0, 74, 0, 0, 77, 0, 80, 79, 0, 81, 80, 77, 74, 0, 68, 69, 0], d:2, w:'sawtooth' }
   };
   function tick() {
@@ -66,6 +70,6 @@ const Sound = (() => {
       if (s.d) { const fill = step % (len * 2) >= len * 2 - 4; if (step % 4 === 0) tone(120, 35, .16, 'sine', .6, next, mus); if (step % 8 === 4 || fill) hiss(.14, 1800, fill ? .22 : .3, next, mus); if (s.d > 1 || step % 2) hiss(.03, 8000, rich ? .15 : .1, next, mus); if (s.d > 1 && rich && step % 8 === 6) tone(110, 40, .12, 'sine', .45, next, mus); }
       under(d); step++; next += d; }
   }
-  return { wake, vol, dread(v) { dread = v; }, set(k, v) { vol[k] = v; if (ac) (k === 'sfx' ? sfx : mus).gain.value = k === 'sfx' ? v : v * .5; }, play(k, a) { if (ac && vol.sfx && S[k]) S[k](a); }, music(k) { if (k !== song) { song = k; step = 0; } } };
+  return { wake, vol, note(f) { if (!ac) return; const t = ac.currentTime; tone(f, 0, 1.6, 'triangle', .22, t); tone(f * 2, 0, 1.2, 'sine', .1, t + .03); tone(f / 2, 0, 2, 'sine', .16, t); }, dread(v) { dread = v; }, set(k, v) { vol[k] = v; if (ac) (k === 'sfx' ? sfx : mus).gain.value = k === 'sfx' ? v : v * .5; }, play(k, a) { if (ac && vol.sfx && S[k]) S[k](a); }, music(k) { if (k !== song) { song = k; step = 0; } } };
 })();
 document.addEventListener('visibilitychange', () => { if (document.hidden) Sound._was = Sound.vol.music, Sound.set('music', 0); else if (Sound._was != null) Sound.set('music', Sound._was); });
