@@ -51,8 +51,8 @@ const BOSS_SAY = {
   v_warden:{ broke:'I had... I had keys...', lose:'Take it. It was yours. It looked so nice.', with:{ bearer:'Nine of you. I remember nine. I remember! NINE!' } },
   v_host:{ broke:'...cut. Cut!', lose:'Was it... a good show?', with:{ toon:'A cartoon! They never forget the cartoons.' } },
   v_fal:{ broke:'ENTRY PROTECTED. BY WHOM?', lose:'DIRECTORS FOUND. SHUTTING DOWN. THANK YOU.', with:{ fuja:'I KNOW THIS HUNGER. FILE 0001. FILE 0001!', radiant:'COFFEE. 9 CUPS. I REMEMBER THE COFFEE.' } },
-  v_all:{ broke:'...you nearly said one...', lose:'You looked at us. That is enough.', with:{ claire:'*a hundred hands make room for a small yellow duck*', ghost:'She has us on tape! SHE HAS US ALL ON TAPE!' } },
-  voidgirl:{ broke:'Thank you. Do that again.', lose:'...It is quiet.', with:{ fuja:'You came. You idiot. You were supposed to forget me.', radiant:'You look terrible, Radiant. Have you slept?', mothermushroom:'I felt your threads. I pushed them back. I did not want to hurt you, too.' } },
+  v_all:{ broke:'...so stubborn...', lose:'Then go. But hold on to something.', with:{ claire:'*a hundred hands try to push the small yellow duck back to where it is safe*', fuja:'you. she always asks if you are eating enough.' } },
+  voidgirl:{ broke:'Stop being so good at this!', lose:'...You are all still here.', with:{ fuja:'Not you. Of all people, not YOU. Go away, Fuja!', radiant:'I got your letters. All of them. Now GO HOME, Radiant!', mothermushroom:'I felt your threads. I pushed them back. I did not want to hurt you, too.' } },
   mother:{ broke:'THAT WAS RUDE.', lose:'...WE ARE COLD AGAIN.', with:{ mushroom:'YOU CAME BACK. AND YOU BROUGHT FOOD.', sna:'SOMEBODY LIVES IN YOU, TOO. DOES IT PAY RENT?' } }
 };
 /* a special pair (only from the author's Relationship Web) together at the end of a certain boss fight: one small scene, one time */
@@ -67,8 +67,8 @@ const MOMENTS = {
   'nanenane|reflux':{ boss:'theschism', say:[['nanenane', 'All of them were shouting, and it had no colour. Only grey.'], ['reflux', 'I could stop the time until it is quiet.'], ['nanenane', 'No. Then I cannot see you.']] },
   'kasugu|nanenane':{ boss:'altb2', say:[['nanenane', 'The copy of you made no sound at all. I knew it at once.'], ['kasugu', 'And I sound like...?'], ['nanenane', 'Rain on a big purple umbrella.']] },
   'doghunter|hounddog':{ boss:'cook', say:[['doghunter', 'There was a bone in that kitchen. As big as you.'], ['hounddog', '*has the bone*'], ['doghunter', 'I did not see you take it. I ALWAYS see you take it.']] },
-  'fuja|void':{ boss:'fal125', say:[['void', 'So this is what I missed. A box that shouts.'], ['fuja', 'You are not angry that we did it without you?'], ['void', 'I was sitting in the nothing, Fuja. I heard it fall over. It was the best sound in years.']] },
-  'radiant|void':{ boss:'foreman2', say:[['radiant', 'He asked for my papers. I have not had papers since we lost you.'], ['void', 'You wrote DECEASED on mine, too.'], ['radiant', 'No. I never signed yours. It is still on my desk.'], ['void', '...Oh.']] },
+  'fuja|void':{ boss:'fal125', say:[['void', 'So this is what I missed. A box that shouts.'], ['fuja', 'You are not angry that we did it without you?'], ['void', 'I could have done it with one finger, Fuja. I was afraid that I would not be able to stop after that.']] },
+  'radiant|void':{ boss:'foreman2', say:[['radiant', 'He asked for my papers. I have not had papers since you went away.'], ['void', 'And what did you write on mine?'], ['radiant', 'ON HOLIDAY. For nine thousand days. The Black Seal was furious.'], ['void', '...Oh, Radiant.']] },
   'sna|snavo':{ boss:'drownedking', say:[['snavo', 'You held that gate all alone? For how long?'], ['sna', 'I was not alone. Yours was with me.'], ['snavo', '*all four heads look at the floor*']] },
   'gutter|marrowline':{ boss:'gatekeeper', say:[['gutter', 'So we had the key the whole time.'], ['marrowline', '*nods*'], ['gutter', 'And you still wanted to shoot the gate.'], ['marrowline', '*nods, much faster*']] },
   'demure|gutter':{ boss:'sharded', say:[['gutter', 'I took a piece of him. It is always cold. Good for sandwiches.'], ['demure', 'I could have made you ice.'], ['gutter', 'It is not the same. This one looks at me.']] },

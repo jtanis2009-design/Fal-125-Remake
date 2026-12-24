@@ -332,10 +332,10 @@ const HEROES = {
     how:'Alive she bites, and her friends heal from it. Dead she heals much better, and nobody can catch her.',
     passive:'While she is dead, everybody heals 5% at the end of every round, and single attacks cannot find her.',
     moves:['emobite', 'butterflies', 'dyingluv'], ult:'deadalive' },
-  void: { type:'Cosmic', name:'Void', id:'0013', role:'Damage', title:'Hollow Weaver', color:'#c9c4ff', hp:104, atk:20, size:.96,
+  void: { type:'Cosmic', name:'Void', id:'0013', role:'Damage', title:'Hollow Weaver', color:'#c9c4ff', hp:128, atk:25, size:.96,
     meter:'Void', max:5,
-    how:'There is a piece of a black hole in her. She saves up nothing, and then she lets go of it.',
-    passive:'15 of 100 attacks on her fall into her and are gone. Each Void makes her hit 6% harder.',
+    how:'One of the strongest entities there are. She holds back all the time. And then, for one moment, she does not.',
+    passive:'25 of 100 attacks on her fall into her and are gone. Each Void makes her hit 7% harder.',
     moves:['hollowtouch', 'gravwell', 'erase'], ult:'letgo' }
 };
 /* from the front of the team to the back */
@@ -530,8 +530,8 @@ const MOVES = {
   deadalive:{ n:'Dead or Alive', a:'glow', ult:1, target:'all', d:'Everybody heals 35%, and one fallen friend stands up again with 40%.' },
   hollowtouch:{ n:'Hollow Touch', a:'hit', target:'enemy', d:'Her hair reaches out. Shields do not help against it. +1 Void.' },
   gravwell: { n:'Gravity Well', a:'hole', target:'all', cd:2, d:'Pulls in everything. A soft hit on every enemy, their next attack does half damage, and +2 Void.' },
-  erase:    { n:'Erase', a:'hit', target:'enemy', need:2, d:'Needs 2 Void and uses all of it. An enemy who is not a boss and has less than 20% health left is simply gone.' },
-  letgo:    { n:'Let Go', a:'hole', ult:1, target:'all', d:'She opens her hands. A huge hit on every enemy, and her Void is full.' },
+  erase:    { n:'Erase', a:'hit', target:'enemy', need:2, d:'Needs 2 Void and uses all of it. An enemy who is not a boss and has less than 30% health left is simply gone.' },
+  letgo:    { n:'Let Go', a:'hole', ult:1, target:'all', d:'She stops holding back. The biggest hit in the game on every enemy, and her Void is full.' },
   mclaw:    { n:'Old Claws', a:'hit', target:'enemy', d:'Hits an enemy and puts a thread into it. +1 Thread.' },
   capwall:  { n:'Wall of Caps', a:'glow', target:'self', cd:2, d:'All single attacks go to her this round, and do 25% less. She heals 8%, and 3% more for each Thread.' },
   hivemind: { n:'Hivemind', a:'wave', target:'all', cd:2, d:'Burning spores fly up. Every enemy with a thread hits another enemy with its own strength. An enemy alone hits itself.' },
@@ -650,7 +650,7 @@ const SIGNS = {
   wheel: ['Goblin drives', 'Hits 40% harder, and Iaido cuts twice.'],
   thread:['Thread', 'Mother Mushroom can make it hit its own friends.'],
   parry: ['Parry', 'The next attacks do nothing and come back.'],
-  fading:['Fading', 'This entity is being forgotten: it hits 40% weaker, and after 2 rounds it is gone. Press Remember.'],
+  fading:['Fading', 'She pulls at this entity: it hits 40% weaker, and after 2 rounds it is pulled away. Press Hold on.'],
   link:  ['Linked', 'Hits on one Linked enemy also hurt the other Linked ones.'],
   trail: ['Trail', 'Whoever hits this enemy heals.'],
   lvdead:['Dead', 'Nobody can catch her. Her healing is stronger, and everybody heals a bit every round.'],
@@ -862,7 +862,7 @@ const FOES = {
     half:{ wait:'The shell opens', say:'Her back opens like a coat, and two burning wings come out of it. "THE BODY WAS SO COLD. WE MADE IT WARM."',
       moves:[{ n:'Dives like a burning bird', hit:1.7, fx:'burst' }, { n:'Rain of burning spores', hit:.6, who:'all', put:'shroom', fx:'burst' }, { n:'Hivemind', call:'t_hound' }, { n:'THE FOREST BURNS, AND LIVES', charge:.09, hit:1.4, who:'all', fx:'burst' }] },
     last:{ wear:1, hp:.42, say:'She needs a new shell, and she has found one. It is one of you. Get your friend back.', moves:[{ n:'Tries on your hands', hit:1, fx:'claw' }] } },
-  /* World 10, The Void: what is left of everybody that nobody remembers. nothing = the last part of the last fight. */
+  /* World 10, The Void: what is left of everybody who came too close to Void. nothing = the last part of the last fight. */
   nobody:{ type:'Anomaly', name:'Nobody', hp:88, atk:10.5, size:.95, moves:[{ n:'Stands where somebody stood', hit:1, fx:'void' }, { n:'"Who were you, again?"', hit:.5, put:'fading', fx:'void' }, { n:'Holds on to you', hit:1.2, put:'tangle', fx:'void' }] },
   v_guard:{ type:'Human', name:'What Is Left of a Guard', hp:120, atk:9.5, size:1, moves:[{ n:'Guards a door that is gone', squad:'guard' }, { n:'Bash, out of habit', hit:1.15, fx:'bash' }] },
   v_hound:{ type:'Animalistic', name:'What Is Left of a Hound', hp:78, atk:12, size:.86, moves:[{ n:'Bites with half a mouth', hit:1.15, fx:'claw' }, { n:'Looks for its owner', self:'rage' }, { n:'Finds you', hit:1.3, who:'weak', fx:'claw' }] },
@@ -877,11 +877,11 @@ const FOES = {
     half:{ wait:'The laughing stops', say:'The people on the tape have stopped laughing. He waits for it. He waits for a long time.', moves:[{ n:'Tells the joke again', hit:1.4, fx:'sound' }, { n:'"Please. Say my name."', hit:.7, who:'two', put:'fading', fx:'zap' }, { n:'GO ON GO ON GO ON', charge:.1, hit:1.45, who:'all', fx:'burst' }] } },
   v_fal:{ type:'Machine', name:'What Is Left of FAL-125', boss:1, hp:880, atk:12.5, size:1.65, moves:[{ n:'Order: be counted', hit:.65, who:'all', fx:'zap' }, { n:'File not found', hit:1.1, put:'fading', fx:'zap' }, { n:'Asks for its Directors', self:'rage' }, { n:'DELETE THIS ENTRY?', charge:.1, hit:1.35, who:'all', fx:'burst' }],
     half:{ wait:'Is asking for Fuja', say:'"DIRECTOR? DIRECTOR? I CANNOT FIND YOUR FILE. I CANNOT FIND MY FILE."', moves:[{ n:'Holds on to a name', hit:1.5, put:'tangle', fx:'zap' }, { n:'Two files not found', hit:.8, who:'two', put:'fading', fx:'zap' }, { n:'YES. DELETE.', charge:.1, hit:1.5, who:'all', fx:'burst' }] } },
-  v_all:{ type:'Angel', name:'The Forgotten', boss:1, hp:900, atk:12.5, size:1.35, wide:1, moves:[{ n:'A hundred hands', hit:.7, who:'all', fx:'void' }, { n:'"You left us in the old one"', hit:1.2, put:'fading', fx:'void' }, { n:'Mends its own holes', heal:.06 }, { n:'SAY OUR NAMES', charge:.1, hit:1.4, who:'all', fx:'burst' }],
-    half:{ wait:'They all look up', say:'They all look up at once. They are not angry. They only want to know if you know who they were.', moves:[{ n:'Pull you in with them', hit:.85, who:'two', put:'fading', fx:'void' }, { n:'Everybody whispers', hit:.7, who:'all', put:'blur', fx:'sound' }, { n:'SAY ONE. SAY ONE NAME.', charge:.1, hit:1.5, who:'all', fx:'burst' }] } },
-  voidgirl:{ type:'Cosmic', name:'Void', boss:1, hp:980, atk:13, size:1.15, moves:[{ n:'Hollow Touch', hit:1.2, fx:'void' }, { n:'"Please go home."', hit:.7, put:'fading', fx:'void' }, { n:'Gravity Well', hit:.65, who:'all', put:'blur', fx:'void' }, { n:'ERASE', charge:.1, hit:1.3, who:'all', fx:'burst' }],
-    half:{ wait:'The hole in her opens', say:'"I cannot hold it. Fuja. I cannot hold it any more. Please do not look."', moves:[{ n:'It pulls', hit:.8, who:'all', fx:'void' }, { n:'It takes two of you', hit:.8, who:'two', put:'fading', fx:'void' }, { n:'"I am sorry"', hit:1.5, fx:'void' }, { n:'NOTHING', charge:.09, hit:1.5, who:'all', fx:'burst' }] },
-    last:{ nothing:1, hp:.38, say:'She has colours. They are very old ones. Now you can reach her.', moves:[{ n:'Cries', hit:.45, who:'all', fx:'void' }, { n:'Holds on to the hole', hit:.95, fx:'void' }, { n:'Does not want to forget you', charge:.12, hit:1, who:'all', fx:'burst' }] } }
+  v_all:{ type:'Angel', name:'The Ones Who Came Too Close', boss:1, hp:900, atk:12.5, size:1.35, wide:1, moves:[{ n:'A hundred hands', hit:.7, who:'all', fx:'void' }, { n:'"She did not mean to"', hit:1.2, put:'fading', fx:'void' }, { n:'Mends its own holes', heal:.06 }, { n:'GO BACK WHILE YOU CAN', charge:.1, hit:1.4, who:'all', fx:'burst' }],
+    half:{ wait:'They all look up', say:'They all look up at once. They are not angry. They are afraid for you.', moves:[{ n:'Pull you in with them', hit:.85, who:'two', put:'fading', fx:'void' }, { n:'Everybody whispers', hit:.7, who:'all', put:'blur', fx:'sound' }, { n:'DO NOT MAKE HER CRY AGAIN', charge:.1, hit:1.5, who:'all', fx:'burst' }] } },
+  voidgirl:{ type:'Cosmic', name:'Void', boss:1, hp:1240, atk:17, size:1.2, moves:[{ n:'Hollow Touch', hit:1.2, fx:'void' }, { n:'"Stay AWAY from me!"', hit:.7, put:'fading', fx:'void' }, { n:'Gravity Well', hit:.65, who:'all', put:'blur', fx:'void' }, { n:'ERASE', charge:.1, hit:1.3, who:'all', fx:'burst' }],
+    half:{ wait:'She stops holding back', say:'"I cannot hold it back any more. Fuja. This is what I am. LOOK at it, and then RUN."', moves:[{ n:'It pulls', hit:.8, who:'all', fx:'void' }, { n:'It takes two of you', hit:.8, who:'two', put:'fading', fx:'void' }, { n:'"I am sorry"', hit:1.5, fx:'void' }, { n:'NOTHING', charge:.09, hit:1.5, who:'all', fx:'burst' }] },
+    last:{ nothing:1, hp:.38, say:'She pushed with everything that she has, and you are still here. She does not know what to do now.', moves:[{ n:'Cries', hit:.45, who:'all', fx:'void' }, { n:'Pushes you away, a bit softer', hit:.95, fx:'void' }, { n:'"Why do you not GO?"', charge:.12, hit:1, who:'all', fx:'burst' }] } }
 };
 
 /* ---------- the copies of World 8 ---------- */
@@ -981,7 +981,7 @@ const PAGES = {
   dh1:{ who:'doghunter', n:'Better treats', d:'Hitting an enemy with a Trail heals 8% instead of 5%.' }, dh2:{ who:'doghunter', n:'And stay.', d:'Sit. also Marks the enemy.' },
   nn1:{ who:'nanenane', n:'In one breath', d:'Sound Breathing removes everything bad.' }, nn2:{ who:'nanenane', n:'Good ears', d:'She gets 2 Sound at the end of every round.' },
   lv1:{ who:'izumi', n:'Little ghost', d:'While she is dead, everybody heals 9% every round instead of 5%.' }, lv2:{ who:'izumi', n:'Blue wings', d:'Blue Butterflies also gives 14 armor.' },
-  vd1:{ who:'void', n:'Nothing lands', d:'30 of 100 attacks on her are gone, instead of 15.' }, vd2:{ who:'void', n:'One more thread', d:'Erase uses only half of her Void.' },
+  vd1:{ who:'void', n:'Nothing lands', d:'40 of 100 attacks on her are gone, instead of 25.' }, vd2:{ who:'void', n:'One more thread', d:'Erase uses only half of her Void.' },
   pa1:{ who:'parda', n:'It saw that', d:'It parries 3 of 10 attacks without looking.' }, pa2:{ who:'parda', n:'Louder, please', d:'Parried attacks come back 60% harder.' },
   su1:{ who:'sunshine', n:'Before the sun', d:'The first bite of a round hits 70% harder instead of 35%.' }, su2:{ who:'sunshine', n:'Red sky', d:'When she makes an enemy fall, she may move again.' },
   nu1:{ who:'nukasaurus', n:'Long half-life', d:'Its radiation lasts 2 rounds longer.' }, nu2:{ who:'nukasaurus', n:'Chain reaction', d:'Nuke Field hits 35% harder.' },
@@ -1025,7 +1025,7 @@ const SMILE = 26;   /* World 6 (floors 26 to 30): every round one enemy smiles, 
 const STUDY = 31;   /* World 7 (floors 31 to 40): the Order learns. The same move twice in a row is 40% weaker, a new move is 20% stronger */
 const ECHO = 41;   /* World 8 (floors 41 to 45): one of your own team may be a copy. Point at it before it moves. */
 const HIVE = 46;   /* World 9 (floors 46 to 50): mushrooms grow on your team, and the enemies hang on threads that you can cut */
-const NOTHING = 51;   /* World 10 (floors 51 to 55): your entities fade, you have to remember them, and every floor takes something away (GONE in js/void.js) */
+const NOTHING = 51;   /* World 10 (floors 51 to 55): Void pulls your entities away, you have to hold on to them, and every floor has lost something (GONE in js/void.js) */
 const WORLD_END = [5, 10, 15, 20, 25, 30, 40, 45, 50, 55];   /* the last floor of every world */
 /* TEAM BUILDS: what kind of team you have, and the small bonus for it. A team has ONE build at a time (the player chooses if more than one fits). */
 const BUILDS = {
