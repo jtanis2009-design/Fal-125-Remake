@@ -156,3 +156,5 @@ img{object-fit:contain;object-position:50% 100%}.card .face,.pick .por,#walkbar 
 @media(max-width:760px){.ring img{height:64px}.ring b{font-size:13px}}
 .thing.odd img{filter:drop-shadow(0 0 8px #cfc8ff);animation:remb 2.4s ease-in-out infinite}
 @media(min-width:761px){.tabs.booktabs button{padding:4px 9px;font-size:20px;white-space:nowrap}}
+/* World 4: somebody who gave up */
+.unit.calmed .pic{filter:brightness(.78) saturate(.7)!important}.unit.calmed .idle{animation:tremble 1.1s steps(2) infinite!important;transform-origin:50% 100%}@keyframes tremble{0%{transform:scale(1,.9) translateX(-1px)}100%{transform:scale(1,.9) translateX(1px)}}.unit.calmed .bar{opacity:.35}.plan.calm4{background:#e8f0e0}.plan.calm4 .t{color:#3a6a3a}

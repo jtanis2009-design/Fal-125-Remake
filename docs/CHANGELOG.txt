@@ -1,6 +1,18 @@
 FAL-125 REMAKE: WHAT CHANGED
 The newest version is at the top.
 
+VERSION R29 (GOOD PEOPLE)
+- THE SAFE HAVEN IS NEW. The people there are not monsters any more, they are afraid FOR you. The first floor is only nice. Then you ask where the food comes from. Then you find a rule that you know. Then the sky has screws. And only at the very end somebody says the sentence of Fal-125.
+- THEY GIVE UP. When somebody in the Haven is hurt, they stop fighting, and you can leave them alone. The bosses, too: the Greeter, the Cook, Sister Goodnight and the Gardener are not killed any more. You CAN still hurt somebody who has given up. The game shows you what was in their pocket.
+- IT IS REMEMBERED: empty chairs in the Dining Hall, a different goodbye on the stairs, and the people you left alone help you against the Host, and come back at the end of World 5.
+- VOID GETS ANGRY (your idea): enemies crawl out of her now. When you break her red attack, she is so furious that she wipes away all of them herself.
+- THE BOSS "FAL-125" IS CALLED THE KEEPER NOW, because Fal-125 is the organisation. The Keeper is the machine that Fuja and Radiant built to hold the doors shut ("We do not kill what we can KEEP").
+- A MISTAKE REPAIRED: Nukasaurus had the big move of Wugang. It has its own Domain Expansion again.
+- CHANGED ENTITIES (nobody got weaker): Renku's cuts stay in the air and open again at the end of the round. Reaper coughs on enemies when he is sick enough. Sna, Stitchheart, Glitch, Lycion, Hush and Claire were the weakest of their roles, and are stronger now.
+- docs/OLD_GAME.txt compares the remake with the whole old game.
+
+MADE UP BY CLAUDE IN R29, NOT CANON YET: the name The Keeper, everything that the people of the Haven say, the flour that makes you calm, the roses for the ones who went downstairs, and the Greeter with one shoe.
+
 VERSION R28 (NINE THOUSAND DAYS)
 - A SECRET FIGHT. In five hidden rooms, one for every two worlds, lies something strange. All five things belong to somebody, and all of them point in the same direction. With all five, the last hidden room of the game opens. (The Badges page in the book gives a hint.)
 - It is Void, without holding back. And because nobody is stronger than her in your universe, YOU CANNOT BEAT HER. You win when you are still standing after 8 rounds.

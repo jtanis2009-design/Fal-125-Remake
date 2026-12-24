@@ -1,0 +1,45 @@
+THE REMAKE NEXT TO THE OLD GAME (made for R29, December 2026)
+Written by Claude after reading the whole list of versions of the old game (V1 to V314), its guide and its roadmap. Nothing here is decided: the author chooses.
+
+1. WHAT IS ALREADY IN THE REMAKE
+- The eight old main worlds, with new maps, and two new ones (The Mushroom World, The Void).
+- The special rule of every world: alarm, flood, searchlight, tea, orders, dreams, the Order that studies you, the tape.
+- Types, bonds, the codex (The Book), boss rush, achievements (badges), files of the entities (secret files), save codes, difficulty.
+- Side quests that came over in a smaller form: Confronting Yourself, Never Ending Battle, The Casino (without money).
+- New in the remake, not in the old game: fusions, contracts, walking through the floors, the test of a friend, World 9 and 10, endings, the secret fight.
+
+2. WHAT THE OLD GAME HAS AND THE REMAKE DOES NOT
+A. Worlds and side quests
+- The Experimental Ringer: Fal-125's obedient experiments in a bright showroom, with revived dinosaurs. Rule: the bell. (In the old story: between World 1 and the sewers.)
+- Clown's Massacre: six floors, six clowns. Clown.x2, x25 and x33 are only found there.
+- Containment Incidents: short special missions, each with its own goal.
+- The sixteen floors and bosses of the big Casino.
+B. In the fights
+- Elite enemies with one trait (Vampiric, Splitting, Shielded, Hasty, Thorny, Volatile).
+- Reactions between elements (for example water and electricity).
+- Friends who talk to each other during a fight.
+C. Around the fights
+- Skins (other looks for the same entity). Many are drawn by the author.
+- Shops, chips, coins, the Vendor, Outposter.M1 and the Black Market.
+- Run styles and hunt contracts.
+D. From the old roadmap, never built
+- DEATH GAMES: special fights after the author's own games (Hide and Bleed, Hot Touch, Mimic Ball, Fade Bite, Skinwalker's Paradise). The author's rules are needed for each of them.
+- New Game+, an enemy nest that keeps calling others, a credits screen.
+E. Entities: 74 of the author's characters are not in the remake (66 are).
+
+3. WHAT CLAUDE WOULD BRING OVER, BEST FIRST
+1. Friends who talk during a fight. Small, and it makes every team feel alive. Only pairs from the Relationship Web.
+2. Clown's Massacre as a side quest, with Clown.x25 and Clown.x33 as a reward, and Ripper, who built all of them. Clown.x2 is already waiting in World 8.
+3. Elite enemies: now and then one enemy with a gold name and one trait. More variety in every fight, nearly no new rules.
+4. The Experimental Ringer as a side story. Sunshine and Nukasaurus escaped from there.
+5. Death Games. Red Walker, Soundemon, Gutter, Marrowline and Demure all come from one. It would be the most personal part of the game, and nobody else has it.
+6. Skins: the author's own drawings, unlocked with the star of an entity. No money.
+
+4. WHAT CLAUDE WOULD LEAVE IN THE OLD GAME
+- Shops, chips and coins, run styles, reactions between elements: the remake should stay simpler (the author's wish). The Vendor and Outposter.M1 could still sit somewhere and only talk.
+
+5. ENTITIES CLAUDE WOULD ADD NEXT (all of them have the author's own attack and knocked-out pictures)
+Tanks:   Kuiyka (every hit on his head shakes the whole room), Unbreakable (no single hit can take more than a small part of his health), Uquna (swallows an enemy and keeps it inside), Clown.x25 (two in one body).
+Damage:  Hemo (counts every touch, and then all of them come out at once), Doommaster (one punch, very slow, enormous), Slinder (pays with his own blood), Felo de se (makes enemies turn on each other), Hole.
+Healers: Monstro (healing that is too much flows over to the next friend), Furnace (heals with fire, and it hurts a little), Sadie & The Stray, Tangler, Rue.
+Special: Anigari, because Wugang and Anigari are enemies in the Relationship Web. Walker and Maw, because Walker hunts Maw forever.
